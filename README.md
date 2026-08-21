@@ -138,27 +138,30 @@ Cloudflare → **Workers & Pages → Create → Pages → Connect to Git**:
 Her iki yolda da `main` dalına yapılan her push otomatik olarak yayına gider;
 pull request'ler için de önizleme adresi üretilir.
 
-### Alan adını bağlama (emoftware.com)
+### Alan adı bağlantısı — kurulu ✅
 
-1. Cloudflare panelinde alan adını hesabına ekle (nameserver'ları Cloudflare'e yönlendir).
-2. **Workers & Pages → emoftware → Settings → Domains & Routes → Add custom domain**
-   → `emoftware.com` ve `www.emoftware.com`.
-3. SSL sertifikası otomatik gelir.
+`emoftware.com` ve `www.emoftware.com` **kod tarafında** bağlıdır. Panelde
+tıklanacak bir şey yok; `wrangler.jsonc` içindeki `routes` bloğu deploy sırasında
+custom domain'i, DNS kaydını ve SSL sertifikasını otomatik oluşturur:
 
-**www → apex yönlendirmesi**
+```jsonc
+"routes": [
+  { "pattern": "emoftware.com", "custom_domain": true },
+  { "pattern": "www.emoftware.com", "custom_domain": true }
+]
+```
 
-Bunu `_redirects` dosyasıyla yapamazsın: Workers Static Assets yalnızca **göreli**
-yollara izin verir (`/eski /yeni 301`), host içeren tam URL'leri reddeder
-(`Only relative URLs are allowed`, kod 100324). Yönlendirmeyi zone seviyesinde kur:
+Yeni bir hostname eklerken tek kural: **o hostname'de duran mevcut DNS kaydını
+önce sil.** Kayıt dururken deploy `record already exists` ile düşer, çünkü CI
+ortamı "üzerine yazayım mı?" sorusunu onaylayamaz.
 
-**Cloudflare → emoftware.com → Rules → Redirect Rules → Create rule**
+`www` de doğrudan Worker'a düşüyor, ayrı bir Redirect Rule yok. Duplicate content
+sorunu oluşmaz: her sayfa canonical etiketiyle apex'i işaret eder.
 
-| Alan            | Değer                                     |
-| --------------- | ----------------------------------------- |
-| When incoming…  | `Hostname` `equals` `www.emoftware.com`   |
-| Target URL      | Dynamic → `concat("https://emoftware.com", http.request.uri.path)` |
-| Status code     | `301`                                     |
-| Preserve query  | açık                                      |
+> **`_redirects` kullanma uyarısı:** Workers Static Assets, Pages'in aksine
+> `_redirects` içinde yalnızca **göreli** yollara izin verir (`/eski /yeni 301`).
+> Host içeren tam URL yazarsan deploy `Only relative URLs are allowed` (kod 100324)
+> hatasıyla düşer.
 
 ### iletisim@emoftware.com adresini çalışır hale getirme
 
