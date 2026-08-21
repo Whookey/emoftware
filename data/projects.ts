@@ -18,7 +18,7 @@
  *      category: "web",               // "web" | "mobile" | "desktop"
  *      status: "live",                // "live" | "beta" | "development" | "concept"
  *      year: 2026,
- *      accent: "cyan",                // "cyan" | "violet" | "fuchsia" | "emerald"
+ *      accent: "cyan",                // "cyan" | "violet" | "fuchsia" | "emerald" | "amber"
  *      tech: ["Next.js", "TypeScript"],
  *      cover: "/covers/yeni-proje.svg",
  *      url: "https://ornek.com",      // yoksa alanı tamamen sil -> "Yakında" rozeti
@@ -37,7 +37,7 @@ export type ProjectCategoryId = "web" | "mobile" | "desktop";
 
 export type ProjectStatus = "live" | "beta" | "development" | "concept";
 
-export type AccentKey = "cyan" | "violet" | "fuchsia" | "emerald";
+export type AccentKey = "cyan" | "violet" | "fuchsia" | "emerald" | "amber";
 
 export interface Project {
   /** URL ve React key için benzersiz kimlik (kebab-case). */
@@ -169,6 +169,25 @@ export const projects: Project[] = [
       "Çerez ve kişisel veri toplamayan izleme",
       "1 KB'ın altında istemci script'i",
       "Uç noktada (edge) çalışan veri toplama",
+    ],
+  },
+  {
+    slug: "karlilik-analizi",
+    name: "Karlılık Analizi",
+    tagline: "İşletmeler için ürün ve sipariş bazlı karlılık analizi masaüstü uygulaması.",
+    description:
+      "Satış, maliyet ve gider verilerini tek yerde toplayıp ürün, kategori ve müşteri bazında net kâr marjını hesaplayan bir masaüstü uygulaması. Excel ve muhasebe dosyalarından veri içe aktarır, dönemsel karşılaştırma raporları ve dışa aktarılabilir analiz çıktıları üretir. İnternet bağlantısı gerektirmeden yerel veritabanı üzerinde çalışır.",
+    category: "desktop",
+    status: "development",
+    year: 2026,
+    accent: "amber",
+    tech: ["Electron", "TypeScript", "React", "SQLite", "Tailwind CSS"],
+    cover: "/covers/karlilik-analizi.svg",
+    featured: false,
+    highlights: [
+      "Ürün ve sipariş bazlı net kâr marjı hesaplama",
+      "Excel/CSV içe ve dışa aktarma",
+      "Çevrimdışı çalışan yerel veritabanı",
     ],
   },
   {

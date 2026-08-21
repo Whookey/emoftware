@@ -62,6 +62,15 @@ export const accents: Record<AccentKey, AccentStyle> = {
     hoverBorder: "hover:border-emerald-400/35",
     line: "from-transparent via-emerald-400 to-transparent",
   },
+  amber: {
+    hex: "#fbbf24",
+    text: "text-amber-300",
+    dot: "bg-amber-400",
+    softBg: "bg-amber-400/10",
+    border: "border-amber-400/30",
+    hoverBorder: "hover:border-amber-400/35",
+    line: "from-transparent via-amber-400 to-transparent",
+  },
 };
 
 /** Bilinmeyen bir anahtar gelirse mor'a düşer. */

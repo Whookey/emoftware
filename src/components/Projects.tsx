@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import {
@@ -124,20 +123,6 @@ export function Projects() {
             ))}
           </AnimatePresence>
 
-          {/* Büyümeye devam eden ekosistemi anlatan şerit — grid'in tamamını kaplar */}
-          <motion.div layout className="md:col-span-2 xl:col-span-3">
-            <div className="group flex flex-col items-center gap-5 rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.015] px-8 py-10 text-center transition-colors duration-500 hover:border-violet-400/30 hover:bg-white/[0.03] sm:flex-row sm:text-left">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] transition-all duration-500 group-hover:border-violet-400/40 group-hover:shadow-[0_0_28px_-6px_rgba(139,92,246,0.9)]">
-                <Plus className="h-5 w-5 text-white/40 transition-colors duration-500 group-hover:text-violet-300" />
-              </span>
-              <div>
-                <p className="text-sm font-medium text-white/80">Sıradaki proje</p>
-                <p className="text-fg-subtle mt-1.5 text-[13px] leading-relaxed">
-                  Ekosistem sürekli büyüyor — yeni ürünler şu anda geliştirme aşamasında.
-                </p>
-              </div>
-            </div>
-          </motion.div>
         </motion.div>
       </div>
     </section>
