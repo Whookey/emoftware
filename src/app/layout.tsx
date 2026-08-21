@@ -12,10 +12,16 @@ const inter = Inter({
   display: "swap",
 });
 
+/**
+ * Mono yazı tipi yalnızca küçük etiketlerde ve sayaçlarda kullanılıyor.
+ * Ön yüklemesi kapalı: ilk boyamada yarışan 4 font dosyası yerine 2 kalıyor,
+ * mono metinler de sistem monosuyla çizilip font gelince yerine oturuyor.
+ */
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin", "latin-ext"],
   variable: "--font-mono-jetbrains",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -78,6 +84,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr" className={`${inter.variable} ${jetBrainsMono.variable} dark`}>
+      <head>
+        {/*
+          JavaScript kapalıysa "görünce belir" blokları gizli kalmasın.
+          Tek kural, birkaç yüz bayt; sayfanın geri kalanı zaten statik HTML.
+        */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1;transform:none}`}</style>
+        </noscript>
+      </head>
       <body className="min-h-dvh bg-ink text-fg antialiased">
         {/* Klavye kullanıcıları için içeriğe atlama bağlantısı */}
         <a

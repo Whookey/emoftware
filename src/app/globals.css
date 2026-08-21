@@ -3,6 +3,11 @@
 /* ==========================================================================
    EMOFTWARE — TASARIM SİSTEMİ
    Koyu (dark-first) + neon vurgu. Tüm renk ve tipografi jetonları burada.
+
+   Performans notu: arka plandaki neon ışıklar `filter: blur()` ile değil,
+   doğrudan radial-gradient ile çiziliyor. Görsel sonuç neredeyse aynı ama
+   tarayıcı her karede devasa bir bulanıklık hesaplamak zorunda kalmıyor —
+   özellikle telefonda kaydırma akıcılığındaki farkı bu yapıyor.
    ========================================================================== */
 
 @theme {
@@ -32,46 +37,61 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-marquee: marquee 42s linear infinite;
-  --animate-drift: drift 18s ease-in-out infinite;
-  --animate-drift-slow: drift 26s ease-in-out infinite reverse;
-  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
-  --animate-scan: scan 8s linear infinite;
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 5s ease-in-out infinite;
+  --animate-rise: rise 0.7s var(--ease-out-expo) both;
+  --animate-scroll-hint: scroll-hint 2s ease-in-out infinite;
 
   @keyframes marquee {
     from {
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
     }
     to {
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
     }
   }
 
+  /* Yalnızca transform oynatılır; düzen yeniden hesaplanmaz. */
   @keyframes drift {
     0%,
     100% {
       transform: translate3d(0, 0, 0) scale(1);
     }
     50% {
-      transform: translate3d(2.5rem, -1.75rem, 0) scale(1.08);
+      transform: translate3d(2rem, -1.5rem, 0) scale(1.06);
     }
   }
 
   @keyframes pulse-glow {
     0%,
     100% {
-      opacity: 0.45;
+      opacity: 0.5;
     }
     50% {
       opacity: 0.85;
     }
   }
 
-  @keyframes scan {
+  @keyframes rise {
     from {
-      transform: translateY(-100%);
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
     }
     to {
-      transform: translateY(400%);
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes scroll-hint {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+    50% {
+      transform: translate3d(0, 10px, 0);
+      opacity: 0.2;
     }
   }
 }
@@ -99,7 +119,6 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
@@ -131,9 +150,34 @@
     background: #3f3f46;
   }
 
+  /* ------------------------------------------------------------------ *
+   * Görüş alanına girince beliren bloklar.
+   * Tek bir IntersectionObserver `data-reveal` değerini "shown" yapıyor;
+   * animasyonun kendisi tamamen CSS. JavaScript kapalıysa layout.tsx
+   * içindeki <noscript> kuralı devreye girip her şeyi görünür bırakıyor.
+   * ------------------------------------------------------------------ */
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity 0.65s var(--ease-out-expo),
+      transform 0.65s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  [data-reveal="shown"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
     }
     *,
     *::before,
@@ -172,10 +216,30 @@
 
 /** Yarı saydam, bulanıklaştırılmış cam yüzey. */
 @utility glass {
-  background-color: color-mix(in oklab, #16161c 55%, transparent);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  background-color: color-mix(in oklab, #16161c 62%, transparent);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
   border: 1px solid color-mix(in oklab, white 8%, transparent);
+}
+
+/** Sayfanın üstündeki neon ışık havuzu — üç ışık, tek katman, sıfır blur. */
+@utility bg-aurora {
+  background-image: radial-gradient(
+      42rem 32rem at 50% -4rem,
+      rgba(139, 92, 246, 0.3),
+      transparent 62%
+    ),
+    radial-gradient(32rem 28rem at -6% 26%, rgba(34, 211, 238, 0.2), transparent 62%),
+    radial-gradient(34rem 30rem at 106% 96%, rgba(217, 70, 239, 0.18), transparent 62%);
+}
+
+/** Tek renkli ışık havuzu; rengi `--glow` değişkeniyle verilir. */
+@utility bg-glow {
+  background-image: radial-gradient(
+    closest-side,
+    var(--glow, rgba(139, 92, 246, 0.22)),
+    transparent 100%
+  );
 }
 
 /** İnce teknik ızgara dokusu (arka planlar için). */

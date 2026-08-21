@@ -13,15 +13,16 @@ export function Process() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Çalışma biçimi"
-          title="Dört adımda"
-          accent="fikirden yayına."
+          eyebrow="Nasıl çalışıyorum"
+          title="Dört adım,"
+          accent="sürpriz yok."
+          description="Her adımda ne olduğunu görüyorsun. İşin sonunda ortaya ne çıkacağını merak ederek beklemek zorunda kalmıyorsun."
         />
 
         <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.05] md:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, index) => (
-            <Reveal key={step.step} delay={index * 0.08} className="h-full">
-              <li className="bg-ink/90 group relative h-full list-none p-7 backdrop-blur-sm transition-colors duration-500 hover:bg-white/[0.025]">
+            <Reveal key={step.step} delay={index * 0.07} className="h-full">
+              <li className="bg-ink/90 group relative h-full list-none p-7 transition-colors duration-500 hover:bg-white/[0.025]">
                 {/* Üstte beliren neon çizgi */}
                 <span
                   aria-hidden="true"

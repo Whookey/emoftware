@@ -32,7 +32,7 @@ export function SectionHeading({
       )}
     >
       <Reveal>
-        <span className="border-white/10 bg-white/[0.03] text-fg-muted inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-[0.18em] uppercase backdrop-blur-sm">
+        <span className="border-white/10 bg-white/[0.03] text-fg-muted inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-[0.18em] uppercase">
           <span className="bg-neon-cyan relative flex h-1.5 w-1.5 rounded-full">
             <span className="bg-neon-cyan absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" />
           </span>

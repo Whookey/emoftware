@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import type { CSSProperties } from "react";
 
 import { services } from "@/data/services";
 import { getAccent } from "@/lib/accents";
@@ -18,10 +19,10 @@ export function Services() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Yetkinlikler"
-          title="Uçtan uca"
-          accent="ürün geliştirme."
-          description="Fikrin ilk taslağından canlı ortamdaki ilk kullanıcısına kadar tüm süreci tek ekiple yürütüyoruz."
+          eyebrow="Ne yapıyorum"
+          title="Fikirden ilk kullanıcıya,"
+          accent="hepsi bende."
+          description="Ürünün tasarımı, kodu, yayına alınması ve sonrasındaki bakımı — arada başka birine ihtiyacın olmuyor."
           align="center"
           className="mx-auto"
         />
@@ -32,19 +33,19 @@ export function Services() {
             const Icon = service.icon;
 
             return (
-              <Reveal key={service.title} delay={index * 0.06} className="h-full">
+              <Reveal key={service.title} delay={index * 0.05} className="h-full">
                 <article
                   className={cn(
-                    "group bg-surface/30 relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] p-7 backdrop-blur-sm",
+                    "group bg-surface/30 relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] p-7",
                     "transition-all duration-500 hover:-translate-y-1 hover:bg-white/[0.03]",
                     accent.hoverBorder,
                   )}
+                  style={{ "--glow": accent.hex } as CSSProperties}
                 >
                   {/* Köşeden sızan neon */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-50"
-                    style={{ background: accent.hex }}
+                    className="bg-glow pointer-events-none absolute -top-20 -right-20 h-52 w-52 opacity-0 transition-opacity duration-700 group-hover:opacity-40"
                   />
 
                   {/* İkon */}
@@ -56,11 +57,6 @@ export function Services() {
                     )}
                   >
                     <Icon className={cn("h-5.5 w-5.5", accent.text)} strokeWidth={1.75} />
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-xl opacity-0 blur-lg transition-opacity duration-500 group-hover:opacity-60"
-                      style={{ background: accent.hex }}
-                    />
                   </span>
 
                   <h3 className="mt-6 text-lg font-semibold tracking-[-0.015em] text-white">

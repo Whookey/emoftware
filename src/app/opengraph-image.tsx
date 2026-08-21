@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 import { projects } from "@/data/projects";
-import { site } from "@/data/site";
+import { hero, site } from "@/data/site";
 
 export const alt = site.title;
 export const size = { width: 1200, height: 630 };
@@ -79,8 +79,8 @@ export default function OpengraphImage() {
               letterSpacing: "-0.045em",
             }}
           >
-            <div style={{ display: "flex" }}>Dijital fikirlerin</div>
-            <div style={{ display: "flex", color: "#c4b5fd" }}>koda dönüştüğü yer.</div>
+            <div style={{ display: "flex" }}>{hero.titleLines[0]}</div>
+            <div style={{ display: "flex", color: "#c4b5fd" }}>{hero.titleLines[1]}</div>
           </div>
 
           <div
@@ -92,8 +92,7 @@ export default function OpengraphImage() {
               lineHeight: 1.4,
             }}
           >
-            SaaS ürünleri, içerik platformları ve web uygulamaları geliştiren bağımsız yazılım
-            stüdyosu.
+            Web, mobil ve masaüstü ürünlerini fikirden yayına kadar tek başıma geliştiriyorum.
           </div>
         </div>
 

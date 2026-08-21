@@ -1,41 +1,37 @@
 /**
  * ============================================================================
- *  EMOFTWARE — PROJE KAYIT DEFTERİ
+ *  EMOFTWARE — PROJELER
  * ============================================================================
  *
- *  Siteye yeni bir proje eklemek için TEK yapman gereken:
- *  aşağıdaki `projects` dizisine yeni bir nesne eklemek.
- *  Hiçbir bileşene (component) veya UI koduna dokunmana gerek yok —
- *  grid, filtreler, sayaçlar, sitemap ve SEO otomatik olarak güncellenir.
+ *  Yeni bir proje eklemek için aşağıdaki `projects` dizisine bir nesne eklemen
+ *  yeterli. Bileşenlere dokunmana gerek yok: grid, filtreler, sayaçlar ve SEO
+ *  bu dosyadan besleniyor.
  *
- *  ── Hızlı şablon (kopyala-yapıştır) ────────────────────────────────────────
+ *  ── Şablon ─────────────────────────────────────────────────────────────────
  *
  *    {
  *      slug: "yeni-proje",
  *      name: "Yeni Proje",
- *      tagline: "Tek cümlelik çarpıcı tanım.",
- *      description: "İki cümlelik daha detaylı açıklama.",
+ *      tagline: "Tek cümlede ne işe yaradığı.",
+ *      description: "İki cümlelik açıklama.",
  *      category: "web",               // "web" | "mobile" | "desktop"
- *      status: "live",                // "live" | "beta" | "development" | "concept"
+ *      status: "live",                // "live" | "beta"
  *      year: 2026,
  *      accent: "cyan",                // "cyan" | "violet" | "fuchsia" | "emerald" | "amber"
  *      tech: ["Next.js", "TypeScript"],
  *      cover: "/covers/yeni-proje.svg",
- *      url: "https://ornek.com",      // yoksa alanı tamamen sil -> "Yakında" rozeti
- *      featured: true,                // ana sayfada öne çıkar
+ *      url: "https://ornek.com",      // adres yoksa bu satırı hiç yazma
+ *      featured: true,                // ana sayfada büyük kart
  *      highlights: ["Özellik 1", "Özellik 2"],
  *    },
  *
- *  ── Kapak görseli ──────────────────────────────────────────────────────────
- *  `cover` alanı hem yerel bir dosya (`/covers/x.svg`, `/covers/x.png`)
- *  hem de tam bir URL kabul eder. Görseli `public/covers/` içine at, yeter.
- *  İdeal en-boy oranı 16:10 (örn. 1200×750).
+ *  Kapak görselini `public/covers/` içine at; 16:10 oranı (örn. 1200×750) ideal.
  * ============================================================================
  */
 
 export type ProjectCategoryId = "web" | "mobile" | "desktop";
 
-export type ProjectStatus = "live" | "beta" | "development" | "concept";
+export type ProjectStatus = "live" | "beta";
 
 export type AccentKey = "cyan" | "violet" | "fuchsia" | "emerald" | "amber";
 
@@ -46,11 +42,11 @@ export interface Project {
   name: string;
   /** Kartta başlığın altında çıkan tek cümlelik tanım. */
   tagline: string;
-  /** Kart gövdesindeki açıklama (1–2 cümle). */
+  /** Kart gövdesindeki açıklama (1–3 cümle). */
   description: string;
   category: ProjectCategoryId;
   status: ProjectStatus;
-  /** Yayına alındığı / başlandığı yıl. */
+  /** Yayına alındığı yıl. */
   year: number;
   /** Kartın neon vurgu rengi. */
   accent: AccentKey;
@@ -58,13 +54,13 @@ export interface Project {
   tech: string[];
   /** Kapak görseli: yerel yol veya tam URL. */
   cover: string;
-  /** Canlı adres. Yoksa kart "Yakında" durumunda render edilir. */
+  /** Canlı adres. Henüz yoksa alanı hiç yazma. */
   url?: string;
   /** Kaynak kod adresi (opsiyonel). */
   repo?: string;
   /** Öne çıkan projeler grid'de daha büyük render edilir. */
   featured?: boolean;
-  /** Kart açıklamasının altındaki kısa özellik maddeleri. */
+  /** Kart açıklamasının altındaki kısa maddeler. */
   highlights?: string[];
 }
 
@@ -79,21 +75,9 @@ export interface ProjectCategory {
 }
 
 export const projectCategories: ProjectCategory[] = [
-  {
-    id: "web",
-    label: "Web",
-    description: "Web uygulamaları, portaller ve kurumsal siteler.",
-  },
-  {
-    id: "mobile",
-    label: "Mobil",
-    description: "iOS ve Android için mobil uygulamalar.",
-  },
-  {
-    id: "desktop",
-    label: "Masaüstü",
-    description: "Windows, macOS ve Linux için masaüstü uygulamaları.",
-  },
+  { id: "web", label: "Web", description: "Tarayıcıda çalışan siteler ve uygulamalar." },
+  { id: "mobile", label: "Mobil", description: "iOS ve Android uygulamaları." },
+  { id: "desktop", label: "Masaüstü", description: "Bilgisayara kurulan programlar." },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -103,8 +87,6 @@ export const projectCategories: ProjectCategory[] = [
 export const projectStatusLabels: Record<ProjectStatus, string> = {
   live: "Yayında",
   beta: "Beta",
-  development: "Geliştiriliyor",
-  concept: "Konsept",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -115,9 +97,9 @@ export const projects: Project[] = [
   {
     slug: "astrova",
     name: "Astrova",
-    tagline: "Yapay zekâ destekli astroloji ve sosyal astroloji platformu.",
+    tagline: "Doğum haritanı çıkarıp yapay zekâyla yorumlayan astroloji uygulaması.",
     description:
-      "Doğum tarihi, saati ve yerinden gerçek efemeris verisiyle natal harita hesaplayıp yapay zekâ ile kişiye özel yorumlara dönüştürüyor. Günlük burç analizleri, sinastri uyumu, sosyal akış ve satın alınabilir PDF raporları web ve mobil uygulamada sunuluyor.",
+      "Doğum tarihi, saati ve yeriyle gerçek gökyüzü verisinden natal harita çıkarıyor, sonra bunu yapay zekâya okunur bir yoruma çevirtiyor. Günlük burç yorumları, ilişki uyumu ve isteyene PDF rapor da var. Hem web sitesi hem telefon uygulaması olarak çalışıyor.",
     category: "web",
     status: "live",
     year: 2026,
@@ -127,17 +109,17 @@ export const projects: Project[] = [
     url: "https://astro-va.com",
     featured: true,
     highlights: [
-      "Efemeris tabanlı natal harita ve sinastri analizi",
-      "12 burç için her gün otomatik üretilen yorumlar",
-      "Ödeme sonrası e-postayla teslim edilen PDF rapor",
+      "Gerçek gökyüzü verisiyle natal harita ve ilişki uyumu",
+      "12 burç için her gün yenilenen yorumlar",
+      "Ödemenin ardından e-postayla gelen PDF rapor",
     ],
   },
   {
     slug: "gta-vice-news",
     name: "GTA Vice News",
-    tagline: "GTA evreni için çok dilli haber ve topluluk portalı.",
+    tagline: "GTA oyuncuları için haber ve topluluk sitesi.",
     description:
-      "Oyun dünyasının en hızlı büyüyen başlıklarından biri için kurulmuş, çok dilli yayın akışına ve üyelik sistemine sahip bir içerik platformu. Editöryel iş akışı, SEO ve performans en baştan tasarlandı.",
+      "Oyun tarafındaki haberleri tek yerden takip etmek isteyenler için kurduğum bir site. Birkaç dilde yayın yapıyor, üye olup yorum yazabiliyorsun. Hızlı açılması ve aramalarda çıkması en baştan işin parçasıydı.",
     category: "web",
     status: "live",
     year: 2026,
@@ -147,66 +129,28 @@ export const projects: Project[] = [
     url: "https://gtavicenews.com",
     featured: true,
     highlights: [
-      "Çok dilli yönlendirme ve içerik yönetimi",
-      "Üyelik, oturum ve yorum sistemi",
-      "Arama motorları için optimize edilmiş yapı",
-    ],
-  },
-  {
-    slug: "nexlytics",
-    name: "Nexlytics",
-    tagline: "Çerezsiz, gizlilik odaklı web analitiği.",
-    description:
-      "KVKK ve GDPR ile uyumlu, çerez banner'ı gerektirmeyen hafif bir analitik servisi. Tek satırlık script ile kurulur, ziyaretçi verisini anonimleştirerek gerçek zamanlı panelde gösterir.",
-    category: "web",
-    status: "development",
-    year: 2026,
-    accent: "cyan",
-    tech: ["Next.js", "TypeScript", "Cloudflare Workers", "ClickHouse", "Tailwind CSS"],
-    cover: "/covers/nexlytics.svg",
-    featured: false,
-    highlights: [
-      "Çerez ve kişisel veri toplamayan izleme",
-      "1 KB'ın altında istemci script'i",
-      "Uç noktada (edge) çalışan veri toplama",
+      "Birden fazla dilde yayın",
+      "Üyelik, giriş ve yorum sistemi",
+      "Hızlı açılan, aramada görünen sayfalar",
     ],
   },
   {
     slug: "karlilik-analizi",
     name: "Karlılık Analizi",
-    tagline: "İşletmeler için ürün ve sipariş bazlı karlılık analizi masaüstü uygulaması.",
+    tagline: "Hangi üründen ne kadar kazandığını gösteren masaüstü programı.",
     description:
-      "Satış, maliyet ve gider verilerini tek yerde toplayıp ürün, kategori ve müşteri bazında net kâr marjını hesaplayan bir masaüstü uygulaması. Excel ve muhasebe dosyalarından veri içe aktarır, dönemsel karşılaştırma raporları ve dışa aktarılabilir analiz çıktıları üretir. İnternet bağlantısı gerektirmeden yerel veritabanı üzerinde çalışır.",
+      "Satışları, maliyetleri ve giderleri tek yerde toplayıp \"bu ürün gerçekten kazandırıyor mu?\" sorusuna net bir cevap veriyor. Excel dosyanı içeri alıyor, dönemleri karşılaştırıyor, çıkan raporu dışarı veriyor. İnternet bağlantısı istemiyor; veriler bilgisayarın dışına çıkmıyor.",
     category: "desktop",
-    status: "development",
+    status: "live",
     year: 2026,
     accent: "amber",
     tech: ["Electron", "TypeScript", "React", "SQLite", "Tailwind CSS"],
     cover: "/covers/karlilik-analizi.svg",
     featured: false,
     highlights: [
-      "Ürün ve sipariş bazlı net kâr marjı hesaplama",
-      "Excel/CSV içe ve dışa aktarma",
-      "Çevrimdışı çalışan yerel veritabanı",
-    ],
-  },
-  {
-    slug: "draftly",
-    name: "Draftly",
-    tagline: "Ekipler için yapay zekâ destekli içerik üretim stüdyosu.",
-    description:
-      "Marka tonunu öğrenen, içerik takvimi oluşturan ve tek panelden çok kanallı yayına hazır metinler üreten bir üretkenlik aracı. Taslaktan onaya kadar tüm süreci tek akışta yönetir.",
-    category: "web",
-    status: "beta",
-    year: 2026,
-    accent: "emerald",
-    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Tailwind CSS", "AI API"],
-    cover: "/covers/draftly.svg",
-    featured: false,
-    highlights: [
-      "Marka sesine göre eğitilen içerik motoru",
-      "Takvim ve onay akışı yönetimi",
-      "Çoklu kanal için tek tıkla uyarlama",
+      "Ürün ve sipariş bazında net kâr",
+      "Excel/CSV dosyalarını içeri al, raporu dışarı ver",
+      "İnternetsiz çalışır, veriler bilgisayarda kalır",
     ],
   },
 ];
@@ -247,14 +191,11 @@ export function getAllTech() {
   );
 }
 
-/** Hero ve footer'daki canlı sayaçlar. */
+/** Hero'daki sayaçlar. */
 export function getProjectStats() {
   return {
     total: projects.length,
     live: projects.filter((project) => project.status === "live").length,
-    inProgress: projects.filter(
-      (project) => project.status === "beta" || project.status === "development",
-    ).length,
     technologies: getAllTech().length,
   };
 }

@@ -1,9 +1,7 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
 import { ArrowUpRight, Clock } from "lucide-react";
-import Image from "next/image";
-import type { MouseEvent } from "react";
+import { useRef, type CSSProperties, type PointerEvent } from "react";
 
 import {
   type Project,
@@ -24,51 +22,42 @@ interface ProjectCardProps {
 const statusStyles: Record<Project["status"], string> = {
   live: "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
   beta: "border-cyan-400/25 bg-cyan-400/10 text-cyan-300",
-  development: "border-violet-400/25 bg-violet-400/10 text-violet-300",
-  concept: "border-white/15 bg-white/[0.06] text-white/60",
 };
 
 export function ProjectCard({ project, index, className }: ProjectCardProps) {
   const accent = getAccent(project.accent);
-  const isLive = Boolean(project.url);
+  const hasLink = Boolean(project.url);
 
   const categoryLabel =
     projectCategories.find((category) => category.id === project.category)?.label ??
     project.category;
 
-  /* İmleci takip eden neon spotlight */
-  const mouseX = useMotionValue(-400);
-  const mouseY = useMotionValue(-400);
+  /* İmleci takip eden neon spotlight.
+     Konum React state'i yerine doğrudan CSS değişkenine yazılıyor:
+     fare her kıpırdadığında bileşen yeniden render edilmiyor. Ölçüm de
+     kare başına bir kez (rAF içinde) yapılıyor, dokunmatikte hiç çalışmıyor. */
+  const frame = useRef(0);
 
-  const spotlight = useMotionTemplate`radial-gradient(340px circle at ${mouseX}px ${mouseY}px, ${accent.hex}1f, transparent 72%)`;
+  function handlePointerMove(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "mouse" || frame.current) return;
 
-  function handleMouseMove(event: MouseEvent<HTMLElement>) {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    mouseX.set(event.clientX - bounds.left);
-    mouseY.set(event.clientY - bounds.top);
-  }
+    const card = event.currentTarget;
+    const { clientX, clientY } = event;
 
-  function handleMouseLeave() {
-    mouseX.set(-400);
-    mouseY.set(-400);
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${clientX - bounds.left}px`);
+      card.style.setProperty("--my", `${clientY - bounds.top}px`);
+    });
   }
 
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 28, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -12, scale: 0.98 }}
-      transition={{
-        duration: 0.55,
-        delay: Math.min(index * 0.07, 0.35),
-        ease: [0.16, 1, 0.3, 1],
-        layout: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
-      }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+    <article
+      data-reveal="hidden"
+      onPointerMove={handlePointerMove}
       className={cn(
-        "group bg-surface/40 relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] backdrop-blur-sm",
+        "group bg-surface/40 relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08]",
         "transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1",
         /* Geniş (öne çıkan) kartlar xl'de yatay yerleşime geçer —
            yoksa 16:10 kapak kartı aşırı uzatır ve grid dengesizleşir. */
@@ -79,14 +68,18 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
       style={
         {
           "--glow": accent.hex,
-        } as React.CSSProperties
+          "--reveal-delay": `${Math.min(index * 0.07, 0.28)}s`,
+        } as CSSProperties
       }
     >
       {/* İmleç spotlight'ı */}
-      <motion.div
+      <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: spotlight }}
+        style={{
+          background:
+            "radial-gradient(340px circle at var(--mx, 50%) var(--my, 0px), color-mix(in srgb, var(--glow) 14%, transparent), transparent 72%)",
+        }}
       />
 
       {/* Üst kenardaki neon çizgi */}
@@ -98,13 +91,6 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
         )}
       />
 
-      {/* Dışa taşan yumuşak parlama */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-px -z-20 rounded-2xl opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-40"
-        style={{ background: accent.hex }}
-      />
-
       {/* ---------------- Kapak ---------------- */}
       <div
         className={cn(
@@ -113,12 +99,18 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
             "xl:aspect-auto xl:w-[56%] xl:shrink-0 xl:border-r xl:border-b-0",
         )}
       >
-        <Image
+        {/* Kapaklar hafif birer SVG. Statik dışa aktarımda Next'in görüntü
+            bileşeni zaten optimizasyon yapmıyor; düz <img> hem daha az kod
+            hem de tarayıcının kendi lazy-load'u demek. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src={project.cover}
-          alt={`${project.name} kapak görseli`}
-          fill
-          sizes="(min-width: 1280px) 40vw, (min-width: 768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+          alt=""
+          width={1200}
+          height={750}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
         />
 
         {/* Alt karartma — rozetlerin okunurluğu için */}
@@ -128,7 +120,7 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
         <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-2">
           <span
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase backdrop-blur-md",
+              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase",
               statusStyles[project.status],
             )}
           >
@@ -143,7 +135,7 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
             {projectStatusLabels[project.status]}
           </span>
 
-          <span className="inline-flex items-center rounded-full border border-white/12 bg-black/50 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-white/70 uppercase backdrop-blur-md">
+          <span className="inline-flex items-center rounded-full border border-white/12 bg-black/50 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-white/70 uppercase">
             {categoryLabel}
           </span>
         </div>
@@ -164,20 +156,12 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
             <p className={cn("mt-1.5 text-sm leading-snug", accent.text)}>{project.tagline}</p>
           </div>
 
-          <span
-            className={cn(
-              "mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] transition-all duration-300",
-              isLive && "group-hover:border-white/25 group-hover:bg-white/[0.1]",
-            )}
-          >
-            <ArrowUpRight
-              className={cn(
-                "h-4 w-4 text-white/45 transition-all duration-300",
-                isLive && "group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
-                isLive && "group-hover:text-white",
-              )}
-            />
-          </span>
+          {/* Ok yalnızca gidilecek bir adres varsa: yoksa tıklanır sanılıyor. */}
+          {hasLink && (
+            <span className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] transition-all duration-300 group-hover:border-white/25 group-hover:bg-white/[0.1]">
+              <ArrowUpRight className="h-4 w-4 text-white/45 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+            </span>
+          )}
         </div>
 
         <p className="text-fg-muted text-pretty-tr mt-4 text-[15px] leading-relaxed">
@@ -214,18 +198,18 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
         <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4">
           <span className="text-fg-subtle font-mono text-xs">{project.year}</span>
 
-          {isLive ? (
+          {hasLink ? (
             <span className="text-fg-muted flex items-center gap-1.5 font-mono text-xs transition-colors duration-300 group-hover:text-white">
               {project.url?.replace(/^https?:\/\//, "").replace(/\/$/, "")}
             </span>
           ) : (
-            <span className="text-fg-subtle font-mono text-xs">Yakında</span>
+            <span className="text-fg-subtle font-mono text-xs">Adresi yakında</span>
           )}
         </div>
       </div>
 
       {/* Kartın tamamını tıklanabilir yapan erişilebilir bağlantı */}
-      {isLive && (
+      {hasLink && (
         <a
           href={project.url}
           target="_blank"
@@ -235,6 +219,6 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
           <span className="sr-only">{project.name} projesini yeni sekmede aç</span>
         </a>
       )}
-    </motion.article>
+    </article>
   );
 }

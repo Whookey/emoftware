@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail } from "lucide-react";
+import type { CSSProperties } from "react";
 
 import { projects } from "@/data/projects";
 import { contact, navLinks, site, socials } from "@/data/site";
@@ -8,37 +9,35 @@ import { Logo, socialIcons } from "./ui/BrandIcons";
 export function Footer() {
   const year = new Date().getFullYear();
 
-  /* Yalnızca canlı projeler footer'da listelenir */
-  const liveProjects = projects.filter((project) => project.url);
+  /* Yayında olan projeler footer'da listelenir; adresi olmayanlar düz metin. */
+  const liveProjects = projects.filter((project) => project.status === "live");
 
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.07]">
       {/* Zeminden yükselen ışık */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-56 left-1/2 h-[28rem] w-[60rem] -translate-x-1/2 opacity-50 blur-[130px]"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(139,92,246,0.30) 0%, rgba(34,211,238,0.10) 50%, transparent 72%)",
-        }}
+        className="bg-glow pointer-events-none absolute -bottom-64 left-1/2 h-[32rem] w-[64rem] -translate-x-1/2"
+        style={{ "--glow": "rgba(139,92,246,0.18)" } as CSSProperties}
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
+        {/* Tablette tek sütuna düşüp sağ yarıyı boş bırakmasın diye sm'de iki sütun. */}
+        <div className="grid gap-12 py-16 sm:grid-cols-2 sm:py-20 lg:grid-cols-12">
           {/* Marka */}
-          <div className="lg:col-span-5">
+          <div className="sm:col-span-2 lg:col-span-5">
             <a href="#top" className="inline-block transition-opacity hover:opacity-80">
               <Logo />
             </a>
 
             <p className="text-fg-muted text-pretty-tr mt-5 max-w-sm text-[15px] leading-relaxed">
-              Kendi ürünlerini geliştiren bağımsız bir yazılım stüdyosu. Fikirden yayına,
-              ölçeklenebilir dijital ürünler kuruyoruz.
+              Tek kişilik bir yazılım atölyesi. Kendi ürünlerimi yazıyorum, isteyene de
+              aynısını baştan sona kuruyorum.
             </p>
 
             <a
               href={`mailto:${contact.email}`}
-              className="group text-fg-muted mt-6 inline-flex items-center gap-2.5 text-sm transition-colors hover:text-white"
+              className="group text-fg-muted mt-6 inline-flex items-center gap-2.5 py-1 text-sm transition-colors hover:text-white"
             >
               <Mail className="h-4 w-4 transition-colors group-hover:text-cyan-300" />
               {contact.email}
@@ -60,10 +59,6 @@ export function Footer() {
                         aria-label={social.label}
                         className="group relative grid h-10 w-10 place-items-center rounded-xl border border-white/[0.09] bg-white/[0.03] text-white/55 transition-all duration-300 hover:border-violet-400/40 hover:text-white"
                       >
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 rounded-xl bg-violet-500 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-40"
-                        />
                         <Icon className="relative h-4 w-4" />
                       </a>
                     </li>
@@ -73,23 +68,27 @@ export function Footer() {
             )}
           </div>
 
-          {/* Ekosistem */}
+          {/* Projeler */}
           <nav className="lg:col-span-3" aria-label="Projeler">
             <h2 className="text-fg-subtle font-mono text-[11px] tracking-[0.2em] uppercase">
-              Ekosistem
+              Projeler
             </h2>
             <ul className="mt-5 flex flex-col gap-3.5">
               {liveProjects.map((project) => (
                 <li key={project.slug}>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group text-fg-muted inline-flex items-center gap-1.5 text-[15px] transition-colors hover:text-white"
-                  >
-                    {project.name}
-                    <ArrowUpRight className="h-3.5 w-3.5 text-white/20 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-300" />
-                  </a>
+                  {project.url ? (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group text-fg-muted inline-flex items-center gap-1.5 py-1 text-[15px] transition-colors hover:text-white"
+                    >
+                      {project.name}
+                      <ArrowUpRight className="h-3.5 w-3.5 text-white/20 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-300" />
+                    </a>
+                  ) : (
+                    <span className="text-fg-muted inline-block py-1 text-[15px]">{project.name}</span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -105,7 +104,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-fg-muted text-[15px] transition-colors hover:text-white"
+                    className="text-fg-muted inline-block py-1 text-[15px] transition-colors hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -125,7 +124,7 @@ export function Footer() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 </span>
-                Sistemler aktif
+                Müsaitim
               </span>
               <p className="text-fg-subtle text-[13px] leading-relaxed">{contact.location}</p>
             </div>
@@ -144,7 +143,7 @@ export function Footer() {
             </p>
             <a
               href="#top"
-              className="text-fg-subtle group inline-flex items-center gap-1.5 text-[13px] transition-colors hover:text-white"
+              className="text-fg-subtle group inline-flex items-center gap-1.5 py-1 text-[13px] transition-colors hover:text-white"
             >
               Yukarı
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />

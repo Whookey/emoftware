@@ -1,13 +1,13 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import {
   getProjectFilters,
   getProjectsByCategory,
   type ProjectCategoryId,
 } from "@/data/projects";
+import { observeReveals } from "@/lib/reveal";
 import { cn } from "@/lib/utils";
 
 import { ProjectCard } from "./ProjectCard";
@@ -16,9 +16,12 @@ import { SectionHeading } from "./ui/SectionHeading";
 
 type FilterId = ProjectCategoryId | "all";
 
+/* Liste değişmediği için filtreler bir kez hesaplanır. */
+const filters = getProjectFilters();
+
 export function Projects() {
-  const filters = useMemo(() => getProjectFilters(), []);
   const [active, setActive] = useState<FilterId>("all");
+  const grid = useRef<HTMLDivElement>(null);
 
   const visible = useMemo(() => {
     const list = getProjectsByCategory(active);
@@ -31,99 +34,88 @@ export function Projects() {
     });
   }, [active]);
 
+  /* Filtre değişince listeye yeni giren kartları da belirme sırasına al. */
+  useEffect(() => {
+    observeReveals(grid.current);
+  }, [active]);
+
   return (
     <section id="projects" className="relative scroll-mt-28 py-24 sm:py-32">
-      {/* Bölüm arka planı */}
+      {/* Bölüm arka planı — bulanıklık filtresi yok, düz gradyan */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute top-1/4 -left-56 h-[36rem] w-[36rem] rounded-full opacity-40 blur-[130px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(34,211,238,0.22) 0%, transparent 68%)",
-          }}
+          className="bg-glow absolute top-1/4 -left-72 h-[40rem] w-[40rem]"
+          style={{ "--glow": "rgba(34,211,238,0.14)" } as CSSProperties}
         />
         <div
-          className="absolute -right-40 bottom-1/4 h-[34rem] w-[34rem] rounded-full opacity-40 blur-[130px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(217,70,239,0.20) 0%, transparent 68%)",
-          }}
+          className="bg-glow absolute -right-56 bottom-1/4 h-[38rem] w-[38rem]"
+          style={{ "--glow": "rgba(217,70,239,0.13)" } as CSSProperties}
         />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Ekosistem"
-          title="Kurduğumuz"
-          accent="ürünler."
-          description="Her biri gerçek bir ihtiyaçtan doğmuş, uçtan uca kendi geliştirdiğimiz projeler. Ekosistem büyümeye devam ediyor."
+          eyebrow="Projeler"
+          title="Şu ana kadar"
+          accent="yaptıklarım."
+          description="Hepsi gerçek bir ihtiyaçtan çıktı ve hepsini baştan sona kendim yazdım. Yenileri geldikçe buraya eklerim."
         />
 
         {/* Filtreler */}
-        <Reveal delay={0.2} className="mt-12">
-          <LayoutGroup id="project-filters">
-            <div
-              role="tablist"
-              aria-label="Proje kategorileri"
-              className="glass inline-flex flex-wrap items-center gap-1 rounded-2xl p-1.5"
-            >
-              {filters.map((filter) => {
-                const isActive = active === filter.id;
+        <Reveal delay={0.15} className="mt-12">
+          <div
+            role="tablist"
+            aria-label="Proje kategorileri"
+            className="glass inline-flex flex-wrap items-center gap-1 rounded-2xl p-1.5"
+          >
+            {filters.map((filter) => {
+              const isActive = active === filter.id;
 
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActive(filter.id as FilterId)}
-                    className={cn(
-                      "relative rounded-xl px-4 py-2 text-sm font-medium transition-colors duration-300",
-                      isActive ? "text-white" : "text-fg-muted hover:text-white",
-                    )}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="filter-pill"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 -z-10 rounded-xl border border-white/12 bg-gradient-to-b from-white/[0.14] to-white/[0.05] shadow-[0_0_24px_-6px_rgba(139,92,246,0.7)]"
-                      />
-                    )}
-                    <span className="flex items-center gap-1.5">
-                      {filter.label}
-                      <span
-                        className={cn(
-                          "font-mono text-[10px] transition-colors duration-300",
-                          isActive ? "text-cyan-300" : "text-fg-subtle",
-                        )}
-                      >
-                        {filter.count}
-                      </span>
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActive(filter.id as FilterId)}
+                  className={cn(
+                    "relative cursor-pointer rounded-xl px-4 py-2 text-sm font-medium transition-colors duration-300",
+                    isActive
+                      ? "border border-white/12 bg-gradient-to-b from-white/[0.14] to-white/[0.05] text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.7)]"
+                      : "text-fg-muted border border-transparent hover:text-white",
+                  )}
+                >
+                  <span className="flex items-center gap-1.5">
+                    {filter.label}
+                    <span
+                      className={cn(
+                        "font-mono text-[10px] transition-colors duration-300",
+                        isActive ? "text-cyan-300" : "text-fg-subtle",
+                      )}
+                    >
+                      {filter.count}
                     </span>
-                  </button>
-                );
-              })}
-            </div>
-          </LayoutGroup>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </Reveal>
 
         {/* Grid */}
-        <motion.div
-          layout
+        <div
+          ref={grid}
           className="mt-10 grid grid-cols-1 gap-6 [grid-auto-flow:dense] md:grid-cols-2 xl:grid-cols-3"
         >
-          <AnimatePresence mode="popLayout">
-            {visible.map((project, index) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                index={index}
-                className={cn(project.featured && "xl:col-span-2")}
-              />
-            ))}
-          </AnimatePresence>
-
-        </motion.div>
+          {visible.map((project, index) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              index={index}
+              className={cn(project.featured && "xl:col-span-2")}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import type { CSSProperties } from "react";
 
 import { contact } from "@/data/site";
 
@@ -15,18 +16,12 @@ export function Contact() {
               <div className="bg-ink absolute inset-0" />
               <div className="bg-grid absolute inset-0 opacity-70" />
               <div
-                className="animate-pulse-glow absolute -top-24 left-1/2 h-[34rem] w-[48rem] -translate-x-1/2 blur-[110px]"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at center, rgba(139,92,246,0.55) 0%, rgba(34,211,238,0.20) 45%, transparent 72%)",
-                }}
+                className="bg-glow animate-pulse-glow absolute -top-40 left-1/2 h-[38rem] w-[52rem] -translate-x-1/2"
+                style={{ "--glow": "rgba(139,92,246,0.34)" } as CSSProperties}
               />
               <div
-                className="absolute -bottom-32 left-1/2 h-[24rem] w-[38rem] -translate-x-1/2 blur-[110px]"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at center, rgba(217,70,239,0.30) 0%, transparent 70%)",
-                }}
+                className="bg-glow absolute -bottom-40 left-1/2 h-[26rem] w-[40rem] -translate-x-1/2"
+                style={{ "--glow": "rgba(217,70,239,0.2)" } as CSSProperties}
               />
             </div>
 
@@ -45,13 +40,13 @@ export function Contact() {
             </span>
 
             <h2 className="text-sheen mx-auto mt-8 max-w-3xl text-4xl font-semibold tracking-[-0.035em] text-balance sm:text-5xl md:text-6xl">
-              <span className="block">Bir fikriniz mi var?</span>
-              <span className="text-gradient mt-1 block">Konuşalım.</span>
+              <span className="block">Aklında bir şey mi var?</span>
+              <span className="text-gradient mt-1 block">Yaz bana.</span>
             </h2>
 
             <p className="text-fg-muted text-pretty-tr mx-auto mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
-              Yeni bir ürün, mevcut bir sistemin yeniden inşası ya da sadece bir fikir —
-              nereden başlarsanız başlayın, birlikte netleştirelim.
+              Yeni bir ürün olabilir, elindekini toparlamak olabilir, hatta sadece
+              &quot;şu yapılabilir mi&quot; sorusu bile olabilir. Yaz, birlikte bakalım.
             </p>
 
             <div className="mt-11 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -67,7 +62,7 @@ export function Contact() {
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 -z-30 bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-500 opacity-70 blur-xl transition-all duration-500 group-hover:opacity-100 group-hover:blur-2xl"
+                  className="absolute inset-0 -z-30 bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-500 opacity-70 blur-xl transition-opacity duration-500 group-hover:opacity-100"
                 />
                 <Mail className="h-4 w-4" />
                 {contact.email}
@@ -75,7 +70,7 @@ export function Contact() {
 
               <a
                 href="#projects"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.03] px-7 py-4 text-[15px] font-medium text-white/85 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/35 hover:bg-white/[0.07] hover:text-white sm:w-auto"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.03] px-7 py-4 text-[15px] font-medium text-white/85 transition-colors duration-300 hover:border-cyan-400/35 hover:bg-white/[0.07] hover:text-white sm:w-auto"
               >
                 Önce projelere bak
                 <ArrowUpRight className="h-4 w-4 text-white/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300" />

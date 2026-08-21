@@ -6,6 +6,7 @@ import { Process } from "@/components/Process";
 import { Projects } from "@/components/Projects";
 import { Services } from "@/components/Services";
 import { TechStack } from "@/components/TechStack";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import { projects } from "@/data/projects";
 import { contact, site, socials } from "@/data/site";
 
@@ -69,6 +70,7 @@ export default function HomePage() {
   return (
     <>
       <StructuredData />
+      <RevealObserver />
       <Navbar />
 
       <main id="main">

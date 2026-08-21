@@ -10,38 +10,38 @@
 export const site = {
   name: "emoftware",
   /** Tarayıcı sekmesi ve arama sonuçlarındaki başlık. */
-  title: "emoftware — Dijital Fikirlerin Koda Dönüştüğü Yer",
+  title: "emoftware — Kendi ürünlerini yazan bir yazılımcı",
   /** Meta açıklama (SEO). 150–160 karakter idealdir. */
   description:
-    "emoftware; SaaS ürünleri, içerik platformları ve web uygulamaları geliştiren bağımsız bir yazılım stüdyosu. Fikirden yayına, uçtan uca modern ürünler.",
+    "Bağımsız çalışan bir yazılımcıyım. Web sitelerini, mobil ve masaüstü uygulamalarını fikir aşamasından yayına kadar tek başıma geliştiriyorum.",
   /** Canlı alan adı — sitemap, OG etiketleri ve kanonik URL için kullanılır. */
   url: "https://emoftware.com",
   locale: "tr_TR",
   /** Arama motorları için anahtar kelimeler. */
   keywords: [
     "emoftware",
-    "yazılım stüdyosu",
-    "SaaS geliştirme",
-    "Next.js ajansı",
-    "web uygulaması geliştirme",
-    "ürün geliştirme",
+    "bağımsız yazılımcı",
+    "web sitesi yaptırma",
+    "Next.js geliştirici",
+    "masaüstü uygulama geliştirme",
+    "mobil uygulama geliştirme",
   ],
 } as const;
 
 /** Hero bölümündeki ana metinler. */
 export const hero = {
-  eyebrow: "Bağımsız yazılım stüdyosu",
-  titleLines: ["Dijital fikirlerin", "koda dönüştüğü yer."],
+  eyebrow: "Tek kişilik yazılım atölyesi",
+  titleLines: ["Aklımdaki şeyleri", "kodla yapıyorum."],
   description:
-    "emoftware, kendi ürünlerini geliştiren bir yazılım stüdyosudur. SaaS platformlarından içerik ekosistemlerine kadar, fikri alıp ölçeklenebilir bir ürüne dönüştürürüz — tasarımdan altyapıya, tek elden.",
-  primaryCta: { label: "Projeleri İncele", href: "#projects" },
-  secondaryCta: { label: "Neler Yapıyoruz", href: "#services" },
+    "emoftware benim atölyem. Bir fikri alıp gerçekten kullanılan bir ürüne çevirmek en sevdiğim iş; tasarımı da, kodu da, yayına alınması da bana ait. Aşağıda şu ana kadar çıkardıklarım var.",
+  primaryCta: { label: "Projelerime bak", href: "#projects" },
+  secondaryCta: { label: "Neler yapıyorum", href: "#services" },
 } as const;
 
 /** Yapışkan navigasyondaki bağlantılar. */
 export const navLinks = [
-  { label: "Ekosistem", href: "#projects" },
-  { label: "Yetkinlikler", href: "#services" },
+  { label: "Projeler", href: "#projects" },
+  { label: "Ne yapıyorum", href: "#services" },
   { label: "Teknoloji", href: "#stack" },
   { label: "İletişim", href: "#contact" },
 ] as const;
@@ -55,8 +55,8 @@ export const navLinks = [
  */
 export const contact = {
   email: "iletisim@emoftware.com",
-  location: "Türkiye — uzaktan çalışıyoruz",
-  availability: "Yeni iş birliklerine açık",
+  location: "Türkiye'den, uzaktan çalışıyorum",
+  availability: "Yeni işlere açığım",
 } as const;
 
 export interface SocialLink {

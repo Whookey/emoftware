@@ -1,9 +1,9 @@
 # emoftware.com
 
-emoftware markasının çatı web sitesi — geliştirilen tüm SaaS, web ve içerik projelerinin
-sergilendiği, koyu tema + neon vurgulu tek sayfalık vitrin.
+emoftware'in çatı sitesi — web, mobil ve masaüstü projelerinin sergilendiği,
+koyu tema + neon vurgulu tek sayfalık vitrin.
 
-**Teknoloji:** Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · Framer Motion · Lucide
+**Teknoloji:** Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · Lucide
 **Dağıtım:** Cloudflare (statik export → Workers Static Assets veya Pages)
 
 ---
@@ -43,13 +43,13 @@ Görseli `public/covers/` içine at. İdeal oran **16:10** (örn. 1200×750). SV
   name: "Yeni Proje",
   tagline: "Tek cümlelik çarpıcı tanım.",
   description: "İki cümlelik daha detaylı açıklama.",
-  category: "saas",                      // "saas" | "web" | "content" | "service"
-  status: "live",                        // "live" | "beta" | "development" | "concept"
+  category: "web",                       // "web" | "mobile" | "desktop"
+  status: "live",                        // "live" | "beta"
   year: 2026,
-  accent: "cyan",                        // "cyan" | "violet" | "fuchsia" | "emerald"
+  accent: "cyan",                        // "cyan" | "violet" | "fuchsia" | "emerald" | "amber"
   tech: ["Next.js", "TypeScript"],
   cover: "/covers/yeni-proje.svg",
-  url: "https://ornek.com",              // yoksa alanı SİL → "Yakında" rozeti çıkar
+  url: "https://ornek.com",              // adres yoksa alanı SİL → "Adresi yakında" yazar
   featured: true,                        // grid'de geniş, yatay kart olarak çıkar
   highlights: ["Özellik 1", "Özellik 2"],
 },
@@ -63,7 +63,27 @@ Hepsi bu. Kaydet, `npm run deploy` çalıştır.
   İlk `"web"` projeni eklediğin an "Web" filtresi kendiliğinden belirir.
 - **`featured: true`** olan projeler geniş ekranda 2 sütun kaplar ve yatay yerleşime geçer.
   İkiden fazla öne çıkan proje işaretlemeni önermem — hiyerarşi kaybolur.
-- **Sayaçlar** (Hero'daki 4 / 2 / 2 / 12) tamamen bu dosyadan hesaplanır.
+- **Sayaçlar** (Hero'daki "yayında olan proje" ve "kullandığım teknoloji") bu dosyadan
+  hesaplanır; elle güncellemen gereken bir sayı yok.
+
+---
+
+## Hız için konulmuş kurallar
+
+Site bilerek hafif tutuluyor; aşağıdakileri bozmadan düzenlemekte fayda var.
+
+- **Animasyon kütüphanesi yok.** Girişler ve belirmeler CSS ile yapılıyor. Sayfadaki
+  tek `IntersectionObserver` (`src/lib/reveal.ts`) blokların `data-reveal` değerini
+  çeviriyor, gerisini CSS hallediyor. Yeni bir blok için `<Reveal>` bileşenini kullan.
+- **Arka plandaki ışıklar `blur()` ile değil radial-gradient ile çiziliyor**
+  (`bg-aurora`, `bg-glow`). Dev `blur-[120px]` katmanları telefonda kaydırmayı
+  tökezletiyordu; aynı görüntüyü bedavaya alıyoruz.
+- **Görseller düz `<img>`** — statik dışa aktarımda Next görüntü bileşeni zaten
+  optimizasyon yapmıyor; `loading="lazy"` tarayıcının kendi işi.
+- **Ana başlığın telefondaki boyutu (2.5rem) bilinçli.** Daha büyüğünde Inter yüklenince
+  başlık bir satır uzayıp altındaki her şeyi aşağı itiyor (CLS).
+- Değişiklikten sonra `npm run build` çıktısındaki JS boyutuna göz at; ani bir artış
+  genelde araya sızan bir istemci bileşeni demektir.
 
 ---
 
@@ -73,7 +93,7 @@ Hepsi bu. Kaydet, `npm run deploy` çalıştır.
 | ---------------------------------- | ----------------------------------------- |
 | Projeler                           | `data/projects.ts`                        |
 | Başlık, açıklama, menü, sosyal, e-posta | `data/site.ts`                       |
-| Yetkinlik kartları, teknoloji yığını, süreç adımları | `data/services.ts`      |
+| "Ne yapıyorum" kartları, araçlar, çalışma adımları | `data/services.ts`        |
 | Renk paleti, tipografi, animasyonlar | `src/app/globals.css` (`@theme` bloğu)  |
 | Neon vurgu renkleri                | `src/lib/accents.ts`                      |
 

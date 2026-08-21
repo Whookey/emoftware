@@ -1,20 +1,20 @@
 /**
  * ============================================================================
- *  EMOFTWARE — YETKİNLİKLER & TEKNOLOJİ YIĞINI
+ *  EMOFTWARE — NE YAPIYORUM & KULLANDIĞIM ARAÇLAR
  * ============================================================================
- *  Yeni bir uzmanlık alanı eklemek için `services` dizisine,
- *  yeni bir teknoloji eklemek için `techStack` dizisine satır eklemen yeterli.
+ *  Yeni bir başlık eklemek için `services` dizisine,
+ *  yeni bir araç eklemek için `techStack` dizisine satır eklemen yeterli.
  * ============================================================================
  */
 
 import {
   Blocks,
-  Cloud,
   Gauge,
-  Layers,
-  type LucideIcon,
+  Monitor,
+  Newspaper,
   Palette,
-  Sparkles,
+  Repeat,
+  type LucideIcon,
 } from "lucide-react";
 
 import type { AccentKey } from "./projects";
@@ -24,63 +24,63 @@ export interface Service {
   description: string;
   icon: LucideIcon;
   accent: AccentKey;
-  /** Kartın altında listelenen somut çıktılar. */
+  /** Kartın altında listelenen somut maddeler. */
   capabilities: string[];
 }
 
 export const services: Service[] = [
   {
-    title: "SaaS Ürün Geliştirme",
+    title: "Web siteleri ve uygulamaları",
     description:
-      "Fikirden yayına, abonelik altyapısı ve çok kiracılı mimarisiyle birlikte eksiksiz bulut ürünleri kuruyoruz.",
-    icon: Layers,
-    accent: "violet",
-    capabilities: ["Çok kiracılı mimari", "Abonelik & ödeme", "Kullanıcı panelleri"],
-  },
-  {
-    title: "Web Uygulamaları",
-    description:
-      "Sunucu tarafı render, uç nokta dağıtımı ve modern erişilebilirlik standartlarıyla hızlı web arayüzleri.",
+      "Tanıtım sitesinden içine girip iş yapılan panellere kadar her türü. Telefonda da bilgisayarda da aynı rahatlıkta çalışması benim işim.",
     icon: Blocks,
     accent: "cyan",
-    capabilities: ["Next.js App Router", "Çok dilli yapı", "Erişilebilir arayüz"],
+    capabilities: ["Üyelik ve giriş", "Yönetim paneli", "Her ekrana uyan tasarım"],
   },
   {
-    title: "İçerik Platformları",
+    title: "Abonelikli ürünler",
     description:
-      "Editöryel iş akışı, üyelik ve topluluk özellikleriyle büyümeye hazır yayıncılık sistemleri.",
-    icon: Sparkles,
+      "Aylık ödemeyle çalışan ürünler kurmayı seviyorum. Kayıt, ödeme, fatura ve kullanıcının kendi paneli — hepsi bir arada.",
+    icon: Repeat,
+    accent: "violet",
+    capabilities: ["Ödeme ve abonelik", "Kullanıcı paneli", "Kullanım takibi"],
+  },
+  {
+    title: "İçerik ve haber siteleri",
+    description:
+      "Yazı yayınlanan, yorum yazılan, aramadan ziyaretçi gelen siteler. GTA Vice News'te bu işin her adımını baştan sona kurdum.",
+    icon: Newspaper,
     accent: "fuchsia",
-    capabilities: ["Editör iş akışı", "Üyelik & yorum", "İçerik yönetimi"],
+    capabilities: ["Yazı yayınlama akışı", "Üyelik ve yorumlar", "Çok dilli yapı"],
   },
   {
-    title: "Arayüz & Ürün Tasarımı",
+    title: "Masaüstü programları",
     description:
-      "Tasarım sistemi kurar, ürünün her ekranını tutarlı ve premium bir dille hayata geçiririz.",
+      "İnternet olmadan, doğrudan bilgisayarda çalışan programlar. Verisinin dışarı çıkmasını istemeyen işler için en rahat çözüm.",
+    icon: Monitor,
+    accent: "amber",
+    capabilities: ["Çevrimdışı çalışma", "Excel ile veri alışverişi", "Windows kurulum dosyası"],
+  },
+  {
+    title: "Arayüz tasarımı",
+    description:
+      "Kodlamadan önce ekranları da ben çiziyorum. Derdim süslemek değil; insanın aradığı şeyi iki saniyede bulması.",
     icon: Palette,
     accent: "violet",
-    capabilities: ["Tasarım sistemi", "Etkileşim tasarımı", "Prototipleme"],
+    capabilities: ["Ekran tasarımı", "Tutarlı bir görünüm", "Tıklanabilir örnek"],
   },
   {
-    title: "Bulut & Altyapı",
+    title: "Hız ve Google'da görünürlük",
     description:
-      "Uç noktada çalışan, otomatik ölçeklenen ve maliyeti öngörülebilir dağıtım hatları kurarız.",
-    icon: Cloud,
-    accent: "cyan",
-    capabilities: ["Edge dağıtım", "CI/CD hatları", "İzleme & loglama"],
-  },
-  {
-    title: "Performans & SEO",
-    description:
-      "Core Web Vitals, teknik SEO ve dönüşüm odaklı optimizasyonla ürünün görünür ve hızlı olmasını sağlarız.",
+      "Sitenin hızlı açılması ve aramalarda çıkması sonradan yapıştırılan bir şey değil. İkisini de en baştan işin parçası sayıyorum.",
     icon: Gauge,
     accent: "emerald",
-    capabilities: ["Core Web Vitals", "Teknik SEO", "Dönüşüm optimizasyonu"],
+    capabilities: ["Hızlı açılan sayfalar", "Arama motoru düzeni", "Ölçüm ve takip"],
   },
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Teknoloji yığını                                                           */
+/*  Kullandığım araçlar                                                        */
 /* -------------------------------------------------------------------------- */
 
 export interface TechGroup {
@@ -90,25 +90,25 @@ export interface TechGroup {
 
 export const techStack: TechGroup[] = [
   {
-    label: "Arayüz",
-    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    label: "Görünen taraf",
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   },
   {
-    label: "Sunucu",
-    items: ["Node.js", "PostgreSQL", "Supabase", "Prisma", "REST & tRPC"],
+    label: "Arka taraf",
+    items: ["Node.js", "PostgreSQL", "Supabase", "SQLite"],
   },
   {
-    label: "Altyapı",
-    items: ["Cloudflare", "Workers", "Docker", "GitHub Actions", "Edge CDN"],
+    label: "Mobil & masaüstü",
+    items: ["React Native", "Electron"],
   },
   {
-    label: "Ürün",
-    items: ["Figma", "Stripe", "Analytics", "SEO", "AI API"],
+    label: "Yayın & servisler",
+    items: ["Cloudflare", "Gemini AI", "Shopier"],
   },
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Çalışma biçimi                                                             */
+/*  Nasıl çalışıyorum                                                          */
 /* -------------------------------------------------------------------------- */
 
 export interface ProcessStep {
@@ -120,22 +120,26 @@ export interface ProcessStep {
 export const processSteps: ProcessStep[] = [
   {
     step: "01",
-    title: "Keşif",
-    description: "Problemi, kullanıcıyı ve kapsamı netleştiriyoruz. Kısa ama sert bir aşama.",
+    title: "Konuşuyoruz",
+    description:
+      "Önce ne istediğini anlıyorum. Kısa bir adım ama en önemlisi; burada yanlış anlaşılan bir cümle sonra haftalara mal oluyor.",
   },
   {
     step: "02",
-    title: "Tasarım",
-    description: "Akışları ve arayüzü kuruyor, ürünün dilini bir tasarım sistemine oturtuyoruz.",
+    title: "Çiziyorum",
+    description:
+      "Ekranları ve akışı çıkarıyorum. Kod yazmadan önce görüp konuşmak, sonradan söküp takmaktan çok daha kolay.",
   },
   {
     step: "03",
-    title: "Geliştirme",
-    description: "Ölçeklenebilir mimariyle inşa ediyor, her adımı canlıya yakın ortamda test ediyoruz.",
+    title: "Yazıyorum",
+    description:
+      "Asıl iş burada başlıyor. Parça parça ilerliyorum ve her adımda çalışan bir şey gösteriyorum; sonucu görmek için işin bitmesini beklemiyorsun.",
   },
   {
     step: "04",
-    title: "Yayın & Büyüme",
-    description: "Uç noktaya dağıtıyor, ölçüyor ve veriye göre iyileştirmeye devam ediyoruz.",
+    title: "Yayına alıyorum",
+    description:
+      "Yayına alıyorum ve sonrasında da takipte kalıyorum. Bir yer aksarsa haberim oluyor, gerekirse düzeltiyorum.",
   },
 ];
