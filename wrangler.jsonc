@@ -10,7 +10,10 @@
   // custom domain'i, DNS kaydini ve SSL sertifikasini kendisi olusturur.
   // NOT: Bir hostname'i buraya eklemeden once o hostname'e ait mevcut DNS
   // kaydi silinmis olmali; aksi halde deploy "record already exists" ile duser.
-  "routes": [{ "pattern": "emoftware.com", "custom_domain": true }],
+  "routes": [
+    { "pattern": "emoftware.com", "custom_domain": true },
+    { "pattern": "www.emoftware.com", "custom_domain": true }
+  ],
 
   "assets": {
     "directory": "./out",
