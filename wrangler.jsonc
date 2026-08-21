@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Cloudflare Workers uzerinde "Static Assets" olarak yayinlanir.
+  // Sunucu kodu yok -> sifir cold start, sinirsiz olceklenme, ucretsiz katmanda calisir.
+  "name": "emoftware-site",
+  "compatibility_date": "2026-08-01",
+
+  "assets": {
+    "directory": "./out",
+    // /hakkinda ve /hakkinda/ ayni sayfayi verir, .html uzantisi gizlenir
+    "html_handling": "auto-trailing-slash",
+    // bulunamayan yollarda Next'in 404 sayfasi doner
+    "not_found_handling": "404-page"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}

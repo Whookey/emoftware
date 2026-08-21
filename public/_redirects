@@ -1,0 +1,2 @@
+# www -> apex yonlendirmesi (Cloudflare tarafinda da Redirect Rule ile yapilabilir)
+https://www.emoftware.com/* https://emoftware.com/:splat 301

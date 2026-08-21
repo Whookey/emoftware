@@ -1,0 +1,11 @@
+# Depoda her zaman LF sakla — Cloudflare'in Linux derleyicileriyle tutarli olsun.
+* text=auto eol=lf
+
+# Ikili dosyalar
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary

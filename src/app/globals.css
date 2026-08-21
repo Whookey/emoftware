@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   EMOFTWARE — TASARIM SİSTEMİ
+   Koyu (dark-first) + neon vurgu. Tüm renk ve tipografi jetonları burada.
+   ========================================================================== */
+
+@theme {
+  /* --- Yüzeyler ------------------------------------------------------- */
+  --color-ink: #09090b;
+  --color-ink-soft: #0b0b0f;
+  --color-surface: #101014;
+  --color-surface-2: #16161c;
+
+  /* --- Metin ---------------------------------------------------------- */
+  --color-fg: #fafafa;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #71717a;
+
+  /* --- Neon vurgular --------------------------------------------------- */
+  --color-neon-cyan: #22d3ee;
+  --color-neon-violet: #8b5cf6;
+  --color-neon-fuchsia: #d946ef;
+  --color-neon-emerald: #34d399;
+
+  /* --- Tipografi ------------------------------------------------------- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-mono: var(--font-mono-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* --- Hareket ---------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-drift-slow: drift 26s ease-in-out infinite reverse;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+  --animate-scan: scan 8s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(2.5rem, -1.75rem, 0) scale(1.08);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes scan {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(400%);
+    }
+  }
+}
+
+/* ==========================================================================
+   Temel katman
+   ========================================================================== */
+
+@layer base {
+  * {
+    border-color: color-mix(in oklab, white 8%, transparent);
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* Yapışkan menünün altında kalmaması için bölüm hedeflerine üst boşluk */
+    scroll-padding-top: 6.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-neon-violet) 40%, transparent);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-neon-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* İnce, temaya uygun kaydırma çubuğu */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Özel yardımcı sınıflar
+   ========================================================================== */
+
+/** Neon gradyan metin — başlıkların vurgulu kelimeleri için. */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-neon-cyan) 0%,
+    var(--color-neon-violet) 45%,
+    var(--color-neon-fuchsia) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/** Beyazdan griye yumuşak geçişli başlık dolgusu. */
+@utility text-sheen {
+  background-image: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #8b8b94 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/** Yarı saydam, bulanıklaştırılmış cam yüzey. */
+@utility glass {
+  background-color: color-mix(in oklab, #16161c 55%, transparent);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid color-mix(in oklab, white 8%, transparent);
+}
+
+/** İnce teknik ızgara dokusu (arka planlar için). */
+@utility bg-grid {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, white 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, color-mix(in oklab, white 4%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/** Nokta ızgara dokusu. */
+@utility bg-dots {
+  background-image: radial-gradient(
+    color-mix(in oklab, white 8%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/** Kenarları yumuşatan maske — sonsuz ızgara hissi verir. */
+@utility mask-fade {
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 100%);
+}
+
+/** Yatay kenarları soldurur (marquee için). */
+@utility mask-x {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+/** Uzun metin bloklarını dengeli sardırır. */
+@utility text-pretty-tr {
+  text-wrap: pretty;
+  hyphens: manual;
+}
