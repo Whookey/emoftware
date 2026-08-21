@@ -15,7 +15,7 @@
  *      name: "Yeni Proje",
  *      tagline: "Tek cümlelik çarpıcı tanım.",
  *      description: "İki cümlelik daha detaylı açıklama.",
- *      category: "saas",              // "saas" | "web" | "content" | "service"
+ *      category: "web",               // "web" | "mobile" | "desktop"
  *      status: "live",                // "live" | "beta" | "development" | "concept"
  *      year: 2026,
  *      accent: "cyan",                // "cyan" | "violet" | "fuchsia" | "emerald"
@@ -33,7 +33,7 @@
  * ============================================================================
  */
 
-export type ProjectCategoryId = "saas" | "web" | "content" | "service";
+export type ProjectCategoryId = "web" | "mobile" | "desktop";
 
 export type ProjectStatus = "live" | "beta" | "development" | "concept";
 
@@ -80,24 +80,19 @@ export interface ProjectCategory {
 
 export const projectCategories: ProjectCategory[] = [
   {
-    id: "saas",
-    label: "SaaS",
-    description: "Abonelik tabanlı, çok kiracılı bulut ürünleri.",
-  },
-  {
     id: "web",
     label: "Web",
-    description: "Kurumsal siteler, portaller ve web uygulamaları.",
+    description: "Web uygulamaları, portaller ve kurumsal siteler.",
   },
   {
-    id: "content",
-    label: "İçerik",
-    description: "Yayıncılık, haber ve topluluk platformları.",
+    id: "mobile",
+    label: "Mobil",
+    description: "iOS ve Android için mobil uygulamalar.",
   },
   {
-    id: "service",
-    label: "Hizmet",
-    description: "API'ler, altyapı servisleri ve geliştirici araçları.",
+    id: "desktop",
+    label: "Masaüstü",
+    description: "Windows, macOS ve Linux için masaüstü uygulamaları.",
   },
 ];
 
@@ -123,7 +118,7 @@ export const projects: Project[] = [
     tagline: "Yapay zekâ destekli astroloji ve sosyal astroloji platformu.",
     description:
       "Doğum tarihi, saati ve yerinden gerçek efemeris verisiyle natal harita hesaplayıp yapay zekâ ile kişiye özel yorumlara dönüştürüyor. Günlük burç analizleri, sinastri uyumu, sosyal akış ve satın alınabilir PDF raporları web ve mobil uygulamada sunuluyor.",
-    category: "saas",
+    category: "web",
     status: "live",
     year: 2026,
     accent: "violet",
@@ -143,7 +138,7 @@ export const projects: Project[] = [
     tagline: "GTA evreni için çok dilli haber ve topluluk portalı.",
     description:
       "Oyun dünyasının en hızlı büyüyen başlıklarından biri için kurulmuş, çok dilli yayın akışına ve üyelik sistemine sahip bir içerik platformu. Editöryel iş akışı, SEO ve performans en baştan tasarlandı.",
-    category: "content",
+    category: "web",
     status: "live",
     year: 2026,
     accent: "fuchsia",
@@ -163,7 +158,7 @@ export const projects: Project[] = [
     tagline: "Çerezsiz, gizlilik odaklı web analitiği.",
     description:
       "KVKK ve GDPR ile uyumlu, çerez banner'ı gerektirmeyen hafif bir analitik servisi. Tek satırlık script ile kurulur, ziyaretçi verisini anonimleştirerek gerçek zamanlı panelde gösterir.",
-    category: "saas",
+    category: "web",
     status: "development",
     year: 2026,
     accent: "cyan",
@@ -182,7 +177,7 @@ export const projects: Project[] = [
     tagline: "Ekipler için yapay zekâ destekli içerik üretim stüdyosu.",
     description:
       "Marka tonunu öğrenen, içerik takvimi oluşturan ve tek panelden çok kanallı yayına hazır metinler üreten bir üretkenlik aracı. Taslaktan onaya kadar tüm süreci tek akışta yönetir.",
-    category: "saas",
+    category: "web",
     status: "beta",
     year: 2026,
     accent: "emerald",
