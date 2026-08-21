@@ -108,7 +108,7 @@ npm run deploy         # build + yayın
 ```
 
 Yapılandırma `wrangler.jsonc` dosyasında hazır. İlk yayından sonra site
-`emoftware-site.<hesabın>.workers.dev` adresinde açılır.
+`emoftware.<hesabın>.workers.dev` adresinde açılır.
 
 ### Yöntem B — Git ile otomatik dağıtım (her `push` yayına gider)
 
@@ -141,9 +141,24 @@ pull request'ler için de önizleme adresi üretilir.
 ### Alan adını bağlama (emoftware.com)
 
 1. Cloudflare panelinde alan adını hesabına ekle (nameserver'ları Cloudflare'e yönlendir).
-2. **Workers & Pages → emoftware-site → Settings → Domains & Routes → Add custom domain**
+2. **Workers & Pages → emoftware → Settings → Domains & Routes → Add custom domain**
    → `emoftware.com` ve `www.emoftware.com`.
-3. SSL sertifikası otomatik gelir. `public/_redirects` dosyası `www`'yu apex'e yönlendirir.
+3. SSL sertifikası otomatik gelir.
+
+**www → apex yönlendirmesi**
+
+Bunu `_redirects` dosyasıyla yapamazsın: Workers Static Assets yalnızca **göreli**
+yollara izin verir (`/eski /yeni 301`), host içeren tam URL'leri reddeder
+(`Only relative URLs are allowed`, kod 100324). Yönlendirmeyi zone seviyesinde kur:
+
+**Cloudflare → emoftware.com → Rules → Redirect Rules → Create rule**
+
+| Alan            | Değer                                     |
+| --------------- | ----------------------------------------- |
+| When incoming…  | `Hostname` `equals` `www.emoftware.com`   |
+| Target URL      | Dynamic → `concat("https://emoftware.com", http.request.uri.path)` |
+| Status code     | `301`                                     |
+| Preserve query  | açık                                      |
 
 ### iletisim@emoftware.com adresini çalışır hale getirme
 
@@ -168,8 +183,7 @@ kendi e-postanla değiştir.
 │
 ├── public/
 │   ├── covers/               ← proje kapak görselleri
-│   ├── _headers              ← Cloudflare güvenlik başlıkları + önbellek
-│   └── _redirects            ← www → apex yönlendirmesi
+│   └── _headers              ← Cloudflare güvenlik başlıkları + önbellek
 │
 ├── src/
 │   ├── app/

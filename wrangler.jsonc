@@ -3,7 +3,7 @@
 
   // Cloudflare Workers uzerinde "Static Assets" olarak yayinlanir.
   // Sunucu kodu yok -> sifir cold start, sinirsiz olceklenme, ucretsiz katmanda calisir.
-  "name": "emoftware-site",
+  "name": "emoftware",
   "compatibility_date": "2026-08-01",
 
   "assets": {
