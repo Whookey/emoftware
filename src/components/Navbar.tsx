@@ -63,6 +63,37 @@ export function Navbar() {
     };
   }, [open]);
 
+  /* Bölüm bağlantıları: yumuşak kaydır, adres çubuğunda #hash bırakma */
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const anchor = (event.target as HTMLElement | null)?.closest?.("a");
+      const href = anchor?.getAttribute("href");
+      if (!anchor || !href || !href.startsWith("#")) return;
+
+      const id = href.slice(1);
+      const target = id === "top" ? null : document.getElementById(id);
+      if (id !== "top" && !target) return;
+
+      event.preventDefault();
+      setOpen(false);
+      (target ?? document.body).scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    };
+
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  /* Sayfa #hash ile açıldıysa adres çubuğunu temizle */
+  useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }, []);
+
   /* Escape ile kapat */
   useEffect(() => {
     if (!open) return;
