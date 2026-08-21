@@ -24,7 +24,7 @@ export default function NotFound() {
         </h1>
 
         <p className="text-fg-muted mx-auto mt-4 max-w-md text-base leading-relaxed">
-          Aradığın adres taşınmış ya da hiç var olmamış olabilir. Ana sayfadan devam edebilirsin.
+          Aradığınız adres taşınmış ya da hiç var olmamış olabilir. Ana sayfadan devam edebilirsiniz.
         </p>
 
         <Link

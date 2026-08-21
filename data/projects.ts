@@ -97,7 +97,7 @@ export const projects: Project[] = [
   {
     slug: "astrova",
     name: "Astrova",
-    tagline: "Doğum haritanı çıkarıp yapay zekâyla yorumlayan astroloji uygulaması.",
+    tagline: "Doğum haritasını çıkarıp yapay zekâyla yorumlayan astroloji uygulaması.",
     description:
       "Doğum tarihi, saati ve yeriyle gerçek gökyüzü verisinden natal harita çıkarıyor, sonra bunu yapay zekâya okunur bir yoruma çevirtiyor. Günlük burç yorumları, ilişki uyumu ve isteyene PDF rapor da var. Hem web sitesi hem telefon uygulaması olarak çalışıyor.",
     category: "web",
@@ -119,7 +119,7 @@ export const projects: Project[] = [
     name: "GTA Vice News",
     tagline: "GTA oyuncuları için haber ve topluluk sitesi.",
     description:
-      "Oyun tarafındaki haberleri tek yerden takip etmek isteyenler için kurduğum bir site. Birkaç dilde yayın yapıyor, üye olup yorum yazabiliyorsun. Hızlı açılması ve aramalarda çıkması en baştan işin parçasıydı.",
+      "Oyun tarafındaki haberleri tek yerden takip etmek isteyenler için kurulan bir site. Birkaç dilde yayın yapıyor, üyelik ve yorum sistemi açık. Hızlı açılması ve aramalarda çıkması en baştan işin parçasıydı.",
     category: "web",
     status: "live",
     year: 2026,
@@ -137,9 +137,9 @@ export const projects: Project[] = [
   {
     slug: "karlilik-analizi",
     name: "Karlılık Analizi",
-    tagline: "Hangi üründen ne kadar kazandığını gösteren masaüstü programı.",
+    tagline: "E-Ticaret satışlarını, maliyetleri ve giderleri tek yerde toplayıp kârı hesaplayan web tabanlı masaüstü uygulaması",
     description:
-      "Satışları, maliyetleri ve giderleri tek yerde toplayıp \"bu ürün gerçekten kazandırıyor mu?\" sorusuna net bir cevap veriyor. Excel dosyanı içeri alıyor, dönemleri karşılaştırıyor, çıkan raporu dışarı veriyor. İnternet bağlantısı istemiyor; veriler bilgisayarın dışına çıkmıyor.",
+      "Satışları, maliyetleri ve giderleri tek yerde toplayıp \"bu ürün gerçekten kazandırıyor mu?\" sorusuna net bir cevap veriyor. Excel dosyalarını içeri alıyor, dönemleri karşılaştırıyor, çıkan raporu dışarı veriyor. İnternet bağlantısı istemiyor; veriler bilgisayarın dışına çıkmıyor.",
     category: "desktop",
     status: "live",
     year: 2026,
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     featured: false,
     highlights: [
       "Ürün ve sipariş bazında net kâr",
-      "Excel/CSV dosyalarını içeri al, raporu dışarı ver",
+      "Excel/CSV içe aktarma, raporu dışa aktarma",
       "İnternetsiz çalışır, veriler bilgisayarda kalır",
     ],
   },
@@ -191,11 +191,10 @@ export function getAllTech() {
   );
 }
 
-/** Hero'daki sayaçlar. */
+/** Hero'daki sayaç — yalnızca yayındaki proje adedi. */
 export function getProjectStats() {
   return {
     total: projects.length,
     live: projects.filter((project) => project.status === "live").length,
-    technologies: getAllTech().length,
   };
 }

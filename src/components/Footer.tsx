@@ -31,8 +31,8 @@ export function Footer() {
             </a>
 
             <p className="text-fg-muted text-pretty-tr mt-5 max-w-sm text-[15px] leading-relaxed">
-              Tek kişilik bir yazılım atölyesi. Kendi ürünlerimi yazıyorum, isteyene de
-              aynısını baştan sona kuruyorum.
+              Bağımsız bir yazılım atölyesi. Kendi ürünlerimizi geliştiriyor, aynı işi
+              isteyen markalar için de baştan sona kuruyoruz.
             </p>
 
             <a
@@ -124,7 +124,7 @@ export function Footer() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 </span>
-                Müsaitim
+                Müsaitiz
               </span>
               <p className="text-fg-subtle text-[13px] leading-relaxed">{contact.location}</p>
             </div>

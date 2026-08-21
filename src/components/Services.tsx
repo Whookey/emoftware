@@ -19,10 +19,10 @@ export function Services() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Ne yapıyorum"
+          eyebrow="Hizmetler"
           title="Fikirden ilk kullanıcıya,"
-          accent="hepsi bende."
-          description="Ürünün tasarımı, kodu, yayına alınması ve sonrasındaki bakımı — arada başka birine ihtiyacın olmuyor."
+          accent="tek elden."
+          description="Ürünün tasarımı, kodu, yayına alınması ve sonrasındaki bakımı aynı yerden yürüyor; arada başka bir ekip aramanıza gerek kalmıyor."
           align="center"
           className="mx-auto"
         />

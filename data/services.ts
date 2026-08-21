@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  EMOFTWARE — NE YAPIYORUM & KULLANDIĞIM ARAÇLAR
+ *  EMOFTWARE — HİZMETLER & KULLANILAN ARAÇLAR
  * ============================================================================
  *  Yeni bir başlık eklemek için `services` dizisine,
  *  yeni bir araç eklemek için `techStack` dizisine satır eklemen yeterli.
@@ -32,7 +32,7 @@ export const services: Service[] = [
   {
     title: "Web siteleri ve uygulamaları",
     description:
-      "Tanıtım sitesinden içine girip iş yapılan panellere kadar her türü. Telefonda da bilgisayarda da aynı rahatlıkta çalışması benim işim.",
+      "Tanıtım sitesinden içinde iş yapılan panellere kadar her türü. Telefonda da bilgisayarda da aynı rahatlıkta çalışması işin standardı.",
     icon: Blocks,
     accent: "cyan",
     capabilities: ["Üyelik ve giriş", "Yönetim paneli", "Her ekrana uyan tasarım"],
@@ -40,7 +40,7 @@ export const services: Service[] = [
   {
     title: "Abonelikli ürünler",
     description:
-      "Aylık ödemeyle çalışan ürünler kurmayı seviyorum. Kayıt, ödeme, fatura ve kullanıcının kendi paneli — hepsi bir arada.",
+      "Aylık ödemeyle çalışan ürünler: kayıt, ödeme, fatura ve kullanıcının kendi paneli tek yapı içinde kurulur.",
     icon: Repeat,
     accent: "violet",
     capabilities: ["Ödeme ve abonelik", "Kullanıcı paneli", "Kullanım takibi"],
@@ -48,7 +48,7 @@ export const services: Service[] = [
   {
     title: "İçerik ve haber siteleri",
     description:
-      "Yazı yayınlanan, yorum yazılan, aramadan ziyaretçi gelen siteler. GTA Vice News'te bu işin her adımını baştan sona kurdum.",
+      "Yazı yayınlanan, yorum yazılan, aramadan ziyaretçi gelen siteler. GTA Vice News'te bu yapının tamamını sıfırdan kurduk.",
     icon: Newspaper,
     accent: "fuchsia",
     capabilities: ["Yazı yayınlama akışı", "Üyelik ve yorumlar", "Çok dilli yapı"],
@@ -56,7 +56,7 @@ export const services: Service[] = [
   {
     title: "Masaüstü programları",
     description:
-      "İnternet olmadan, doğrudan bilgisayarda çalışan programlar. Verisinin dışarı çıkmasını istemeyen işler için en rahat çözüm.",
+      "İnternet olmadan, doğrudan bilgisayarda çalışan programlar. Verisinin dışarı çıkmasını istemeyen işler için en uygun çözüm.",
     icon: Monitor,
     accent: "amber",
     capabilities: ["Çevrimdışı çalışma", "Excel ile veri alışverişi", "Windows kurulum dosyası"],
@@ -64,7 +64,7 @@ export const services: Service[] = [
   {
     title: "Arayüz tasarımı",
     description:
-      "Kodlamadan önce ekranları da ben çiziyorum. Derdim süslemek değil; insanın aradığı şeyi iki saniyede bulması.",
+      "Ekranlar koda dökülmeden önce tasarlanır. Amaç süslemek değil; kullanıcının aradığı şeyi iki saniyede bulması.",
     icon: Palette,
     accent: "violet",
     capabilities: ["Ekran tasarımı", "Tutarlı bir görünüm", "Tıklanabilir örnek"],
@@ -72,7 +72,7 @@ export const services: Service[] = [
   {
     title: "Hız ve Google'da görünürlük",
     description:
-      "Sitenin hızlı açılması ve aramalarda çıkması sonradan yapıştırılan bir şey değil. İkisini de en baştan işin parçası sayıyorum.",
+      "Sitenin hızlı açılması ve aramalarda çıkması sonradan eklenen bir iş değil. İkisi de en baştan planın parçası.",
     icon: Gauge,
     accent: "emerald",
     capabilities: ["Hızlı açılan sayfalar", "Arama motoru düzeni", "Ölçüm ve takip"],
@@ -80,7 +80,7 @@ export const services: Service[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Kullandığım araçlar                                                        */
+/*  Kullanılan araçlar                                                        */
 /* -------------------------------------------------------------------------- */
 
 export interface TechGroup {
@@ -108,7 +108,7 @@ export const techStack: TechGroup[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Nasıl çalışıyorum                                                          */
+/*  Nasıl çalışıyoruz                                                          */
 /* -------------------------------------------------------------------------- */
 
 export interface ProcessStep {
@@ -122,24 +122,24 @@ export const processSteps: ProcessStep[] = [
     step: "01",
     title: "Konuşuyoruz",
     description:
-      "Önce ne istediğini anlıyorum. Kısa bir adım ama en önemlisi; burada yanlış anlaşılan bir cümle sonra haftalara mal oluyor.",
+      "Önce ne istediğinizi netleştiriyoruz. Kısa bir adım ama en önemlisi; burada yanlış anlaşılan bir cümle sonra haftalara mal oluyor.",
   },
   {
     step: "02",
-    title: "Çiziyorum",
+    title: "Tasarlıyoruz",
     description:
-      "Ekranları ve akışı çıkarıyorum. Kod yazmadan önce görüp konuşmak, sonradan söküp takmaktan çok daha kolay.",
+      "Ekranları ve akışı çıkarıyoruz. Kod yazılmadan önce görüp konuşmak, sonradan söküp takmaktan çok daha kolay.",
   },
   {
     step: "03",
-    title: "Yazıyorum",
+    title: "Geliştiriyoruz",
     description:
-      "Asıl iş burada başlıyor. Parça parça ilerliyorum ve her adımda çalışan bir şey gösteriyorum; sonucu görmek için işin bitmesini beklemiyorsun.",
+      "Asıl iş burada başlıyor. Parça parça ilerliyor, her adımda çalışan bir sürüm gösteriyoruz; sonucu görmek için işin bitmesini beklemiyorsunuz.",
   },
   {
     step: "04",
-    title: "Yayına alıyorum",
+    title: "Yayına alıyoruz",
     description:
-      "Yayına alıyorum ve sonrasında da takipte kalıyorum. Bir yer aksarsa haberim oluyor, gerekirse düzeltiyorum.",
+      "Yayına alıyor, sonrasında da takipte kalıyoruz. Bir yer aksarsa haberimiz oluyor, gerekirse aynı gün düzeltiyoruz.",
   },
 ];

@@ -40,13 +40,13 @@ export function Contact() {
             </span>
 
             <h2 className="text-sheen mx-auto mt-8 max-w-3xl text-4xl font-semibold tracking-[-0.035em] text-balance sm:text-5xl md:text-6xl">
-              <span className="block">Aklında bir şey mi var?</span>
-              <span className="text-gradient mt-1 block">Yaz bana.</span>
+              <span className="block">Bir fikriniz mi var?</span>
+              <span className="text-gradient mt-1 block">Konuşalım.</span>
             </h2>
 
             <p className="text-fg-muted text-pretty-tr mx-auto mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
-              Yeni bir ürün olabilir, elindekini toparlamak olabilir, hatta sadece
-              &quot;şu yapılabilir mi&quot; sorusu bile olabilir. Yaz, birlikte bakalım.
+              Yeni bir ürün, mevcut bir sistemin yenilenmesi ya da sadece
+              &quot;şu yapılabilir mi&quot; sorusu — yazın, birlikte bakalım.
             </p>
 
             <div className="mt-11 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -72,7 +72,7 @@ export function Contact() {
                 href="#projects"
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.03] px-7 py-4 text-[15px] font-medium text-white/85 transition-colors duration-300 hover:border-cyan-400/35 hover:bg-white/[0.07] hover:text-white sm:w-auto"
               >
-                Önce projelere bak
+                Önce projelere bakın
                 <ArrowUpRight className="h-4 w-4 text-white/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300" />
               </a>
             </div>

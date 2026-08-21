@@ -46,9 +46,9 @@ export function TechStack() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Teknoloji"
-          title="Kullandığım"
+          title="Kullandığımız"
           accent="araçlar."
-          description="Yeni çıktı diye değil, işi gördüğü ve yıllar sonra da bakımı yapılabildiği için seçtiğim araçlar."
+          description="Yeni çıktığı için değil; işi gördüğü ve yıllar sonra da bakımı yapılabildiği için seçilen araçlar."
           align="center"
         />
 

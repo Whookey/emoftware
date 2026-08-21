@@ -13,10 +13,10 @@ export function Process() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Nasıl çalışıyorum"
+          eyebrow="Nasıl çalışıyoruz"
           title="Dört adım,"
           accent="sürpriz yok."
-          description="Her adımda ne olduğunu görüyorsun. İşin sonunda ortaya ne çıkacağını merak ederek beklemek zorunda kalmıyorsun."
+          description="Her adımda işin nerede olduğunu görüyorsunuz. Sonucu merak ederek beklemek diye bir aşama yok."
         />
 
         <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.05] md:grid-cols-2 lg:grid-cols-4">

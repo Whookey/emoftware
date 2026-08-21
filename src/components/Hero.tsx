@@ -16,12 +16,6 @@ function rise(step: number) {
 export function Hero() {
   const stats = getProjectStats();
 
-  const statItems = [
-    { value: `${stats.live}`, label: "Yayında olan proje" },
-    { value: `${stats.technologies}`, label: "Kullandığım teknoloji" },
-    { value: "1", label: "Kişilik ekip" },
-  ];
-
   return (
     <section
       id="top"
@@ -43,10 +37,12 @@ export function Hero() {
           </div>
 
           {/* Ana başlık */}
-          {/* Telefonda 2.5rem: bu boyutta başlık, yedek yazı tipiyle de Inter ile de
-              aynı sayıda satıra sığıyor. Daha büyüğünde Inter yüklenince başlık bir
-              satır uzayıp altındaki her şeyi aşağı itiyordu (CLS). */}
-          <h1 className="mt-8 max-w-5xl text-[2.5rem] leading-[0.98] font-semibold tracking-[-0.045em] text-balance sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+          {/* Telefondaki boyut ekran genişliğiyle ölçekleniyor (clamp). Değeri rastgele
+              değil: 320–639 px arasında başlık, yedek yazı tipiyle de Inter ile de aynı
+              satır sayısına sığıyor. Sabit bir boyutta bazı genişliklerde Inter yüklenince
+              başlık bir satır uzayıp altındaki her şeyi aşağı itiyor (CLS). Başlık metnini
+              değiştirirsen bu değeri yeniden ölçmekte fayda var. */}
+          <h1 className="mt-8 max-w-5xl text-[clamp(1.9rem,8vw,3rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance sm:text-6xl md:text-7xl lg:text-[5.25rem]">
             <span className="text-sheen animate-rise block" style={rise(1)}>
               {hero.titleLines[0]}
             </span>
@@ -109,25 +105,18 @@ export function Hero() {
             </a>
           </div>
 
-          {/* Sayaçlar */}
+          {/* Sayaç — yalnızca yayındaki proje adedi */}
           <dl
-            className="animate-rise mt-20 grid w-full max-w-2xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.04] sm:grid-cols-3"
+            className="animate-rise bg-ink/85 group mt-20 flex w-full max-w-[15rem] flex-col items-center gap-1.5 rounded-2xl border border-white/[0.07] px-6 py-6 transition-colors duration-300 hover:bg-white/[0.03]"
             style={rise(5)}
           >
-            {statItems.map((stat) => (
-              <div
-                key={stat.label}
-                className="bg-ink/85 group flex flex-col items-center gap-1.5 px-4 py-6 transition-colors duration-300 hover:bg-white/[0.03]"
-              >
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-mono text-3xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-cyan-300">
-                  {stat.value}
-                </dd>
-                <span className="text-fg-subtle text-[11px] tracking-[0.14em] uppercase">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
+            <dt className="sr-only">Yayındaki proje</dt>
+            <dd className="font-mono text-3xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-cyan-300">
+              {stats.live}
+            </dd>
+            <span className="text-fg-subtle text-[11px] tracking-[0.14em] uppercase">
+              Yayındaki proje
+            </span>
           </dl>
         </div>
       </div>

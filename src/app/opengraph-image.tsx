@@ -92,7 +92,7 @@ export default function OpengraphImage() {
               lineHeight: 1.4,
             }}
           >
-            Web, mobil ve masaüstü ürünlerini fikirden yayına kadar tek başıma geliştiriyorum.
+            Web, mobil ve masaüstü ürünleri fikirden yayına kadar tek elden geliştiriyoruz.
           </div>
         </div>
 

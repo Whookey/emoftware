@@ -56,9 +56,9 @@ export function Projects() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Projeler"
-          title="Şu ana kadar"
-          accent="yaptıklarım."
-          description="Hepsi gerçek bir ihtiyaçtan çıktı ve hepsini baştan sona kendim yazdım. Yenileri geldikçe buraya eklerim."
+          title="Yayında olan"
+          accent="işler."
+          description="Her biri gerçek bir ihtiyaçtan doğdu ve baştan sona kendi bünyemizde geliştirildi. Yenileri geldikçe buraya eklenecek."
         />
 
         {/* Filtreler */}
