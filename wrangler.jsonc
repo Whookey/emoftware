@@ -6,6 +6,12 @@
   "name": "emoftware",
   "compatibility_date": "2026-08-01",
 
+  // Alan adi baglantisi kod tarafinda tutulur: deploy sirasinda Cloudflare
+  // custom domain'i, DNS kaydini ve SSL sertifikasini kendisi olusturur.
+  // NOT: Bir hostname'i buraya eklemeden once o hostname'e ait mevcut DNS
+  // kaydi silinmis olmali; aksi halde deploy "record already exists" ile duser.
+  "routes": [{ "pattern": "emoftware.com", "custom_domain": true }],
+
   "assets": {
     "directory": "./out",
     // /hakkinda ve /hakkinda/ ayni sayfayi verir, .html uzantisi gizlenir
