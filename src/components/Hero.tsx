@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Lightbulb } from "lucide-react";
 
 import { getProjectStats } from "@/data/projects";
 import { hero } from "@/data/site";
@@ -70,7 +70,7 @@ export function Hero() {
 
           {/* Eylem düğmeleri */}
           <div
-            className="animate-rise mt-11 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
+            className="animate-rise mt-11 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap"
             style={rise(4)}
           >
             <a
@@ -94,6 +94,14 @@ export function Hero() {
               />
               {hero.primaryCta.label}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+
+            <a
+              href={hero.ideaCta.href}
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-violet-400/30 bg-violet-500/[0.08] px-7 py-3.5 text-[15px] font-medium text-white transition-colors duration-300 hover:border-violet-400/60 hover:bg-violet-500/15 sm:w-auto"
+            >
+              <Lightbulb className="h-4 w-4 text-violet-300 transition-colors duration-300 group-hover:text-violet-200" />
+              {hero.ideaCta.label}
             </a>
 
             <a

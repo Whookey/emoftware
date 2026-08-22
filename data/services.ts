@@ -103,7 +103,7 @@ export const techStack: TechGroup[] = [
   },
   {
     label: "Yayın & servisler",
-    items: ["Cloudflare", "Gemini AI", "Shopier"],
+    items: ["Cloudflare", "Claude Code", "Shopier"],
   },
 ];
 

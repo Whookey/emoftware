@@ -35,6 +35,8 @@ export const hero = {
   description:
     "emoftware; web, mobil ve masaüstü ürünler geliştiren bağımsız bir yazılım atölyesi. Tasarımından koduna, yayına alınmasından sonrasındaki bakımına kadar işin tamamı tek elden yürüyor.",
   primaryCta: { label: "Projeleri incele", href: "#projects" },
+  /** İletişim bölümüne götüren vurgulu buton. */
+  ideaCta: { label: "Bir fikrim var", href: "#contact" },
   secondaryCta: { label: "Neler yapıyoruz", href: "#services" },
 } as const;
 
@@ -46,16 +48,9 @@ export const navLinks = [
   { label: "İletişim", href: "#contact" },
 ] as const;
 
-/**
- * İletişim bilgileri.
- *
- * NOT: `iletisim@emoftware.com` adresi, Cloudflare > Email Routing üzerinden
- * ücretsiz olarak kendi Gmail'ine yönlendirilebilir (README'de adımlar var).
- * Dilersen bu satırı doğrudan kendi e-postanla da değiştirebilirsin.
- */
 export const contact = {
   email: "iletisim@emoftware.com",
-  location: "Türkiye — uzaktan çalışıyoruz",
+  location: "Türkiye — İstanbul",
   availability: "Yeni işlere açığız",
 } as const;
 
@@ -65,13 +60,6 @@ export interface SocialLink {
   icon: "github" | "x" | "linkedin";
 }
 
-/**
- * Sosyal medya bağlantıları.
- *
- * Şu an boş — footer'daki ikon satırı ve arama motorlarına giden `sameAs`
- * alanı bu yüzden hiç render edilmiyor. Hesap açtığında ilgili satırın
- * başındaki `//` işaretini kaldırıp kullanıcı adını yazman yeterli.
- */
 export const socials: SocialLink[] = [
   // { label: "GitHub", href: "https://github.com/KULLANICI_ADIN", icon: "github" },
   // { label: "X", href: "https://x.com/KULLANICI_ADIN", icon: "x" },
