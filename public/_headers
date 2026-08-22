@@ -20,3 +20,6 @@
 # HTML her istekte tazelensin; varliklar zaten hash'li adreslerde duruyor.
 /
   Cache-Control: public, max-age=0, must-revalidate
+
+/karlilik-analizi/
+  Cache-Control: public, max-age=0, must-revalidate

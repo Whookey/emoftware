@@ -36,3 +36,7 @@ yarn-error.log*
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# urun depolari (kendi git depolari var) — site deposuna girmez.
+# Tanitim sayfalari public/ altina kopyalanip oradan yayinlaniyor.
+/Projects

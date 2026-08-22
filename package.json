@@ -5,6 +5,7 @@
   "description": "emoftware — dijital fikirlerin koda dönüştüğü yer.",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/urun-sayfalari.mjs",
     "build": "next build",
     "start": "npx serve@latest out",
     "lint": "eslint .",

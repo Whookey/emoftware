@@ -137,20 +137,21 @@ export const projects: Project[] = [
   {
     slug: "karlilik-analizi",
     name: "Karlılık Analizi",
-    tagline: "E-Ticaret satışlarını, maliyetleri ve giderleri tek yerde toplayıp kârı hesaplayan web tabanlı masaüstü uygulaması",
+    tagline: "Trendyol ve Hepsiburada satıcıları için varyant bazlı kârlılık ve iade analizi.",
     description:
-      "Satışları, maliyetleri ve giderleri tek yerde toplayıp \"bu ürün gerçekten kazandırıyor mu?\" sorusuna net bir cevap veriyor. Excel dosyalarını içeri alıyor, dönemleri karşılaştırıyor, çıkan raporu dışarı veriyor. İnternet bağlantısı istemiyor; veriler bilgisayarın dışına çıkmıyor.",
-    category: "desktop",
+      "Panelden indirilen sipariş ve iade dosyalarını okuyup komisyon, kargo ve iade maliyetlerini düştükten sonra hangi stok kodu, renk ve bedenin gerçekten kazandırdığını gösteriyor. Zarar eden varyantları, iade sebeplerini ve ne yapılması gerektiğini tek raporda topluyor; PDF ve Excel olarak dışarı veriyor. Tarayıcıda çalışıyor, kurulum istemiyor.",
+    category: "web",
     status: "live",
     year: 2026,
     accent: "amber",
-    tech: ["Electron", "TypeScript", "React", "SQLite", "Tailwind CSS"],
+    tech: ["Python", "FastAPI", "pandas", "Docker", "Cloudflare Workers"],
     cover: "/covers/karlilik-analizi.svg",
+    url: "https://emoftware.com/karlilik-analizi/",
     featured: false,
     highlights: [
-      "Ürün ve sipariş bazında net kâr",
-      "Excel/CSV içe aktarma, raporu dışa aktarma",
-      "İnternetsiz çalışır, veriler bilgisayarda kalır",
+      "Stok kodu · renk · beden kırılımında net kâr",
+      "İade sebebi analizi ve yapılacaklar listesi",
+      "Tek sayfa PDF, beş sayfalı Excel çıktısı",
     ],
   },
 ];
