@@ -204,6 +204,7 @@ footer a:hover{color:var(--fg)}
       <a href="#sorun">Sorun</a>
       <a href="#nasil">Nasıl çalışır</a>
       <a href="#rapor">Raporda ne var</a>
+      <a href="#ucretsiz">Ücretsiz kısım</a>
       <a href="#fiyat">Fiyat</a>
       <a href="#sss">Sık sorulanlar</a>
     </nav>
@@ -233,11 +234,14 @@ footer a:hover{color:var(--fg)}
                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-yan" href="#nasil">Nasıl çalıştığını göster</a>
+          <a class="btn btn-yan" href="https://analiz.emoftware.com" rel="noopener">
+            Önce ücretsiz deneyin
+          </a>
         </div>
         <p class="tiny">
-          Kurulum yok, üyelik yok, dosya indirip yükleme yok. Anahtarınız ödemeden hemen sonra
-          e-postanıza gelir; iki tarayıcıda kullanabilirsiniz.
+          Ücretsiz kısımda kaç varyantınızın zarar ettiğini anahtar almadan görürsünüz;
+          API bilgisi vermek istemiyorsanız demo mağazayla deneyebilirsiniz.
+          Kurulum yok, üyelik yok, dosya indirip yükleme yok.
         </p>
       </div>
 
@@ -555,6 +559,71 @@ footer a:hover{color:var(--fg)}
   </div>
 </section>
 
+<!-- ======================= ÜCRETSİZ / LİSANSLI ======================= -->
+<section id="ucretsiz" class="cizgi">
+  <div class="wrap stack-lg">
+    <div class="stack" data-bel style="max-width:52rem">
+      <span class="etiket">Önce görün, sonra karar verin</span>
+      <h2>Sorununuz olup olmadığını ücretsiz görüyorsunuz</h2>
+      <p class="lede" style="max-width:60ch">
+        Mağazanızı anahtar almadan bağlayabilirsiniz: veri çekilir, analiz çalışır ve
+        <b>kaç varyantınızın zarar ettiği</b> ekrana yazılır. Lisansla açılan kısım cevabın
+        kendisi — hangileri olduğu ve ne yapmanız gerektiği.
+      </p>
+    </div>
+
+    <div class="izgara iki" style="align-items:start">
+      <div class="kart stack" data-bel>
+        <span class="etiket">Ücretsiz</span>
+        <h3 style="font-size:1.05rem">Anahtar gerekmez</h3>
+        <ul class="tikli" style="margin-top:.2rem">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Cironuz ve satış adediniz.</b> Seçtiğiniz tarih aralığında ne sattığınız.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>İade oranınız ve iade sebepleriniz.</b> Hangi sebep ne kadar tekrar ediyor.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Aylık eğiliminiz.</b> İadeler artıyor mu, azalıyor mu.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Kaç varyantınızın zarar ettiği.</b> Sayının kendisi ücretsiz görünür.</span></li>
+      </ul>
+        <p class="tiny" style="margin-top:.2rem">
+          API bilgisi vermek istemiyorsanız <b>demo mağazayı</b> seçin: örnek veriyle aynı rapor
+          çalışır, ne alacağınızı hiçbir şey bağlamadan görürsünüz.
+        </p>
+        <div class="eylemler" style="margin-top:.3rem">
+          <a class="btn btn-yan" href="https://analiz.emoftware.com" rel="noopener">
+            Ücretsiz başlayın
+          </a>
+        </div>
+      </div>
+
+      <div class="kart stack" data-bel>
+        <span class="etiket">Lisansla açılır</span>
+        <h3 style="font-size:1.05rem">Cevabın kendisi</h3>
+        <ul class="tikli" style="margin-top:.2rem">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+          <span><b>Hangi varyantların zarar ettirdiği.</b> Stok kodu, renk ve beden ayrımında liste.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+          <span><b>Net kârınız ve gizli zararınız.</b> Komisyon, kargo, iade ve değer kaybı düşülmüş hâli.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+          <span><b>Ne yapmalısınız listesi.</b> Her madde için tahminî yıllık kazanç.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+          <span><b>Senaryo paneli.</b> Fiyatı ya da maliyeti değiştirsem kâr ne olurdu.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+          <span><b>PDF ve Excel çıktısı.</b> Kendi logonuzla, beş sayfalık dosya.</span></li>
+      </ul>
+        <p class="tiny" style="margin-top:.2rem">
+          Kilit sunucuda: ücretli alanlar tarayıcıya hiç gönderilmez. Anahtarı girdiğiniz anda
+          aynı veri üzerinden rapor açılır, yeniden sorgulamanız gerekmez.
+        </p>
+        <div class="eylemler" style="margin-top:.3rem">
+          <a class="btn btn-ana" href="#fiyat">Fiyatı görün</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= FİYAT ======================= -->
 <section id="fiyat" class="cizgi">
   <div class="wrap stack-lg">
@@ -589,11 +658,14 @@ footer a:hover{color:var(--fg)}
             <span>Anahtar ödemeden hemen sonra e-postanızda</span></li>
         </ul>
         <div class="eylemler">
-          <a class="btn btn-ana" id="satinAl" href="#">Satın al</a>
-          <a class="btn btn-yan" id="uygulamaBag" href="#">Lisansım var, uygulamayı aç</a>
+          <a class="btn btn-ana" id="satinAl" href="https://www.shopier.com/emoftware/50124890"
+             rel="noopener">Satın al</a>
+          <a class="btn btn-yan" id="uygulamaBag" href="https://analiz.emoftware.com"
+             rel="noopener">Önce ücretsiz deneyin</a>
         </div>
         <p class="tiny">
           Ödeme Shopier üzerinden alınır; kart bilgileriniz bize hiç uğramaz.
+          Lisansınız varsa da aynı adresten girersiniz — anahtarı bir kez sorar.
         </p>
       </div>
 
@@ -651,9 +723,14 @@ footer a:hover{color:var(--fg)}
       </details>
       <details>
         <summary>Ücretsiz deneme var mı?</summary>
-        <p>Deneme sürümü yok; uygulama lisans anahtarıyla açılıyor. Bu sayfadaki bütün ekran
-          görüntüleri ve rakamlar uygulamanın gerçek çıktısından alındı — ne göreceğinizi
-          satın almadan önce görüyorsunuz. Kararsızsanız
+        <p>Var. Anahtar almadan da mağazanıza bağlanıp analizi çalıştırabilirsiniz:
+          cironuzu, satış adedinizi, iade oranınızı, iade sebeplerinizi, aylık eğiliminizi ve
+          <b>kaç varyantınızın zarar ettiğini</b> ücretsiz görürsünüz. Lisansla açılan kısım
+          cevabın kendisi: hangi varyantların ne kadar kaybettirdiği, net kârınız, gizli
+          zararınız, yapılacaklar listesi, senaryo paneli ve PDF/Excel çıktısı. Yani önce
+          sorununuz olup olmadığını görüyor, sonra ödemeye karar veriyorsunuz. API bilgisi
+          vermek istemiyorsanız platform listesindeki <b>demo mağazayı</b> seçin: örnek veriyle
+          aynı rapor çalışır. Kararsızsanız
           <a href="mailto:iletisim@emoftware.com" style="color:var(--amber)">iletisim@emoftware.com</a>
           adresine yazın, sorularınızı yanıtlayalım.</p>
       </details>
@@ -661,7 +738,9 @@ footer a:hover{color:var(--fg)}
         <summary>Kaç cihazda kullanabilirim?</summary>
         <p>Bir anahtar en fazla <b>iki tarayıcıda</b> açılır; örneğin ofisteki ve evdeki
           bilgisayarınız. Aynı tarayıcıda anahtarı yeniden girmek yeni hak harcamaz. Bilgisayar
-          değiştirdiyseniz bize yazın, eski kaydı silelim.</p>
+          değiştirdiyseniz beklemenize gerek yok: uygulamadaki Lisans penceresinde
+          “Cihaz sınırına mı takıldınız?” sekmesinden, satın alırken kullandığınız e-posta
+          ya da sipariş numaranızla eski kaydı kendiniz silebilirsiniz.</p>
       </details>
       <details>
         <summary>Alış fiyatlarımı bilmiyorum, yine de işe yarar mı?</summary>
@@ -678,9 +757,11 @@ footer a:hover{color:var(--fg)}
       </details>
       <details>
         <summary>ikas, Shopify ya da kendi sitem eklenecek mi?</summary>
-        <p>Evet, sırada onlar var; uygulamadaki listede “Yakında” olarak görünüyorlar. Yapı yeni
-          pazaryeri eklenecek şekilde kuruldu, ekleme sonradan sizden ek ücret istemez —
-          lisansınız bir yıl boyunca bütün güncellemeleri kapsar.</p>
+        <p>Sırada onlar var. Uygulamadaki listede yalnızca gerçekten bağlanabilen
+          pazaryerlerini gösteriyoruz — çalışmayan bir seçeneği “Yakında” diye listelemek
+          kimsenin işine yaramıyordu. Yapı yeni pazaryeri eklenecek şekilde kuruldu ve ekleme
+          sonradan sizden ek ücret istemez: lisansınız bir yıl boyunca bütün güncellemeleri
+          kapsar.</p>
       </details>
       <details>
         <summary>Fatura alabilir miyim?</summary>
@@ -701,14 +782,21 @@ footer a:hover{color:var(--fg)}
         Örnek mağazada bu bulgu yılda 26.101 ₺ ediyordu. İlk raporunuz beş dakika sürüyor.
       </p>
       <div class="eylemler" style="justify-content:center">
-        <a class="btn btn-ana" id="satinAlSon" href="#">
+        <a class="btn btn-ana" id="satinAlSon" href="https://www.shopier.com/emoftware/50124890" rel="noopener">
           Satın al · 1.299,90 ₺ / yıl
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-yan" href="mailto:iletisim@emoftware.com">Önce soru sorayım</a>
+        <a class="btn btn-yan" href="https://analiz.emoftware.com" rel="noopener">
+          Önce ücretsiz bakayım
+        </a>
       </div>
+      <p class="tiny" style="margin-top:-.2rem">
+        Aklınıza takılan bir şey mi var?
+        <a href="mailto:iletisim@emoftware.com" style="color:var(--amber)">iletisim@emoftware.com</a>
+        adresine yazın.
+      </p>
     </div>
   </div>
 </section>
@@ -756,16 +844,11 @@ footer a:hover{color:var(--fg)}
   "use strict";
 
   /* Satın alma Shopier'in ürün sayfasından yapılır; ödeme tamamlanınca Shopier
-     sunucumuza bildirim atar ve lisans anahtarı müşteriye maillenir. */
-  var SATIN_AL_ADRESI = "https://www.shopier.com/emoftware/50124890";
-  var UYGULAMA_ADRESI = "https://analiz.emoftware.com";
+     sunucumuza bildirim atar ve lisans anahtarı müşteriye maillenir.
 
-  ["satinAl","satinAlSon"].forEach(function(id){
-    var a = document.getElementById(id);
-    if(a) a.href = SATIN_AL_ADRESI;
-  });
-  var uyg = document.getElementById("uygulamaBag");
-  if(uyg) uyg.href = UYGULAMA_ADRESI;
+     Adresler doğrudan HTML'deki href'lerde duruyor. Eskiden burada atanıyordu;
+     JS çalışmadan tıklayan, bağlantıyı yeni sekmede açan ya da sayfayı tarayan
+     arama motoru satın alma adresini hiç görmüyordu. */
 
   document.getElementById("yil").textContent = new Date().getFullYear();
 
