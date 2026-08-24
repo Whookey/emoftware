@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Trendyol ve Hepsiburada satıcıları için kârlılık ve iade analizi. Sipariş dosyanızı yükleyin, hangi ürünün, rengin ve bedenin kazandırdığını, hangisinin zarar ettirdiğini tek tek görün.">
+<meta name="description" content="Trendyol ve Hepsiburada satıcıları için kârlılık ve iade analizi. Mağazanızı API ile bağlayın; hangi ürünün, rengin ve bedenin kazandırdığını, hangisinin zarar ettirdiğini tek tek görün.">
 <title>Kârlılık ve İade Analizi — emoftware</title>
 <link rel="canonical" href="https://emoftware.com/karlilik-analizi/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -12,10 +12,10 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://emoftware.com/karlilik-analizi/">
 <meta property="og:title" content="Hangi ürününüz gerçekten kazandırıyor?">
-<meta property="og:description" content="Sipariş dosyanızı yükleyin; komisyon, kargo ve iadeler düşüldükten sonra her ürünün, rengin ve bedenin cebinize ne bıraktığını gösterelim.">
+<meta property="og:description" content="Mağazanızı bağlayın; komisyon, kargo ve iadeler düşüldükten sonra her ürünün, rengin ve bedenin cebinize ne bıraktığını gösterelim.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Hangi ürününüz gerçekten kazandırıyor?">
-<meta name="twitter:description" content="Kârlılık ve iade analizi. Tarayıcıda açılır, iki raporu ücretsiz alırsınız.">
+<meta name="twitter:description" content="Kârlılık ve iade analizi. Mağazanızı bağlayın, hangi ürün-renk-bedenin kazandırdığını görün.">
 <meta name="theme-color" content="#09090b">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -344,7 +344,7 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
 
       <div class="sag">
         <a class="dene-btn" id="deneUst" href="#">
-          Ücretsiz dene
+          Satın al
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17 17 7M7 7h10v10"/>
@@ -371,7 +371,7 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
       <li><a href="#fiyat">Fiyat</a></li>
       <li><a href="https://emoftware.com/#projects">Diğer projeler</a></li>
     </ul>
-    <a class="mobil-cta" id="deneMobil" href="#">Ücretsiz dene</a>
+    <a class="mobil-cta" id="deneMobil" href="#">Satın al</a>
   </nav>
 </div>
 
@@ -387,13 +387,14 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
         <p class="lede">
           Pazaryeri panelinde ciroyu görürsünüz, kârı göremezsiniz. Komisyon, kargo ve iadeler
           düşüldüğünde bazı ürünler kazandırır, bazıları her satışta cebinizden para götürür.
-          Bu uygulama sipariş dosyanızı okur ve hangisinin hangisi olduğunu tek tek söyler.
+          Mağazanızı API ile bağlarsınız, uygulama siparişlerinizi kendisi çeker ve hangisinin
+          hangisi olduğunu tek tek söyler.
         </p>
       </div>
 
       <div class="eylemler">
         <a class="btn btn-ana" id="deneHero" href="#">
-          Ücretsiz dene
+          Satın al
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6"/>
@@ -402,7 +403,8 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
         <a class="btn btn-yan" href="#ne-ise-yarar">Önce nasıl çalıştığına bakayım</a>
       </div>
       <p class="small" style="margin-top:-1.4rem">
-        Kurulum yok, üyelik yok. Tarayıcıda açılır, ilk iki raporunuz ücretsiz.
+        Kurulum yok, üyelik yok, dosya indirip yükleme yok. Lisans anahtarınızı girdiğiniz
+        anda tarayıcıda açılır.
       </p>
     </div>
   </div>
@@ -414,10 +416,10 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
     <div class="stack-lg">
       <div class="col stack">
         <p class="eyebrow">Ne işe yarar</p>
-        <h2>Sipariş dosyanızı okur, size bir kâr raporu çıkarır</h2>
+        <h2>Mağazanıza bağlanır, size bir kâr raporu çıkarır</h2>
         <p class="lede">
-          Pazaryeri panelinizden indirdiğiniz Excel dosyasını sürükleyip bırakırsınız.
-          Uygulama her satırı okur, komisyonu ve kargoyu düşer, iade edilenleri ayıklar
+          Trendyol ya da Hepsiburada API bilgilerinizi bir kez girersiniz. Uygulama seçtiğiniz
+          tarih aralığındaki siparişleri ve iadeleri kendisi çeker, komisyonu ve kargoyu düşer
           ve ürünlerinizi <strong>stok kodu, renk ve beden</strong> kırılımında listeler:
           hangisi kazandırıyor, hangisi kaybettiriyor, ne kadar.
         </p>
@@ -558,27 +560,27 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
         <p class="eyebrow">Nasıl çalışır</p>
         <h2>Üç adım, ortalama beş dakika</h2>
         <p class="lede">
-          Dosyanızı hazırlamanız gerekmez; panelden indirdiğiniz hâliyle çalışır.
+          Hazırlık yok: API bilgilerinizi girdiğiniz anda veriler gelir.
         </p>
       </div>
 
       <ol class="adimlar">
         <li data-bel>
           <span class="adim-no">ADIM 01</span>
-          <h3>Dosyayı bırakın</h3>
+          <h3>Mağazanızı bağlayın</h3>
           <p class="small" style="margin-top:.55rem">
-            Trendyol veya Hepsiburada panelinizden indirdiğiniz sipariş dosyasını sürükleyip
-            bırakırsınız. Excel de olur, CSV de. İade dosyanız ayrıysa onu da eklersiniz.
-            Başlıkların adı farklıysa uygulama kendi tanır.
+            Platformu seçersiniz: Trendyol ya da Hepsiburada. Panelinizdeki API bilgilerini
+            (Satıcı ID, API Key, API Secret) bir kez girip tarih aralığını seçersiniz.
+            "Beni hatırla" derseniz bir daha girmezsiniz.
           </p>
         </li>
         <li data-bel>
           <span class="adim-no">ADIM 02</span>
-          <h3>Bilgileri onaylayın</h3>
+          <h3>Alış fiyatlarını girin</h3>
           <p class="small" style="margin-top:.55rem">
-            Hangi sütunun ne olduğunu uygulama tahmin eder, siz sadece bakıp onaylarsınız.
-            Komisyon oranı veya kargo bedeli dosyada yoksa tek kutuya yazarsınız. Ürün alış
-            fiyatlarınızı da burada girersiniz.
+            Pazaryeri ürünü kaça aldığınızı bilmez; uygulama siparişleri çektikten sonra
+            stok kodlarınızı listeler, karşısına alış maliyetini yazarsınız. Bir kez
+            girersiniz, sonraki sorguda hazır gelir.
           </p>
         </li>
         <li data-bel>
@@ -636,11 +638,11 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Ayarlarınız kaydedilir.</b> Maliyet listenizi bir kez girip sonraki ay tek tıkla geri yüklersiniz.</span>
+              <span><b>Sorgulama geçmişi.</b> Aldığınız raporlar solda listelenir; geçen ayla bu ayı yan yana koyarsınız.</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Dağınık dosyalarla başa çıkar.</b> Boş satırlar, birleşik hücreler, farklı tarih ve sayı yazımları — hepsini kendi çözer.</span>
+              <span><b>Maliyetleriniz hatırlanır.</b> Alış fiyatları ve API bilgileri yalnızca sizin tarayıcınızda saklanır, sunucuya yazılmaz.</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
@@ -663,11 +665,11 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
     <div class="col stack-lg">
       <div class="stack">
         <p class="eyebrow">Fiyat</p>
-        <h2>Önce iki rapor ücretsiz. Beğenmezseniz ödemezsiniz.</h2>
+        <h2>Tek ödeme, bir yıl boyunca sınırsız rapor</h2>
         <p class="lede">
-          Deneme sürümünde iki kez tam rapor alırsınız. Filigran yok, kesilmiş bölüm yok,
-          "bu özellik ücretli sürümde" yazısı yok — lisanslı hâlinin aynısı. Aynı dosyayı
-          ayarlarını değiştirip yeniden hesaplamak hakkınızı harcamaz.
+          Uygulama lisans anahtarıyla açılır: ödemeden hemen sonra anahtarınız
+          e-postanıza gelir, uygulamaya bir kez girersiniz. Filigran yok, kesilmiş bölüm yok,
+          kaç sorgu çalıştıracağınızın ya da kaç mağaza bağlayacağınızın sınırı yok.
         </p>
       </div>
 
@@ -681,7 +683,11 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
         <ul class="tikli">
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>Sınırsız rapor, sınırsız dosya</span>
+            <span>Sınırsız rapor, sınırsız sorgu</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>İki tarayıcıda kullanım — ofis ve ev bilgisayarı</span>
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
@@ -699,7 +705,7 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
 
         <div class="eylemler" style="margin-top:.5rem">
           <a class="btn btn-ana" id="satinAl" href="#">Satın al</a>
-          <a class="btn btn-yan" id="deneFiyat" href="#">Önce ücretsiz deneyeyim</a>
+          <a class="btn btn-yan" id="deneFiyat" href="#">Lisansım var, uygulamayı aç</a>
         </div>
 
         <p class="small">
@@ -729,11 +735,11 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
           </p>
         </details>
         <details>
-          <summary>Dosyalarım ne oluyor?</summary>
+          <summary>API bilgilerim ne oluyor?</summary>
           <p class="small">
-            Raporunuzu üretmek için sunucuya yüklenir ve yalnızca o sırada bellekte tutulur.
-            Veritabanına yazılmaz, diske kaydedilmez. Sekmeyi kapattığınızda ya da 45 dakika
-            işlem yapılmadığında silinir. Sizden başka kimse göremez.
+            Sunucuda saklanmaz. Her sorguda tarayıcınızdan gelir, veri çekilir ve düşer.
+            "Beni hatırla" derseniz yalnızca kendi tarayıcınızda kalır. Çekilen siparişler
+            de veritabanına yazılmaz; 45 dakika işlem yapılmazsa bellekten silinir.
           </p>
         </details>
         <details>
@@ -746,33 +752,54 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
           </p>
         </details>
         <details>
-          <summary>Dosyam düzensiz, üstünde başka satırlar var</summary>
+          <summary>Ücretsiz deneme var mı?</summary>
           <p class="small">
-            Sorun değil. Üstteki boş ve başlık satırları, birleşik hücreler, birden fazla
-            sayfa, farklı tarih ve sayı yazımları (1.234,56 ya da 1,234.56), ₺ ve % işaretleri
-            — bunların hepsi kendi kendine çözülür. Anlaşılmayan bir şey olursa size sorar.
+            Deneme sürümü yok; uygulama lisans anahtarıyla açılıyor. Bu sayfadaki örnek
+            rapor rakamları uygulamanın gerçek çıktısından alındı. Karar vermeden önce
+            sormak istediğiniz bir şey olursa
+            <a href="mailto:iletisim@emoftware.com" style="color:var(--cyan);text-decoration:none">iletisim@emoftware.com</a>
+            adresine yazın.
+          </p>
+        </details>
+        <details>
+          <summary>API bilgilerimi nereden alacağım?</summary>
+          <p class="small">
+            Trendyol'da Satıcı Paneli &rsaquo; Hesap Bilgilerim &rsaquo; Entegrasyon Bilgileri;
+            Hepsiburada'da Satıcı Paneli &rsaquo; Entegrasyon Bilgileri. Uygulama her alanın
+            altında nereden alınacağını yazar. Bilgiler yalnızca okuma için kullanılır:
+            uygulama mağazanızda hiçbir değişiklik yapmaz.
           </p>
         </details>
         <details>
           <summary>Muhasebe programı mı bu?</summary>
           <p class="small">
-            Değil. Fatura kesmez, stok takibi yapmaz, e-ticaret paneline bağlanmaz. Tek bir
-            soruya cevap verir: hangi ürün kazandırıyor, hangisi kaybettiriyor, neden.
+            Değil. Fatura kesmez, stok takibi yapmaz, ürün/fiyat güncellemez. Panelinizden
+            yalnızca sipariş ve iade verisini okur, tek bir soruya cevap verir: hangi ürün
+            kazandırıyor, hangisi kaybettiriyor, neden.
+          </p>
+        </details>
+        <details>
+          <summary>Kaç cihazda kullanabilirim?</summary>
+          <p class="small">
+            Bir anahtar en fazla <b>iki tarayıcıda</b> açılır; örneğin ofisteki ve evdeki
+            bilgisayarınız. Aynı tarayıcıda anahtarı yeniden girmek yeni hak harcamaz.
+            Bilgisayar ya da tarayıcı değiştirdiyseniz
+            <a href="mailto:iletisim@emoftware.com" style="color:var(--cyan);text-decoration:none">iletisim@emoftware.com</a>
+            adresine yazın; eski kaydı silelim, anahtarınız yeni cihazda açılsın.
           </p>
         </details>
         <details>
           <summary>Bir yıl sonra ne oluyor?</summary>
           <p class="small">
-            Uygulama deneme durumuna döner ve yenileme ister. Süre dolmadan 30 gün önce
-            ekranda hatırlatma çıkar; yeni anahtarı girdiğinizde kaldığınız yerden devam
-            edersiniz.
+            Lisansınız dolar ve yenileme istenir. Süre dolmadan 30 gün önce ekranda
+            hatırlatma çıkar; yeni anahtarı girdiğinizde kaldığınız yerden devam edersiniz.
           </p>
         </details>
         <details>
           <summary>Takıldığım yerde ne yapacağım?</summary>
           <p class="small">
-            <a href="mailto:destek@emoftware.com" style="color:var(--cyan);text-decoration:none">destek@emoftware.com</a>
-            adresine yazın. Dosyanızı gönderirseniz nerede takıldığına birlikte bakarız.
+            <a href="mailto:iletisim@emoftware.com" style="color:var(--cyan);text-decoration:none">iletisim@emoftware.com</a>
+            adresine yazın. Ekran görüntüsü gönderirseniz nerede takıldığına birlikte bakarız.
           </p>
         </details>
       </div>
@@ -784,14 +811,14 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
 <section class="divider">
   <div class="wrap">
     <div class="col stack" data-bel>
-      <h2>Bir dosya yükleyin, farkı kendiniz görün</h2>
+      <h2>Mağazanızı bağlayın, farkı kendiniz görün</h2>
       <p class="lede">
-        İlk raporunuz beş dakika sürer ve hiçbir şey ödemezsiniz. Zarar ettiren tek bir ürün
-        bulmanız bile lisans bedelinden fazlasını geri getirir.
+        Anahtarınız ödemeden hemen sonra e-postanıza gelir; ilk raporunuz beş dakika sürer.
+        Zarar ettiren tek bir ürün bulmanız bile lisans bedelinden fazlasını geri getirir.
       </p>
       <div class="eylemler" style="margin-top:.5rem">
         <a class="btn btn-ana" id="deneSon" href="#">
-          Ücretsiz dene
+          Satın al
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6"/>
@@ -854,7 +881,7 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
           <li><a href="https://emoftware.com/">Ana sayfa</a></li>
           <li><a href="https://emoftware.com/#projects">Diğer projeler</a></li>
           <li><a href="https://emoftware.com/#contact">İletişim</a></li>
-          <li><a href="mailto:destek@emoftware.com">destek@emoftware.com</a></li>
+          <li><a href="mailto:iletisim@emoftware.com">iletisim@emoftware.com</a></li>
         </ul>
       </div>
     </div>
@@ -875,11 +902,13 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
   var SATIN_AL_ADRESI = "https://www.shopier.com/emoftware/50124890";
   var UYGULAMA_ADRESI = "https://analiz.emoftware.com";
 
-  ["satinAl"].forEach(function(id){
+  ["satinAl","deneUst","deneMobil","deneHero","deneSon"].forEach(function(id){
     var a = document.getElementById(id);
     if(a) a.href = SATIN_AL_ADRESI;
   });
-  ["deneUst","deneMobil","deneHero","deneFiyat","deneSon"].forEach(function(id){
+  /* Uygulama lisans anahtarıyla açılır: doğrudan bağlantı yalnızca
+     "lisansım var" diyen müşteri için. */
+  ["deneFiyat"].forEach(function(id){
     var a = document.getElementById(id);
     if(a) a.href = UYGULAMA_ADRESI;
   });

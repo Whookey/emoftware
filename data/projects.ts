@@ -95,16 +95,37 @@ export const projectStatusLabels: Record<ProjectStatus, string> = {
 
 export const projects: Project[] = [
   {
+    slug: "karlilik-analizi",
+    name: "Kârlılık Analizi",
+    tagline: "Trendyol ve Hepsiburada satıcıları için varyant bazlı kârlılık ve iade analizi.",
+    description:
+      "Pazaryeri paneli ciroyu gösterir, kârı göstermez: komisyon, kargo ve iadeler düşüldüğünde bazı ürünler her satışta para kaybettirir. Bu uygulama mağazanın API'sine bağlanıp siparişleri ve iadeleri kendisi çeker, hepsini stok kodu · renk · beden kırılımında hesaplar ve hangisinin kazandırdığını, hangisinin kaybettirdiğini tek tek yazar. Ardından iadelerin sebebini gruplayıp ne yapılması gerektiğini sıralar; raporu PDF ve Excel olarak dışarı verir.",
+    category: "web",
+    status: "live",
+    year: 2026,
+    accent: "amber",
+    tech: ["Python", "FastAPI", "pandas", "Trendyol API", "Hepsiburada API", "Docker", "Cloudflare"],
+    cover: "/covers/karlilik-analizi.svg",
+    url: "https://emoftware.com/karlilik-analizi/",
+    featured: true,
+    highlights: [
+      "Mağaza API ile bağlanır; dosya indirip yüklemek yok",
+      "Stok kodu · renk · beden kırılımında net kâr ve iade oranı",
+      "Zarar ettiren varyantlar, iade sebepleri ve yapılacaklar listesi",
+      "Kendi logonuzla PDF, beş sayfalı Excel çıktısı",
+    ],
+  },
+  {
     slug: "astrova",
     name: "Astrova",
-    tagline: "Doğum haritasını çıkarıp yapay zekâyla yorumlayan astroloji uygulaması.",
+    tagline: "Doğum haritasını çıkarıp yapay zekâyla yorumlayan astroloji sitesi.",
     description:
-      "Doğum tarihi, saati ve yeriyle gerçek gökyüzü verisinden natal harita çıkarıyor, sonra bunu yapay zekâya okunur bir yoruma çevirtiyor. Günlük burç yorumları, ilişki uyumu ve isteyene PDF rapor da var. Hem web sitesi hem telefon uygulaması olarak çalışıyor.",
+      "Doğum tarihi, saati ve yeriyle gerçek gökyüzü verisinden natal harita çıkarıyor, sonra bunu yapay zekâya okunur bir yoruma çevirtiyor. Günlük burç yorumları ve ilişki uyumu ücretsiz; isteyen haritasının tam yorumunu satın alıyor, ödeme onaylanınca rapor kendiliğinden yazılıp PDF olarak e-postaya düşüyor. Tarayıcıda çalışıyor, kurulum istemiyor.",
     category: "web",
     status: "live",
     year: 2026,
     accent: "violet",
-    tech: ["Next.js", "TypeScript", "Supabase", "Gemini AI", "Shopier", "React Native"],
+    tech: ["Next.js", "TypeScript", "Supabase", "Gemini AI", "Shopier", "Resend"],
     cover: "/covers/astrova.svg",
     url: "https://astro-va.com",
     featured: true,
@@ -132,26 +153,6 @@ export const projects: Project[] = [
       "Birden fazla dilde yayın",
       "Üyelik, giriş ve yorum sistemi",
       "Hızlı açılan, aramada görünen sayfalar",
-    ],
-  },
-  {
-    slug: "karlilik-analizi",
-    name: "Karlılık Analizi",
-    tagline: "Trendyol ve Hepsiburada satıcıları için varyant bazlı kârlılık ve iade analizi.",
-    description:
-      "Panelden indirilen sipariş ve iade dosyalarını okuyup komisyon, kargo ve iade maliyetlerini düştükten sonra hangi stok kodu, renk ve bedenin gerçekten kazandırdığını gösteriyor. Zarar eden varyantları, iade sebeplerini ve ne yapılması gerektiğini tek raporda topluyor; PDF ve Excel olarak dışarı veriyor. Tarayıcıda çalışıyor, kurulum istemiyor.",
-    category: "web",
-    status: "live",
-    year: 2026,
-    accent: "amber",
-    tech: ["Python", "FastAPI", "pandas", "Docker", "Cloudflare Workers"],
-    cover: "/covers/karlilik-analizi.svg",
-    url: "https://emoftware.com/karlilik-analizi/",
-    featured: false,
-    highlights: [
-      "Stok kodu · renk · beden kırılımında net kâr",
-      "İade sebebi analizi ve yapılacaklar listesi",
-      "Tek sayfa PDF, beş sayfalı Excel çıktısı",
     ],
   },
 ];
