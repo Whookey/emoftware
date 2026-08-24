@@ -109,6 +109,7 @@ export const projects: Project[] = [
     url: "https://emoftware.com/karlilik-analizi/",
     featured: true,
     highlights: [
+      "Anahtar almadan deneyin: kaç varyantınızın zarar ettiği ücretsiz görünür",
       "Mağaza API ile bağlanır; dosya indirip yüklemek yok",
       "Stok kodu · renk · beden kırılımında net kâr ve iade oranı",
       "Zarar ettiren varyantlar, iade sebepleri ve yapılacaklar listesi",
