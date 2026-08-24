@@ -105,14 +105,17 @@ export function Projects() {
         {/* Grid */}
         <div
           ref={grid}
-          className="mt-10 grid grid-cols-1 gap-6 [grid-auto-flow:dense] md:grid-cols-2 xl:grid-cols-3"
+          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
         >
+          {/* İlk sıradaki proje vitrin: tam satır kaplar, kapağı solda durur.
+              Kalanlar ikişerli gider — böylece ızgarada boş göz kalmıyor. */}
           {visible.map((project, index) => (
             <ProjectCard
               key={project.slug}
               project={project}
               index={index}
-              className={cn(project.featured && "xl:col-span-2")}
+              hero={index === 0}
+              className={cn(index === 0 && "md:col-span-2")}
             />
           ))}
         </div>

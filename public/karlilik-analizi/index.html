@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Trendyol ve Hepsiburada satıcıları için kârlılık ve iade analizi. Mağazanızı API ile bağlayın; hangi ürünün, rengin ve bedenin kazandırdığını, hangisinin zarar ettirdiğini tek tek görün.">
-<title>Kârlılık ve İade Analizi — emoftware</title>
+<title>Kârlılık ve İade Analizi — Trendyol &amp; Hepsiburada satıcıları için | emoftware</title>
+<meta name="description" content="Mağazanızı API ile bağlayın; komisyon, kargo ve iadeler düşüldükten sonra hangi stok kodunun, rengin ve bedenin kazandırdığını, hangisinin para kaybettirdiğini tek tek görün.">
 <link rel="canonical" href="https://emoftware.com/karlilik-analizi/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -12,10 +12,12 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://emoftware.com/karlilik-analizi/">
 <meta property="og:title" content="Hangi ürününüz gerçekten kazandırıyor?">
-<meta property="og:description" content="Mağazanızı bağlayın; komisyon, kargo ve iadeler düşüldükten sonra her ürünün, rengin ve bedenin cebinize ne bıraktığını gösterelim.">
-<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Trendyol ve Hepsiburada mağazanızı bağlayın; her ürünün, rengin ve bedenin cebinize ne bıraktığını gösterelim.">
+<meta property="og:image" content="https://emoftware.com/karlilik-analizi/gorseller/uygulama.webp">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hangi ürününüz gerçekten kazandırıyor?">
-<meta name="twitter:description" content="Kârlılık ve iade analizi. Mağazanızı bağlayın, hangi ürün-renk-bedenin kazandırdığını görün.">
+<meta name="twitter:description" content="Komisyon, kargo ve iade düşüldükten sonra kalan gerçek kâr — stok kodu, renk ve beden bazında.">
+<meta name="twitter:image" content="https://emoftware.com/karlilik-analizi/gorseller/uygulama.webp">
 <meta name="theme-color" content="#09090b">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,527 +26,279 @@
 
 <style>
 /* =========================================================================
-   emoftware — ürün tanıtım sayfası
-   Renkler, tipografi ve menü davranışı ana sayfayla aynı tasarım sisteminden.
+   Kârlılık ve İade Analizi — ürün tanıtım sayfası
+   Renk ve tipografi jetonları emoftware.com ile aynı; ürünün kendi vurgusu
+   kehribar (kapak görseliyle aynı aile).
    ========================================================================= */
 :root{
-  --ink:#09090b;
-  --surface:#101014;
-  --surface-2:#16161c;
-  --fg:#fafafa;
-  --fg-muted:#a1a1aa;
-  --fg-subtle:#71717a;
-  --cyan:#22d3ee;
-  --violet:#8b5cf6;
-  --fuchsia:#d946ef;
-  --emerald:#34d399;
-  --rose:#fb7185;
-  --line:rgba(255,255,255,.08);
-  --line-soft:rgba(255,255,255,.05);
+  --ink:#09090b; --ink-2:#0b0b0f;
+  --surface:#101014; --surface-2:#16161c;
+  --fg:#fafafa; --fg-muted:#a1a1aa; --fg-subtle:#71717a;
+  --amber:#fbbf24; --orange:#fb923c;
+  --emerald:#34d399; --rose:#fb7185; --cyan:#22d3ee;
+  --line:rgba(255,255,255,.08); --line-soft:rgba(255,255,255,.05);
   --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;border-color:var(--line)}
-html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:6.5rem;-webkit-tap-highlight-color:transparent}
-body{
-  margin:0;background:var(--ink);color:var(--fg);font-family:var(--sans);
-  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-::selection{background:color-mix(in oklab,var(--violet) 40%,transparent);color:#fff}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
-a{color:inherit}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--sans);font-size:16px;
+     line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:color-mix(in oklab,var(--amber) 35%,transparent);color:#fff}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.6vw,4rem);font-weight:800}
+h2{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:650}
+p{margin:0}
+.lede{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--fg-muted);max-width:44ch;text-wrap:pretty}
+.small{font-size:.92rem;color:var(--fg-muted);text-wrap:pretty}
+.tiny{font-size:.8rem;color:var(--fg-subtle)}
+.vurgu{background:linear-gradient(120deg,var(--amber),var(--orange));-webkit-background-clip:text;
+       background-clip:text;color:transparent}
+.kar{color:var(--emerald)} .zarar{color:var(--rose)} .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
 /* ---------- yerleşim ---------- */
-.wrap{max-width:80rem;margin-inline:auto;padding-inline:1rem}
-@media (min-width:640px){.wrap{padding-inline:1.5rem}}
-@media (min-width:1024px){.wrap{padding-inline:2rem}}
-.col{max-width:46rem}
-section{padding-block:5rem;position:relative}
-@media (min-width:768px){section{padding-block:6.5rem}}
-.divider{border-top:1px solid var(--line-soft)}
-
-/* ---------- tipografi ---------- */
-h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(2.25rem,5.5vw,4rem);font-weight:800}
-h2{font-size:clamp(1.75rem,3.6vw,2.6rem);font-weight:700}
-h3{font-size:1.06rem;font-weight:600;letter-spacing:-.01em;line-height:1.35}
-p{margin:0}
-.lede{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--fg-muted);line-height:1.65;text-wrap:pretty}
-.muted{color:var(--fg-muted)}
-.subtle{color:var(--fg-subtle)}
-.small{font-size:.93rem;color:var(--fg-muted);line-height:1.6;text-wrap:pretty}
-.eyebrow{
-  font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--fg-subtle);
-}
-.gradient{
-  background-image:linear-gradient(100deg,var(--cyan) 0%,var(--violet) 45%,var(--fuchsia) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.loss{color:var(--rose)}
-.gain{color:var(--emerald)}
+.wrap{max-width:76rem;margin-inline:auto;padding-inline:1.15rem}
+@media (min-width:640px){.wrap{padding-inline:2rem}}
+section{padding-block:clamp(3.5rem,8vw,6.5rem);position:relative}
+.cizgi{border-top:1px solid var(--line-soft)}
 .stack{display:flex;flex-direction:column;gap:1.1rem}
-.stack-sm{display:flex;flex-direction:column;gap:.4rem}
-.stack-lg{display:flex;flex-direction:column;gap:2.5rem}
+.stack-lg{display:flex;flex-direction:column;gap:clamp(2rem,4vw,3.25rem)}
+.izgara{display:grid;gap:1.25rem}
+@media (min-width:820px){.iki{grid-template-columns:1fr 1fr}.uc{grid-template-columns:repeat(3,1fr)}}
 
-/* ---------- ışık havuzu ---------- */
-.aurora{
-  position:absolute;inset:0;pointer-events:none;z-index:-1;
-  background-image:
-    radial-gradient(42rem 32rem at 50% -4rem,rgba(139,92,246,.28),transparent 62%),
-    radial-gradient(32rem 28rem at -6% 26%,rgba(34,211,238,.16),transparent 62%),
-    radial-gradient(34rem 30rem at 106% 96%,rgba(217,70,239,.14),transparent 62%);
-}
-
-/* ---------- menü (ana sayfayla aynı) ---------- */
-.ust{position:fixed;inset-inline:0;top:0;z-index:50;padding-block:1rem;transition:padding .5s var(--ease)}
-.ust.kaydi{padding-block:.625rem}
-.menu{
-  position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  border-radius:1rem;padding:.625rem 1rem;border:1px solid transparent;
-  transition:background-color .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease);
-}
-@media (min-width:640px){.menu{padding-inline:1.25rem}}
-.ust.kaydi .menu{
-  background-color:color-mix(in oklab,var(--surface-2) 62%,transparent);
-  backdrop-filter:blur(14px) saturate(160%);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);
-  border-color:var(--line);
-  box-shadow:0 8px 40px -12px rgba(0,0,0,.9);
-}
-.ilerleme{
-  position:absolute;inset-inline:1rem;bottom:0;height:1px;border-radius:999px;
-  transform-origin:left;transform:scaleX(0);opacity:0;transition:opacity .5s var(--ease);
-  background-image:linear-gradient(to right,var(--cyan),var(--violet),var(--fuchsia));
-}
-.ust.kaydi .ilerleme{opacity:1}
-.marka{display:flex;align-items:center;gap:.625rem;text-decoration:none;flex-shrink:0;transition:opacity .3s}
-.marka:hover{opacity:.8}
-.marka-isim{font-size:17px;font-weight:600;letter-spacing:-.02em;color:#fff}
-.marka-mark{position:relative;display:flex}
-.marka-mark svg{width:32px;height:32px}
-.marka-isik{
-  position:absolute;inset:0;z-index:-1;border-radius:9px;opacity:.7;filter:blur(14px);
-  background:linear-gradient(135deg,#22d3ee,#8b5cf6,#d946ef);
-}
-.baglantilar{display:none;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0}
-@media (min-width:900px){.baglantilar{display:flex}}
-.baglantilar a{
-  display:block;border:1px solid transparent;border-radius:.5rem;padding:.5rem .875rem;
-  font-size:.875rem;color:var(--fg-muted);text-decoration:none;transition:color .3s,background-color .3s,border-color .3s;
-}
-.baglantilar a:hover{color:#fff}
-.baglantilar a[aria-current]{border-color:var(--line);background:rgba(255,255,255,.06);color:#fff}
-.sag{display:flex;align-items:center;gap:.5rem}
-.dene-btn{
-  display:none;align-items:center;gap:.375rem;border:1px solid var(--line);border-radius:.75rem;
-  background:rgba(255,255,255,.04);padding:.5rem 1rem;font-size:.875rem;font-weight:500;
-  color:#fff;text-decoration:none;transition:border-color .3s,background-color .3s;
-}
-@media (min-width:640px){.dene-btn{display:inline-flex}}
-.dene-btn:hover{border-color:rgba(167,139,250,.4);background:rgba(255,255,255,.08)}
-.dene-btn svg{width:14px;height:14px;transition:transform .3s}
-.dene-btn:hover svg{transform:translate(2px,-2px)}
-.menu-dugme{
-  display:inline-flex;height:40px;width:40px;align-items:center;justify-content:center;
-  border:1px solid var(--line);border-radius:.75rem;background:rgba(255,255,255,.04);
-  color:#fff;cursor:pointer;transition:background-color .3s;
-}
-.menu-dugme:hover{background:rgba(255,255,255,.09)}
-@media (min-width:900px){.menu-dugme{display:none}}
-.mobil{
-  position:fixed;inset:0;z-index:40;opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .3s var(--ease),visibility .3s;
-}
-.mobil.acik{opacity:1;visibility:visible;pointer-events:auto}
-@media (min-width:900px){.mobil{display:none}}
-.mobil-perde{position:absolute;inset:0;background:rgba(9,9,11,.85);backdrop-filter:blur(16px);border:0;padding:0}
-.mobil-ic{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding-inline:2rem}
-.mobil-ic ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
-.mobil-ic a{
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid rgba(255,255,255,.07);padding-block:1rem;
-  font-size:1.75rem;font-weight:600;letter-spacing:-.02em;color:rgba(255,255,255,.9);text-decoration:none;
-}
-.mobil-cta{
-  margin-top:2.5rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-  border-radius:.75rem;padding:1rem 1.5rem;font-size:1rem;font-weight:600;color:#fff;text-decoration:none;
-  background-image:linear-gradient(to right,var(--cyan),var(--violet),var(--fuchsia));
-  box-shadow:0 0 40px -8px rgba(139,92,246,.8);
-}
+.etiket{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+        color:var(--amber);display:inline-flex;align-items:center;gap:.5rem}
+.etiket::before{content:"";width:1.4rem;height:1px;background:currentColor;opacity:.6}
 
 /* ---------- düğmeler ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:.7rem;
+     padding:.85rem 1.4rem;font-weight:600;font-size:.95rem;border:1px solid transparent;
+     transition:transform .2s var(--ease),background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-ana{background:linear-gradient(135deg,var(--amber),var(--orange));color:#1a1205;
+         box-shadow:0 10px 30px -12px rgba(251,191,36,.55)}
+.btn-ana:hover{box-shadow:0 16px 40px -12px rgba(251,191,36,.7)}
+.btn-yan{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--fg)}
+.btn-yan:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
 .eylemler{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
-.btn{
-  display:inline-flex;align-items:center;gap:.5rem;border-radius:.75rem;
-  padding:.85rem 1.4rem;font-size:.97rem;font-weight:600;text-decoration:none;
-  transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .3s,border-color .3s;
-}
-.btn-ana{
-  color:#fff;background-image:linear-gradient(to right,var(--cyan),var(--violet),var(--fuchsia));
-  box-shadow:0 0 40px -10px rgba(139,92,246,.9);
-}
-.btn-ana:hover{transform:translateY(-2px);box-shadow:0 0 50px -8px rgba(139,92,246,1)}
-.btn-yan{border:1px solid var(--line);background:rgba(255,255,255,.03);color:#fff}
-.btn-yan:hover{border-color:rgba(167,139,250,.4);background:rgba(255,255,255,.07)}
-.btn svg{width:15px;height:15px}
+
+/* ---------- üst menü ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+       background:color-mix(in oklab,var(--ink) 82%,transparent);border-bottom:1px solid transparent;
+       transition:border-color .3s,background .3s}
+header.kayan{border-bottom-color:var(--line)}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.25rem}
+.marka{display:flex;align-items:center;gap:.6rem;font-weight:650;font-size:.98rem}
+.marka span.alt{color:var(--fg-subtle);font-weight:450}
+.menu{display:none;gap:1.6rem;font-size:.9rem;color:var(--fg-muted)}
+.menu a:hover{color:var(--fg)}
+@media (min-width:900px){.menu{display:flex}}
+.ust .btn{padding:.6rem 1.05rem;font-size:.88rem}
 
 /* ---------- kartlar ---------- */
-.kart{
-  border:1px solid var(--line);border-radius:1rem;background:rgba(255,255,255,.02);
-  padding:1.5rem;
-}
-.kart-baslik{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
-.rozet{
-  display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:.6rem;
-  border:1px solid var(--line);background:rgba(255,255,255,.04);font-family:var(--mono);
-  font-size:.75rem;color:var(--fg-muted);
-}
-.izgara{display:grid;gap:1rem}
-@media (min-width:700px){.izgara-2{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:700px){.izgara-3{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1000px){.izgara-3{grid-template-columns:repeat(3,1fr)}}
+.kart{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+      border:1px solid var(--line);border-radius:1rem;padding:1.5rem}
+.kart h3{margin-bottom:.5rem}
+.cerceve{border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--surface-2);
+         box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.cerceve .cubuk{display:flex;gap:.4rem;padding:.6rem .85rem;background:rgba(255,255,255,.04);
+                border-bottom:1px solid var(--line)}
+.cerceve .cubuk i{width:.62rem;height:.62rem;border-radius:50%;background:rgba(255,255,255,.18)}
+.cerceve img{border-radius:0}
 
-/* ---------- örnek rapor tablosu ---------- */
-.sayfa{
-  border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--surface);
-  box-shadow:0 24px 70px -40px rgba(0,0,0,.9);
-}
-.sayfa-ust,.sayfa-alt{
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  padding:.85rem 1.15rem;background:rgba(255,255,255,.02);
-}
-.sayfa-ust{border-bottom:1px solid var(--line)}
-.sayfa-alt{border-top:1px solid var(--line)}
-.sayfa-kaydir{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.82rem}
-th{
-  text-align:left;font-weight:500;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--fg-subtle);padding:.7rem 1.15rem;border-bottom:1px solid var(--line);white-space:nowrap;
-}
-td{padding:.62rem 1.15rem;border-bottom:1px solid var(--line-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
-tr:last-child td{border-bottom:0}
-.r{text-align:right}
-.zarar td{background:rgba(251,113,133,.07)}
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(3rem,7vw,5rem);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% 0 auto 0;height:70rem;pointer-events:none;
+  background:radial-gradient(50rem 32rem at 22% 12%,rgba(251,191,36,.16),transparent 65%),
+             radial-gradient(42rem 28rem at 82% 6%,rgba(251,146,60,.12),transparent 62%)}
+.hero .wrap{position:relative}
+.hero-alt{display:grid;gap:2.5rem}
+@media (min-width:980px){.hero-alt{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+                                   align-items:center;gap:3.5rem}}
 
-/* ---------- hesap örneği ---------- */
-.hesap{
-  font-family:var(--mono);font-size:.9rem;border:1px solid var(--line);border-radius:1rem;
-  overflow:hidden;
-}
-.hesap-satir{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 1.15rem;border-bottom:1px solid var(--line-soft)}
-.hesap-satir:last-child{border-bottom:0}
-.hesap-satir.sonuc{background:rgba(251,113,133,.08);font-weight:500}
-.hesap-satir span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* ---------- sayı şeridi ---------- */
+.serit{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:1rem;
+       overflow:hidden;grid-template-columns:repeat(2,1fr)}
+@media (min-width:820px){.serit{grid-template-columns:repeat(4,1fr)}}
+.serit div{background:var(--ink-2);padding:1.15rem 1.25rem}
+.serit .buyuk{font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:700;font-family:var(--mono);
+              font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.serit .ad{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--fg-subtle);
+           margin-bottom:.35rem}
+
+/* ---------- hesap tablosu ---------- */
+.hesap{border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--surface)}
+.hesap div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem;
+           border-bottom:1px solid var(--line-soft);font-size:.95rem}
+.hesap div:last-child{border-bottom:0}
+.hesap .sonuc{background:rgba(251,113,133,.09);font-weight:650}
+.hesap span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
 /* ---------- adımlar ---------- */
-ol.adimlar{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
-@media (min-width:900px){ol.adimlar{grid-template-columns:repeat(3,1fr)}}
-ol.adimlar li{border:1px solid var(--line);border-radius:1rem;padding:1.4rem;background:rgba(255,255,255,.02)}
-.adim-no{
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--fg-subtle);
-  display:block;margin-bottom:.7rem;
-}
+.adim{display:grid;gap:1.75rem;align-items:center}
+@media (min-width:900px){.adim{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3rem}
+                         .adim.ters>div:first-child{order:2}}
+.rozet{width:2.35rem;height:2.35rem;border-radius:.7rem;display:grid;place-items:center;font-weight:700;
+       font-family:var(--mono);background:rgba(251,191,36,.12);color:var(--amber);
+       border:1px solid rgba(251,191,36,.28);margin-bottom:1rem}
 
 /* ---------- listeler ---------- */
-ul.tikli{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
-ul.tikli li{display:grid;grid-template-columns:1.15rem 1fr;gap:.7rem;font-size:.97rem;color:var(--fg-muted)}
-ul.tikli svg{width:1.05rem;height:1.05rem;margin-top:.3rem;color:var(--emerald)}
-ul.tikli b{color:var(--fg);font-weight:600}
+.tikli{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
+.tikli li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:var(--fg-muted)}
+.tikli svg{width:1.05rem;height:1.05rem;flex:0 0 auto;margin-top:.28rem;color:var(--amber)}
+.tikli b{color:var(--fg);font-weight:600}
 
 /* ---------- fiyat ---------- */
-.fiyat-kutu{
-  border:1px solid var(--line);border-radius:1.25rem;padding:2rem;background:var(--surface);
-  position:relative;overflow:hidden;
-}
-.fiyat-kutu::before{
-  content:"";position:absolute;inset-inline:0;top:0;height:1px;
-  background-image:linear-gradient(to right,transparent,var(--violet),transparent);
-}
-.fiyat-rakam{font-size:2.9rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.fiyat{border:1px solid rgba(251,191,36,.28);border-radius:1.25rem;padding:clamp(1.6rem,3vw,2.4rem);
+       background:linear-gradient(180deg,rgba(251,191,36,.08),rgba(255,255,255,.015));
+       box-shadow:0 40px 80px -40px rgba(251,191,36,.35)}
+.rakam{font-size:clamp(2.4rem,5vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1}
 
-/* ---------- sık sorulanlar ---------- */
-.sss{display:flex;flex-direction:column;gap:0}
-.sss details{border-bottom:1px solid var(--line-soft)}
-.sss summary{
-  cursor:pointer;list-style:none;padding-block:1.15rem;font-weight:600;font-size:1.02rem;
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color .3s;
-}
+/* ---------- sss ---------- */
+.sss{border-top:1px solid var(--line)}
+.sss details{border-bottom:1px solid var(--line)}
+.sss summary{cursor:pointer;list-style:none;padding:1.15rem 0;font-weight:600;display:flex;
+             justify-content:space-between;gap:1rem;align-items:center}
 .sss summary::-webkit-details-marker{display:none}
-.sss summary:hover{color:#fff}
-.sss summary::after{content:"+";font-family:var(--mono);color:var(--fg-subtle);font-size:1.2rem}
+.sss summary::after{content:"+";font-family:var(--mono);color:var(--amber);font-size:1.3rem;line-height:1}
 .sss details[open] summary::after{content:"–"}
-.sss p{padding-bottom:1.15rem;max-width:44rem}
+.sss p{padding-bottom:1.15rem;color:var(--fg-muted);font-size:.95rem;max-width:70ch}
 
 /* ---------- alt bilgi ---------- */
-footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
-.footer-ic{display:grid;gap:2.5rem;padding-block:4rem}
-@media (min-width:800px){.footer-ic{grid-template-columns:1.4fr 1fr 1fr}}
-.footer-ic h4{margin:0 0 1rem;font-size:.72rem;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fg-subtle);font-weight:500}
-.footer-ic ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
-.footer-ic a{color:var(--fg-muted);text-decoration:none;font-size:.93rem;transition:color .3s}
-.footer-ic a:hover{color:#fff}
-.footer-alt{
-  border-top:1px solid var(--line-soft);padding-block:1.5rem;display:flex;flex-wrap:wrap;
-  justify-content:space-between;gap:.75rem;font-size:.85rem;color:var(--fg-subtle);
-}
+footer{border-top:1px solid var(--line);padding-block:2.5rem;color:var(--fg-subtle);font-size:.88rem}
+.alt{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+footer a:hover{color:var(--fg)}
 
-/* ---------- görünürken belirme ---------- */
-[data-bel]{opacity:0;transform:translate3d(0,22px,0);transition:opacity .65s var(--ease),transform .65s var(--ease)}
-[data-bel="acik"]{opacity:1;transform:none}
+/* ---------- belirme ---------- */
+[data-bel]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-bel].gorundu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
   [data-bel]{opacity:1;transform:none;transition:none}
-  .btn,.dene-btn{transition:none}
+  html{scroll-behavior:auto}
+  .btn:hover{transform:none}
 }
 </style>
+<noscript><style>[data-bel]{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
-<div class="aurora" aria-hidden="true"></div>
-
-<!-- ======================= MENÜ ======================= -->
-<header class="ust" id="ust">
-  <div class="wrap">
+<header id="ust">
+  <div class="wrap ust">
+    <a class="marka" href="https://emoftware.com/">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="url(#g)" stroke-width="1.6"/>
+        <path d="M7 15.5 10.2 11l2.6 2.6L17 8" stroke="url(#g)" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="g" x1="2" y1="22" x2="22" y2="2">
+          <stop stop-color="#fb923c"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
+      </svg>
+      emoftware <span class="alt">/ Kârlılık Analizi</span>
+    </a>
     <nav class="menu">
-      <span class="ilerleme" id="ilerleme" aria-hidden="true"></span>
-
-      <a class="marka" href="https://emoftware.com/" aria-label="emoftware — ana sayfa">
-        <span class="marka-mark">
-          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="emo-mark" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#22d3ee"/>
-                <stop offset="55%" stop-color="#8b5cf6"/>
-                <stop offset="100%" stop-color="#d946ef"/>
-              </linearGradient>
-            </defs>
-            <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="#0b0b10"
-                  stroke="url(#emo-mark)" stroke-width="1.5"/>
-            <g fill="url(#emo-mark)">
-              <rect x="8" y="9" width="16" height="3.4" rx="1.7"/>
-              <rect x="8" y="14.3" width="11" height="3.4" rx="1.7"/>
-              <rect x="8" y="19.6" width="16" height="3.4" rx="1.7"/>
-            </g>
-          </svg>
-          <span class="marka-isik" aria-hidden="true"></span>
-        </span>
-        <span class="marka-isim">emoftware</span>
-      </a>
-
-      <ul class="baglantilar" id="baglantilar">
-        <li><a href="#ne-ise-yarar">Ne işe yarar</a></li>
-        <li><a href="#kimler-icin">Kimler için</a></li>
-        <li><a href="#nasil">Nasıl çalışır</a></li>
-        <li><a href="#fiyat">Fiyat</a></li>
-        <li><a href="https://emoftware.com/#projects">Diğer projeler</a></li>
-      </ul>
-
-      <div class="sag">
-        <a class="dene-btn" id="deneUst" href="#">
-          Satın al
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7M7 7h10v10"/>
-          </svg>
-        </a>
-        <button class="menu-dugme" id="menuDugme" type="button" aria-label="Menüyü aç" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round" aria-hidden="true" id="menuIkon">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-      </div>
+      <a href="#sorun">Sorun</a>
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#rapor">Raporda ne var</a>
+      <a href="#fiyat">Fiyat</a>
+      <a href="#sss">Sık sorulanlar</a>
     </nav>
+    <a class="btn btn-ana" id="satinAlUst" href="#fiyat">Satın al</a>
   </div>
 </header>
 
-<div class="mobil" id="mobilMenu">
-  <button class="mobil-perde" type="button" id="mobilPerde" aria-label="Menüyü kapat" tabindex="-1"></button>
-  <nav class="mobil-ic">
-    <ul>
-      <li><a href="#ne-ise-yarar">Ne işe yarar</a></li>
-      <li><a href="#kimler-icin">Kimler için</a></li>
-      <li><a href="#nasil">Nasıl çalışır</a></li>
-      <li><a href="#fiyat">Fiyat</a></li>
-      <li><a href="https://emoftware.com/#projects">Diğer projeler</a></li>
-    </ul>
-    <a class="mobil-cta" id="deneMobil" href="#">Satın al</a>
-  </nav>
-</div>
-
-<main>
-
-<!-- ======================= GİRİŞ ======================= -->
-<section style="padding-top:9rem">
+<!-- ======================= HERO ======================= -->
+<section class="hero">
   <div class="wrap">
-    <div class="col stack-lg">
-      <div class="stack">
-        <p class="eyebrow">Trendyol &amp; Hepsiburada satıcıları için</p>
-        <h1>Hangi ürününüz <span class="gradient">gerçekten</span> kazandırıyor?</h1>
+    <div class="hero-alt">
+      <div class="stack" data-bel>
+        <span class="etiket">Trendyol &amp; Hepsiburada satıcıları için</span>
+        <h1>Hangi ürününüz <span class="vurgu">gerçekten</span> kazandırıyor?</h1>
         <p class="lede">
-          Pazaryeri panelinde ciroyu görürsünüz, kârı göremezsiniz. Komisyon, kargo ve iadeler
-          düşüldüğünde bazı ürünler kazandırır, bazıları her satışta cebinizden para götürür.
-          Mağazanızı API ile bağlarsınız, uygulama siparişlerinizi kendisi çeker ve hangisinin
-          hangisi olduğunu tek tek söyler.
+          Panelde ciroyu görürsünüz, kârı göremezsiniz. Komisyon, kargo ve iadeler düşüldüğünde
+          bazı ürünler kazandırır, bazıları her satışta cebinizden para götürür.
+        </p>
+        <p class="lede">
+          Mağazanızı bağlayın: siparişleri ve iadeleri kendimiz çekelim, hangisinin hangisi
+          olduğunu <b>stok kodu, renk ve beden</b> ayrımında tek tek gösterelim.
+        </p>
+        <div class="eylemler" style="margin-top:.4rem">
+          <a class="btn btn-ana" id="satinAlHero" href="#fiyat">
+            Satın al · 1.299,90 ₺ / yıl
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-yan" href="#nasil">Nasıl çalıştığını göster</a>
+        </div>
+        <p class="tiny">
+          Kurulum yok, üyelik yok, dosya indirip yükleme yok. Anahtarınız ödemeden hemen sonra
+          e-postanıza gelir; iki tarayıcıda kullanabilirsiniz.
         </p>
       </div>
 
-      <div class="eylemler">
-        <a class="btn btn-ana" id="deneHero" href="#">
-          Satın al
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6"/>
-          </svg>
-        </a>
-        <a class="btn btn-yan" href="#ne-ise-yarar">Önce nasıl çalıştığına bakayım</a>
+      <div data-bel>
+        <div class="cerceve">
+          <div class="cubuk"><i></i><i></i><i></i></div>
+          <img src="gorseller/uygulama.webp" width="1600" height="1066" loading="eager" decoding="async"
+               alt="Uygulama ekranı: sol tarafta sorgulama geçmişi, sağda net kâr, ciro, gizli zarar ve iade oranı kutuları, yapılacaklar listesi ve iade sebebi grafiği.">
+        </div>
+        <p class="tiny" style="margin-top:.7rem;text-align:center">
+          Gerçek rapor ekranı — buradaki rakamlar örnek bir mağazanın 300 günlük verisinden.
+        </p>
       </div>
-      <p class="small" style="margin-top:-1.4rem">
-        Kurulum yok, üyelik yok, dosya indirip yükleme yok. Lisans anahtarınızı girdiğiniz
-        anda tarayıcıda açılır.
-      </p>
     </div>
   </div>
 </section>
 
-<!-- ======================= NE İŞE YARAR ======================= -->
-<section id="ne-ise-yarar" class="divider">
-  <div class="wrap">
-    <div class="stack-lg">
-      <div class="col stack">
-        <p class="eyebrow">Ne işe yarar</p>
-        <h2>Mağazanıza bağlanır, size bir kâr raporu çıkarır</h2>
-        <p class="lede">
-          Trendyol ya da Hepsiburada API bilgilerinizi bir kez girersiniz. Uygulama seçtiğiniz
-          tarih aralığındaki siparişleri ve iadeleri kendisi çeker, komisyonu ve kargoyu düşer
-          ve ürünlerinizi <strong>stok kodu, renk ve beden</strong> kırılımında listeler:
-          hangisi kazandırıyor, hangisi kaybettiriyor, ne kadar.
-        </p>
-      </div>
-
-      <div class="sayfa" data-bel>
-        <div class="sayfa-ust">
-          <span class="eyebrow">Örnek rapor — 315 günlük veri</span>
-          <span class="eyebrow">231 ürün çeşidi</span>
-        </div>
-        <div class="sayfa-kaydir">
-          <table>
-            <thead>
-              <tr>
-                <th>Ürün · renk · beden</th>
-                <th class="r">İade oranı</th>
-                <th class="r">Size kalan</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="zarar">
-                <td>DM-2010 · Gri · XS</td><td class="r">%100</td><td class="r loss">−803,55 ₺</td>
-              </tr>
-              <tr class="zarar">
-                <td>DM-2000 · Beyaz · XXL</td><td class="r">%100</td><td class="r loss">−672,72 ₺</td>
-              </tr>
-              <tr class="zarar">
-                <td>DM-2000 · Bej · S</td><td class="r">%72,7</td><td class="r loss">−541,02 ₺</td>
-              </tr>
-              <tr class="zarar">
-                <td>DM-2015 · Lacivert · S</td><td class="r">%62,5</td><td class="r loss">−419,76 ₺</td>
-              </tr>
-              <tr>
-                <td class="subtle">…zarar ettiren 16 çeşit daha</td><td></td><td></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="sayfa-alt">
-          <span class="eyebrow">Bu 20 çeşit satıştan kaldırılırsa</span>
-          <span class="num gain" style="font-weight:600">+11.878 ₺ / yıl</span>
-        </div>
-      </div>
-
-      <div class="col stack">
-        <h3>Bir iade satışı sıfırlamaz, eksiye düşürür</h3>
-        <p class="small">
-          Çoğu satıcının gözden kaçırdığı yer burası. Ürünü gönderirken kargoyu siz ödersiniz,
-          geri gelirken de siz ödersiniz. Ürün yıprandıysa bir daha tam fiyattan satamazsınız.
-          Yani iade edilen satış kârdan düşmez, doğrudan zarara yazılır:
-        </p>
-      </div>
-
-      <div class="col hesap" data-bel>
-        <div class="hesap-satir"><span>Satış fiyatı</span><span>300,00 ₺</span></div>
-        <div class="hesap-satir"><span>Ürünün size maliyeti</span><span>−120,00 ₺</span></div>
-        <div class="hesap-satir"><span>Pazaryeri komisyonu</span><span>−60,00 ₺</span></div>
-        <div class="hesap-satir"><span>Gidiş kargosu</span><span>−45,00 ₺</span></div>
-        <div class="hesap-satir"><span>İade dönüş kargosu</span><span>−45,00 ₺</span></div>
-        <div class="hesap-satir"><span>Yıpranan üründeki değer kaybı</span><span>−30,00 ₺</span></div>
-        <div class="hesap-satir sonuc"><span>İade edilen bir satışta cebinizden çıkan</span><span class="loss">−120,00 ₺</span></div>
-      </div>
-      <p class="col small">
-        İade oranı yüksek bir üründe bu şu demek: ne kadar çok satarsanız o kadar çok
-        kaybedersiniz. Ciro büyür, kasa küçülür.
+<!-- ======================= SORUN ======================= -->
+<section id="sorun" class="cizgi">
+  <div class="wrap stack-lg">
+    <div class="stack" data-bel style="max-width:52rem">
+      <span class="etiket">Sorun</span>
+      <h2>Bir iade satışı sıfırlamaz, <span class="vurgu">eksiye düşürür</span></h2>
+      <p class="lede" style="max-width:60ch">
+        Çoğu satıcının gözden kaçırdığı yer burası. Ürünü gönderirken kargoyu siz ödersiniz,
+        geri gelirken de siz ödersiniz. Ürün yıprandıysa bir daha tam fiyattan satamazsınız.
       </p>
     </div>
-  </div>
-</section>
 
-<!-- ======================= KİMLER İÇİN ======================= -->
-<section id="kimler-icin" class="divider">
-  <div class="wrap">
-    <div class="stack-lg">
-      <div class="col stack">
-        <p class="eyebrow">Kimler için</p>
-        <h2>Aynı ürünü farklı renk ve bedenlerde satıyorsanız</h2>
-        <p class="lede">
-          Bir ürünün 6 bedeni ve 4 rengi varsa aslında 24 ayrı ürününüz var demektir ve
-          hepsi ayrı davranır. Panelde toplam görünür, hangi bedenin battığı görünmez.
-          Uygulama tam olarak o ayrımı yapar.
-        </p>
+    <div class="izgara iki">
+      <div class="hesap" data-bel>
+        <div><span>Satış fiyatı</span><span>300,00 ₺</span></div>
+        <div><span>Ürünün size maliyeti</span><span>−120,00 ₺</span></div>
+        <div><span>Pazaryeri komisyonu</span><span>−60,00 ₺</span></div>
+        <div><span>Gidiş kargosu</span><span>−45,00 ₺</span></div>
+        <div><span>İade dönüş kargosu</span><span>−45,00 ₺</span></div>
+        <div><span>Yıpranan üründeki değer kaybı</span><span>−30,00 ₺</span></div>
+        <div class="sonuc"><span>İade edilen bir satışta cebinizden çıkan</span><span class="zarar">−120,00 ₺</span></div>
       </div>
 
-      <div class="izgara izgara-3">
-        <div class="kart" data-bel>
-          <div class="kart-baslik"><span class="rozet">01</span><h3>Tekstil ve ayakkabı satıcıları</h3></div>
+      <div class="stack" data-bel>
+        <div class="kart">
+          <h3>Ciro büyür, kasa küçülür</h3>
           <p class="small">
-            Beden ve kalıp yüzünden iade oranının en yüksek olduğu yer burası. Hangi bedende
-            sorun olduğunu görmek çoğu zaman tek bir ürün açıklamasını düzeltmekle çözülüyor.
+            İade oranı yüksek bir üründe ne kadar çok satarsanız o kadar çok kaybedersiniz.
+            Panel bunu göstermez: orada yalnızca satış adedi ve ciro vardır.
           </p>
         </div>
-        <div class="kart" data-bel>
-          <div class="kart-baslik"><span class="rozet">02</span><h3>Çok çeşitli mağazalar</h3></div>
+        <div class="kart">
+          <h3>Sorun üründe değil, varyanttadır</h3>
           <p class="small">
-            Yüzlerce çeşit varken hangisinin zarar ettiğini elle bulmak mümkün değil.
-            Raporun ilk sayfası doğrudan "şu 20 çeşit size para kaybettiriyor" der.
+            Bir ürünün 6 bedeni ve 4 rengi varsa aslında 24 ayrı ürününüz var demektir ve hepsi
+            ayrı davranır. Genelde ürünün tamamı değil, tek bir beden ya da tek bir renk batırır —
+            toplamın içinde görünmez.
           </p>
         </div>
-        <div class="kart" data-bel>
-          <div class="kart-baslik"><span class="rozet">03</span><h3>İade oranı yüksek kategoriler</h3></div>
+        <div class="kart">
+          <h3>Alış fiyatını kimse bilmez</h3>
           <p class="small">
-            Giyim, aksesuar, ev tekstili… İadenin kâra ne yaptığını görmek, fiyatı mı
-            değiştireceğinize yoksa ürünü mü kapatacağınıza karar vermenizi kolaylaştırır.
-          </p>
-        </div>
-        <div class="kart" data-bel>
-          <div class="kart-baslik"><span class="rozet">04</span><h3>E-ticaret danışmanları ve ajanslar</h3></div>
-          <p class="small">
-            Raporun başlığına kendi logonuzu koyup müşterinize sunabilirsiniz. Bir mağazanın
-            durumunu anlatmanın en hızlı yolu.
-          </p>
-        </div>
-        <div class="kart" data-bel>
-          <div class="kart-baslik"><span class="rozet">05</span><h3>Maliyetini tam bilmeyenler</h3></div>
-          <p class="small">
-            Alış fiyatlarınızı girmeseniz de çalışır: bu durumda tahminî bir aralık verir ve
-            hangi rakamın kesin, hangisinin tahmin olduğunu size açıkça söyler.
-          </p>
-        </div>
-        <div class="kart" data-bel style="border-style:dashed">
-          <div class="kart-baslik"><span class="rozet">—</span><h3>Kimin için değil</h3></div>
-          <p class="small">
-            Muhasebe programı değildir; fatura kesmez, stok takibi yapmaz. Tek bir soruya
-            cevap verir: hangi ürün kazandırıyor, hangisi kaybettiriyor, neden.
+            Pazaryeri ürünü kaça aldığınızı bilmediği için kârı hesaplayamaz. Maliyetleri bir kez
+            girersiniz, gerisini biz hesaplarız.
           </p>
         </div>
       </div>
@@ -553,345 +307,449 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
 </section>
 
 <!-- ======================= NASIL ÇALIŞIR ======================= -->
-<section id="nasil" class="divider">
-  <div class="wrap">
-    <div class="stack-lg">
-      <div class="col stack">
-        <p class="eyebrow">Nasıl çalışır</p>
-        <h2>Üç adım, ortalama beş dakika</h2>
-        <p class="lede">
-          Hazırlık yok: API bilgilerinizi girdiğiniz anda veriler gelir.
+<section id="nasil" class="cizgi">
+  <div class="wrap stack-lg">
+    <div class="stack" data-bel style="max-width:52rem">
+      <span class="etiket">Nasıl çalışır</span>
+      <h2>Üç adım, ortalama beş dakika</h2>
+      <p class="lede" style="max-width:60ch">
+        Dosya indirmek, sütun eşleştirmek, tablo düzeltmek yok. Bir kez bağlarsınız, sonraki ay
+        tek tıkla yeni rapor alırsınız.
+      </p>
+    </div>
+
+    <div class="adim" data-bel>
+      <div>
+        <div class="rozet">01</div>
+        <h3>Mağazanızı bağlayın</h3>
+        <p class="small" style="margin-top:.6rem">
+          Platformu seçin: Trendyol ya da Hepsiburada. Panelinizdeki API bilgilerini
+          (Satıcı ID, API Key, API Secret) girip tarih aralığını seçin. Hangi bilgiyi nereden
+          alacağınız her kutunun altında yazar.
+        </p>
+        <p class="small" style="margin-top:.6rem">
+          <b>“Beni hatırla”</b> açıksa bilgiler yalnızca kendi tarayıcınızda kalır — sunucuya
+          kaydedilmez. Bir daha girmezsiniz.
         </p>
       </div>
+      <div class="cerceve">
+        <img src="gorseller/baglanti.webp" width="1100" height="650" loading="lazy" decoding="async"
+             alt="Platform seçimi ve Trendyol API bilgileri formu: Satıcı ID, API Key, API Secret, tarih aralığı ve Beni hatırla seçeneği.">
+      </div>
+    </div>
 
-      <ol class="adimlar">
-        <li data-bel>
-          <span class="adim-no">ADIM 01</span>
-          <h3>Mağazanızı bağlayın</h3>
-          <p class="small" style="margin-top:.55rem">
-            Platformu seçersiniz: Trendyol ya da Hepsiburada. Panelinizdeki API bilgilerini
-            (Satıcı ID, API Key, API Secret) bir kez girip tarih aralığını seçersiniz.
-            "Beni hatırla" derseniz bir daha girmezsiniz.
-          </p>
-        </li>
-        <li data-bel>
-          <span class="adim-no">ADIM 02</span>
-          <h3>Alış fiyatlarını girin</h3>
-          <p class="small" style="margin-top:.55rem">
-            Pazaryeri ürünü kaça aldığınızı bilmez; uygulama siparişleri çektikten sonra
-            stok kodlarınızı listeler, karşısına alış maliyetini yazarsınız. Bir kez
-            girersiniz, sonraki sorguda hazır gelir.
-          </p>
-        </li>
-        <li data-bel>
-          <span class="adim-no">ADIM 03</span>
-          <h3>Raporu okuyun</h3>
-          <p class="small" style="margin-top:.55rem">
-            Ekranda özet rakamlar, zarar ettiren ürünler, iade sebepleri ve ne yapmanız
-            gerektiği çıkar. PDF olarak indirip saklayabilir, Excel olarak indirip üzerinde
-            çalışabilirsiniz.
-          </p>
-        </li>
-      </ol>
+    <div class="adim ters" data-bel>
+      <div>
+        <div class="rozet">02</div>
+        <h3>Alış fiyatlarınızı girin</h3>
+        <p class="small" style="margin-top:.6rem">
+          Siparişler geldikten sonra stok kodlarınızı listeleriz; karşılarına ürünü kaça aldığınızı
+          yazarsınız. Hepsi aynıysa tek kutuya yazıp “tümüne uygula” dersiniz.
+        </p>
+        <p class="small" style="margin-top:.6rem">
+          Girdiğiniz maliyetler tarayıcınızda kalır: sonraki sorguda hazır gelir. Bilmiyorsanız
+          boş bırakın — kategoriye göre tahminî oran kullanılır ve sonuç “tahminî aralık” olarak
+          işaretlenir, kesinmiş gibi gösterilmez.
+        </p>
+      </div>
+      <div class="cerceve">
+        <img src="gorseller/maliyet.webp" width="1100" height="700" loading="lazy" decoding="async"
+             alt="Maliyet giriş tablosu: stok kodu, ürün adı, satış adedi, satış fiyatı ve alış maliyeti sütunları.">
+      </div>
+    </div>
 
-      <div class="izgara izgara-2">
-        <div class="kart" data-bel>
-          <h3>Raporda ne var?</h3>
-          <ul class="tikli" style="margin-top:1rem">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Cebinize kalan para.</b> Ciro değil, gerçek kâr.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Zarar ettiren ürünler listesi.</b> Renk ve beden ayrımıyla, en çok kaybettirenden başlayarak.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>İadelerin sebebi.</b> Beden mi, kalite mi, fotoğraf mı — hangisi ne kadar.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Ne yapmalısınız listesi.</b> "Şu bedenin kalıbını gözden geçirin", "şu rengin fotoğrafını yenileyin" gibi.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Aylık iade eğilimi.</b> Durum düzeliyor mu, kötüleşiyor mu.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Az satan ürünler.</b> Ölü stok ayrı bir listede.</span>
-            </li>
-          </ul>
-        </div>
+    <div class="adim" data-bel>
+      <div>
+        <div class="rozet">03</div>
+        <h3>Raporu okuyun</h3>
+        <p class="small" style="margin-top:.6rem">
+          Ekranda önce dört rakam çıkar: net kâr, ciro, gizli zarar ve iade oranı. Altında
+          para kaybettiren varyantlar, iadelerin sebebi ve ne yapmanız gerektiği sıralanır.
+        </p>
+        <p class="small" style="margin-top:.6rem">
+          Raporu kendi logonuzla <b>PDF</b>, muhasebeye göndermek için <b>Excel</b> olarak
+          indirebilirsiniz. Aldığınız her rapor solda geçmişte durur; geçen ayla bu ayı yan yana
+          koyarsınız.
+        </p>
+      </div>
+      <div class="cerceve">
+        <img src="gorseller/zarar.webp" width="1100" height="620" loading="lazy" decoding="async"
+             alt="Zarar eden varyantlar tablosu: stok kodu, renk ve beden, satış adedi, iade oranı, ciro ve net kâr.">
+      </div>
+    </div>
+  </div>
+</section>
 
-        <div class="kart" data-bel>
-          <h3>İşinizi kolaylaştıran şeyler</h3>
-          <ul class="tikli" style="margin-top:1rem">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>"Ya şöyle yapsaydım?" hesabı.</b> Fiyatı %5 artırsanız ya da iadeleri yarıya indirseniz kârınız ne olurdu — anında görürsünüz.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Kendi logonuz.</b> PDF raporun başına firmanızın logosu basılır.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Sorgulama geçmişi.</b> Aldığınız raporlar solda listelenir; geçen ayla bu ayı yan yana koyarsınız.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Maliyetleriniz hatırlanır.</b> Alış fiyatları ve API bilgileri yalnızca sizin tarayıcınızda saklanır, sunucuya yazılmaz.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>KDV'yi ayrı tutar.</b> Kâr KDV hariç, ciro KDV dahil gösterilir; isterseniz kapatabilirsiniz.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><b>Az satan ürüne yorum yapmaz.</b> 15 satışın altındakiler için "yeterli veri yok" der; uydurma sonuç üretmez.</span>
-            </li>
-          </ul>
-        </div>
+<!-- ======================= ÖRNEK RAPOR ======================= -->
+<section class="cizgi">
+  <div class="wrap stack-lg">
+    <div class="stack" data-bel style="max-width:52rem">
+      <span class="etiket">Örnek rapor</span>
+      <h2>Bir mağazanın 300 günlük verisi</h2>
+      <p class="lede" style="max-width:60ch">
+        Aşağıdaki rakamlar uygulamanın gerçek çıktısıdır. 1.873 satış, 300 iade, 10 ürün,
+        60 varyant.
+      </p>
+    </div>
+
+    <div class="serit" data-bel>
+      <div><div class="ad">Net kâr</div><div class="buyuk kar">157.175 ₺</div><div class="tiny">marj %14,2</div></div>
+      <div><div class="ad">Ciro</div><div class="buyuk">1.329.210 ₺</div><div class="tiny">1.873 satış</div></div>
+      <div><div class="ad">Gizli zarar</div><div class="buyuk zarar">−11.251 ₺</div><div class="tiny">13 varyant zarar ediyor</div></div>
+      <div><div class="ad">İade oranı</div><div class="buyuk">%16</div><div class="tiny">300 iade</div></div>
+    </div>
+
+    <div class="kart" data-bel style="border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.06)">
+      <p style="font-size:1.05rem">
+        Bu mağazada zarar eden 13 varyant satıştan kaldırılsa <b class="kar">yılda 26.101 ₺</b> fark
+        ediyor. Tek bir bulgudan, lisans bedelinin yirmi katı.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RAPORDA NE VAR ======================= -->
+<section id="rapor" class="cizgi">
+  <div class="wrap stack-lg">
+    <div class="stack" data-bel style="max-width:52rem">
+      <span class="etiket">Raporda ne var</span>
+      <h2>Rakam değil, <span class="vurgu">yapılacak iş</span> verir</h2>
+      <p class="lede" style="max-width:60ch">
+        “Şu ürün zarar ediyor” demek kolay. Asıl mesele neden zarar ettiğini ve ne yapılacağını
+        söylemek.
+      </p>
+    </div>
+
+    <div class="adim" data-bel>
+      <div>
+        <h3>Ne yapmalısınız listesi</h3>
+        <p class="small" style="margin-top:.6rem">
+          Her maddenin yanında, o adımı atarsanız yıl sonunda cebinizde kalacak yaklaşık tutar
+          yazar; liste kazanca göre sıralanır. “Şu bedenin kalıbını gözden geçirin”,
+          “şu rengin fotoğrafını yenileyin”, “bu varyantı kapatın” gibi.
+        </p>
+        <p class="small" style="margin-top:.6rem">
+          15 satışın altındaki varyantlara yorum yapmayız: o kadar az satışta sonuç şansa bağlı
+          olur. Böyle olanlar ayrı listede “yeterli veri yok” diye durur.
+        </p>
+      </div>
+      <div class="cerceve">
+        <img src="gorseller/aksiyon.webp" width="1100" height="560" loading="lazy" decoding="async"
+             alt="Yapılacaklar listesi: beden kalıbını gözden geçirin ve ürünü satıştan kaldırın önerileri, yanlarında yıllık kazanç tutarları.">
+      </div>
+    </div>
+
+    <div class="adim ters" data-bel>
+      <div>
+        <h3>İadelerin sebebi</h3>
+        <p class="small" style="margin-top:.6rem">
+          Müşterinin yazdığı sebepler beden, renk, kalite, kargo ve müşteri kaynaklı diye
+          gruplanır. Yüzdeyi görünce hangi sorunu çözmenin daha çok kazandıracağı ortaya çıkar.
+        </p>
+        <p class="small" style="margin-top:.6rem">
+          Müşteri hiç sebep yazmasa bile çalışır: bir bedenin ya da rengin iade oranı
+          diğerlerinden istatistiksel olarak anlamlı yüksekse bunu kalıp veya görsel sorunu
+          olarak işaretleriz.
+        </p>
+      </div>
+      <div class="cerceve">
+        <img src="gorseller/sebep.webp" width="900" height="470" loading="lazy" decoding="async"
+             alt="İade sebepleri dağılımı: beden/kalıp, renk/görsel farkı, kalite/hasar, kargo ve müşteri kaynaklı oranları.">
+      </div>
+    </div>
+
+    <div class="adim" data-bel>
+      <div>
+        <h3>“Ya şöyle yapsaydım?” hesabı</h3>
+        <p class="small" style="margin-top:.6rem">
+          Fiyatı %5 artırsanız, iadeleri %40 azaltsanız ya da alış maliyetini %5 düşürseniz kârınız
+          ne olurdu — tek tıkla görürsünüz. Zam kararını tahminle değil, rakamla verirsiniz.
+        </p>
+        <p class="small" style="margin-top:.6rem">
+          Senaryodan en çok etkilenen varyantlar da altta yazar; hangi üründe oynama yapmanın
+          işe yarayacağını gösterir.
+        </p>
+      </div>
+      <div class="cerceve">
+        <img src="gorseller/senaryo.webp" width="1100" height="480" loading="lazy" decoding="async"
+             alt="Senaryo paneli: fiyat, iade ve maliyet değişimi girilip hesaplanmış yeni net kâr ve fark.">
+      </div>
+    </div>
+
+    <div class="izgara uc" style="margin-top:.5rem">
+      <div class="kart" data-bel>
+        <h3>Aylık iade eğilimi</h3>
+        <p class="small">Durum düzeliyor mu, kötüleşiyor mu — ay ay grafikte. Son ayın iadeleri
+          henüz tamamlanmadıysa uyarı verir, yanıltıcı düşüş göstermez.</p>
+      </div>
+      <div class="kart" data-bel>
+        <h3>PDF ve Excel çıktısı</h3>
+        <p class="small">Tek sayfa PDF, üstünde kendi logonuz. Excel çıktısı beş sayfa: özet, ürün
+          çeşitleri, yapılacaklar, iade sebepleri, aylık eğilim.</p>
+      </div>
+      <div class="kart" data-bel>
+        <h3>Sorgulama geçmişi</h3>
+        <p class="small">Aldığınız raporlar solda listelenir. Geçen ayın raporuna tek tıkla dönüp
+          bu ayla karşılaştırırsınız.</p>
+      </div>
+      <div class="kart" data-bel>
+        <h3>KDV doğru ayrışır</h3>
+        <p class="small">Kâr KDV hariç, ciro KDV dahil gösterilir; oran değiştirilebilir, isterseniz
+          tamamen kapatabilirsiniz.</p>
+      </div>
+      <div class="kart" data-bel>
+        <h3>Sipariş numarasıyla eşleşme</h3>
+        <p class="small">İadeler önce sipariş numarasından bulunur: renk veya beden yazımı farklı
+          olsa bile doğru varyanta yazılır.</p>
+      </div>
+      <div class="kart" data-bel>
+        <h3>Uydurma sonuç yok</h3>
+        <p class="small">Tahmin kullanılan yerde “tahminî” yazar, eksik veri raporda listelenir.
+          Hangi rakamın kesin olduğunu her zaman bilirsiniz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= KİMLER İÇİN ======================= -->
+<section class="cizgi">
+  <div class="wrap izgara iki">
+    <div class="stack" data-bel>
+      <span class="etiket">Kimin için</span>
+      <h2 style="font-size:clamp(1.4rem,2.6vw,1.9rem)">Aynı ürünü farklı renk ve bedende satıyorsanız</h2>
+      <ul class="tikli" style="margin-top:.5rem">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Tekstil ve ayakkabı satıcıları.</b> Beden ve kalıp kaynaklı iadelerin en yoğun olduğu yer.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Çok çeşitli mağazalar.</b> Yüzlerce varyantı elle takip etmek imkânsız olduğunda.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>İade oranı yüksek kategoriler.</b> İadenin kârı nerede yediğini görmek isteyenler.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>E-ticaret danışmanları.</b> Müşteriye rakamla konuşan, logolu tek sayfa rapor.</span></li>
+      </ul>
+    </div>
+
+    <div class="stack" data-bel>
+      <span class="etiket" style="color:var(--fg-subtle)">Kimin için değil</span>
+      <h2 style="font-size:clamp(1.4rem,2.6vw,1.9rem)">Muhasebe programı arıyorsanız</h2>
+      <p class="small">
+        Bu bir muhasebe ya da stok programı değil. Fatura kesmez, stok takibi yapmaz, ürün ve fiyat
+        güncellemez. Panelinizden yalnızca sipariş ve iade verisini <b>okur</b> — mağazanızda
+        hiçbir şey değiştirmez.
+      </p>
+      <p class="small">
+        Tek bir soruya cevap verir: hangi ürün kazandırıyor, hangisi kaybettiriyor, neden ve ne
+        yapmalı. Bir ürününüz varsa ve varyantınız yoksa da işinize yarar, ama asıl faydayı çok
+        varyantlı mağazalar görür.
+      </p>
+      <div class="kart" style="margin-top:.3rem">
+        <h3>Verileriniz nerede duruyor?</h3>
+        <p class="small">
+          API bilgileriniz sunucuda saklanmaz; her sorguda tarayıcınızdan gelir, veri çekilir ve
+          düşer. Veritabanı yoktur: çekilen siparişler yalnızca rapor üretilirken bellekte durur,
+          45 dakika işlem yapılmazsa silinir. Maliyet listeniz ve sorgu geçmişiniz kendi
+          tarayıcınızda kalır.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ======================= FİYAT ======================= -->
-<section id="fiyat" class="divider">
-  <div class="wrap">
-    <div class="col stack-lg">
-      <div class="stack">
-        <p class="eyebrow">Fiyat</p>
-        <h2>Tek ödeme, bir yıl boyunca sınırsız rapor</h2>
-        <p class="lede">
-          Uygulama lisans anahtarıyla açılır: ödemeden hemen sonra anahtarınız
-          e-postanıza gelir, uygulamaya bir kez girersiniz. Filigran yok, kesilmiş bölüm yok,
-          kaç sorgu çalıştıracağınızın ya da kaç mağaza bağlayacağınızın sınırı yok.
+<section id="fiyat" class="cizgi">
+  <div class="wrap stack-lg">
+    <div class="stack" data-bel style="max-width:52rem">
+      <span class="etiket">Fiyat</span>
+      <h2>Tek ödeme, bir yıl boyunca sınırsız rapor</h2>
+      <p class="lede" style="max-width:60ch">
+        Filigran yok, kesilmiş bölüm yok, “bu özellik ücretli sürümde” yazısı yok. Kaç sorgu
+        çalıştıracağınızın ya da kaç mağaza bağlayacağınızın sınırı yok.
+      </p>
+    </div>
+
+    <div class="izgara iki" style="align-items:start">
+      <div class="fiyat stack" data-bel>
+        <div>
+          <span class="etiket">Yıllık lisans</span>
+          <div class="rakam" style="margin-top:.6rem">1.299,90 ₺</div>
+          <p class="tiny" style="margin-top:.4rem">yılda bir ödeme · KDV dahil</p>
+        </div>
+        <ul class="tikli">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Sınırsız rapor, sınırsız sorgu</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Trendyol ve Hepsiburada bağlantısı</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Kendi logonuzla PDF, beş sayfalı Excel</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>İki tarayıcıda kullanım — ofis ve ev</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Bir yıl boyunca bütün güncellemeler</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Anahtar ödemeden hemen sonra e-postanızda</span></li>
+        </ul>
+        <div class="eylemler">
+          <a class="btn btn-ana" id="satinAl" href="#">Satın al</a>
+          <a class="btn btn-yan" id="uygulamaBag" href="#">Lisansım var, uygulamayı aç</a>
+        </div>
+        <p class="tiny">
+          Ödeme Shopier üzerinden alınır; kart bilgileriniz bize hiç uğramaz.
         </p>
       </div>
 
-      <div class="fiyat-kutu stack" data-bel>
-        <div class="stack-sm">
-          <span class="eyebrow">Yıllık lisans</span>
-          <span class="fiyat-rakam">1.299,90 ₺</span>
-          <span class="small">yılda bir ödeme, KDV dahil</span>
+      <div class="stack" data-bel>
+        <div class="kart">
+          <h3>Ödemeden sonra ne oluyor?</h3>
+          <ol class="small" style="margin:.4rem 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.5rem">
+            <li>Lisans anahtarınız e-postanıza gelir (birkaç dakika içinde).</li>
+            <li><a href="https://analiz.emoftware.com" style="color:var(--amber)">analiz.emoftware.com</a>
+              adresini açıp anahtarı bir kez girersiniz.</li>
+            <li>Mağazanızı bağlar, ilk raporunuzu beş dakikada alırsınız.</li>
+          </ol>
         </div>
-
-        <ul class="tikli">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>Sınırsız rapor, sınırsız sorgu</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>İki tarayıcıda kullanım — ofis ve ev bilgisayarı</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>PDF ve Excel çıktısı, kendi logonuzla</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>Bir yıl boyunca bütün güncellemeler</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>Anahtarınız ödemeden hemen sonra e-postanıza gelir</span>
-          </li>
-        </ul>
-
-        <div class="eylemler" style="margin-top:.5rem">
-          <a class="btn btn-ana" id="satinAl" href="#">Satın al</a>
-          <a class="btn btn-yan" id="deneFiyat" href="#">Lisansım var, uygulamayı aç</a>
+        <div class="kart">
+          <h3>Bir yıl sonra</h3>
+          <p class="small">
+            Süre dolmadan 30 gün önce ekranda hatırlatma çıkar. Yenilemezseniz uygulama kapanır,
+            aldığınız PDF ve Excel raporları elinizde kalır — onlar sizindir.
+          </p>
         </div>
-
-        <p class="small">
-          Yukarıdaki örnek mağaza, zarar ettiren 20 ürün çeşidini kapatarak yılda 11.878 ₺
-          kazanıyor. Lisans bedelinin dokuz katı — ve bu tek bir bulgudan geliyor.
-        </p>
+        <div class="kart">
+          <h3>Takıldığınız yerde</h3>
+          <p class="small">
+            <a href="mailto:iletisim@emoftware.com" style="color:var(--amber)">iletisim@emoftware.com</a>
+            adresine yazın. Ekran görüntüsü gönderirseniz nerede takıldığına birlikte bakarız.
+            Kurulum ya da bağlantı konusunda da yardımcı oluruz.
+          </p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ======================= SIK SORULANLAR ======================= -->
-<section class="divider">
-  <div class="wrap">
-    <div class="col stack-lg">
-      <div class="stack">
-        <p class="eyebrow">Sık sorulanlar</p>
-        <h2>Merak edilenler</h2>
-      </div>
+<section id="sss" class="cizgi">
+  <div class="wrap stack-lg">
+    <div class="stack" data-bel style="max-width:52rem">
+      <span class="etiket">Sık sorulanlar</span>
+      <h2>Merak edilenler</h2>
+    </div>
 
-      <div class="sss">
-        <details open>
-          <summary>Bilgisayara bir şey kurmam gerekiyor mu?</summary>
-          <p class="small">
-            Hayır. Adrese girersiniz, uygulama tarayıcıda açılır. İndirilecek dosya, kurulum
-            ya da üyelik yok. Windows, Mac, tablet fark etmez.
-          </p>
-        </details>
-        <details>
-          <summary>API bilgilerim ne oluyor?</summary>
-          <p class="small">
-            Sunucuda saklanmaz. Her sorguda tarayıcınızdan gelir, veri çekilir ve düşer.
-            "Beni hatırla" derseniz yalnızca kendi tarayıcınızda kalır. Çekilen siparişler
-            de veritabanına yazılmaz; 45 dakika işlem yapılmazsa bellekten silinir.
-          </p>
-        </details>
-        <details>
-          <summary>Alış fiyatlarımı bilmiyorum, yine de işe yarar mı?</summary>
-          <p class="small">
-            Yarar. Maliyet girmezseniz kategoriye göre tahminî bir oran kullanılır ve sonuç
-            "tahminî aralık" olarak gösterilir. Hangi rakamın kesin, hangisinin tahmin
-            olduğunu her zaman görürsünüz. İsterseniz sadece birkaç ürünün maliyetini girip
-            başlayabilirsiniz.
-          </p>
-        </details>
-        <details>
-          <summary>Ücretsiz deneme var mı?</summary>
-          <p class="small">
-            Deneme sürümü yok; uygulama lisans anahtarıyla açılıyor. Bu sayfadaki örnek
-            rapor rakamları uygulamanın gerçek çıktısından alındı. Karar vermeden önce
-            sormak istediğiniz bir şey olursa
-            <a href="mailto:iletisim@emoftware.com" style="color:var(--cyan);text-decoration:none">iletisim@emoftware.com</a>
-            adresine yazın.
-          </p>
-        </details>
-        <details>
-          <summary>API bilgilerimi nereden alacağım?</summary>
-          <p class="small">
-            Trendyol'da Satıcı Paneli &rsaquo; Hesap Bilgilerim &rsaquo; Entegrasyon Bilgileri;
-            Hepsiburada'da Satıcı Paneli &rsaquo; Entegrasyon Bilgileri. Uygulama her alanın
-            altında nereden alınacağını yazar. Bilgiler yalnızca okuma için kullanılır:
-            uygulama mağazanızda hiçbir değişiklik yapmaz.
-          </p>
-        </details>
-        <details>
-          <summary>Muhasebe programı mı bu?</summary>
-          <p class="small">
-            Değil. Fatura kesmez, stok takibi yapmaz, ürün/fiyat güncellemez. Panelinizden
-            yalnızca sipariş ve iade verisini okur, tek bir soruya cevap verir: hangi ürün
-            kazandırıyor, hangisi kaybettiriyor, neden.
-          </p>
-        </details>
-        <details>
-          <summary>Kaç cihazda kullanabilirim?</summary>
-          <p class="small">
-            Bir anahtar en fazla <b>iki tarayıcıda</b> açılır; örneğin ofisteki ve evdeki
-            bilgisayarınız. Aynı tarayıcıda anahtarı yeniden girmek yeni hak harcamaz.
-            Bilgisayar ya da tarayıcı değiştirdiyseniz
-            <a href="mailto:iletisim@emoftware.com" style="color:var(--cyan);text-decoration:none">iletisim@emoftware.com</a>
-            adresine yazın; eski kaydı silelim, anahtarınız yeni cihazda açılsın.
-          </p>
-        </details>
-        <details>
-          <summary>Bir yıl sonra ne oluyor?</summary>
-          <p class="small">
-            Lisansınız dolar ve yenileme istenir. Süre dolmadan 30 gün önce ekranda
-            hatırlatma çıkar; yeni anahtarı girdiğinizde kaldığınız yerden devam edersiniz.
-          </p>
-        </details>
-        <details>
-          <summary>Takıldığım yerde ne yapacağım?</summary>
-          <p class="small">
-            <a href="mailto:iletisim@emoftware.com" style="color:var(--cyan);text-decoration:none">iletisim@emoftware.com</a>
-            adresine yazın. Ekran görüntüsü gönderirseniz nerede takıldığına birlikte bakarız.
-          </p>
-        </details>
-      </div>
+    <div class="sss" data-bel>
+      <details open>
+        <summary>Bilgisayara bir şey kurmam gerekiyor mu?</summary>
+        <p>Hayır. Adrese girersiniz, uygulama tarayıcıda açılır. İndirilecek dosya, kurulum ya da
+          üyelik yok. Windows, Mac, tablet fark etmez.</p>
+      </details>
+      <details>
+        <summary>API bilgilerimi nereden alacağım? Güvenli mi?</summary>
+        <p>Trendyol'da Satıcı Paneli › Hesap Bilgilerim › Entegrasyon Bilgileri; Hepsiburada'da
+          Satıcı Paneli › Entegrasyon Bilgileri. Uygulama her kutunun altında nereden alınacağını
+          yazar. Bilgiler yalnızca <b>okumak</b> için kullanılır: mağazanızda ürün, fiyat ya da
+          sipariş üzerinde hiçbir değişiklik yapılmaz. Sunucuda saklanmaz; “beni hatırla” derseniz
+          yalnızca kendi tarayıcınızda kalır.</p>
+      </details>
+      <details>
+        <summary>Ücretsiz deneme var mı?</summary>
+        <p>Deneme sürümü yok; uygulama lisans anahtarıyla açılıyor. Bu sayfadaki bütün ekran
+          görüntüleri ve rakamlar uygulamanın gerçek çıktısından alındı — ne göreceğinizi
+          satın almadan önce görüyorsunuz. Kararsızsanız
+          <a href="mailto:iletisim@emoftware.com" style="color:var(--amber)">iletisim@emoftware.com</a>
+          adresine yazın, sorularınızı yanıtlayalım.</p>
+      </details>
+      <details>
+        <summary>Kaç cihazda kullanabilirim?</summary>
+        <p>Bir anahtar en fazla <b>iki tarayıcıda</b> açılır; örneğin ofisteki ve evdeki
+          bilgisayarınız. Aynı tarayıcıda anahtarı yeniden girmek yeni hak harcamaz. Bilgisayar
+          değiştirdiyseniz bize yazın, eski kaydı silelim.</p>
+      </details>
+      <details>
+        <summary>Alış fiyatlarımı bilmiyorum, yine de işe yarar mı?</summary>
+        <p>Yarar. Maliyet girmezseniz kategoriye göre tahminî bir oran kullanılır ve sonuç
+          “tahminî aralık” olarak gösterilir. Hangi rakamın kesin, hangisinin tahmin olduğunu her
+          zaman görürsünüz. İsterseniz yalnızca en çok satan birkaç ürünün maliyetini girip
+          başlayabilirsiniz.</p>
+      </details>
+      <details>
+        <summary>Ne kadar geriye dönük veri çekebilirim?</summary>
+        <p>Tek sorguda en fazla 24 aylık aralık. Uygulama tarih aralığını pazaryerinin izin
+          verdiği parçalara kendisi böler; siz tek tarih seçersiniz. Anlamlı bir sonuç için en az
+          birkaç aylık veri öneririz.</p>
+      </details>
+      <details>
+        <summary>ikas, Shopify ya da kendi sitem eklenecek mi?</summary>
+        <p>Evet, sırada onlar var; uygulamadaki listede “Yakında” olarak görünüyorlar. Yapı yeni
+          pazaryeri eklenecek şekilde kuruldu, ekleme sonradan sizden ek ücret istemez —
+          lisansınız bir yıl boyunca bütün güncellemeleri kapsar.</p>
+      </details>
+      <details>
+        <summary>Fatura alabilir miyim?</summary>
+        <p>Evet. Ödeme sırasında fatura bilgilerinizi girersiniz; e-arşiv faturanız e-postanıza
+          gelir. Şahıs ya da şirket fark etmez.</p>
+      </details>
     </div>
   </div>
 </section>
 
 <!-- ======================= SON ÇAĞRI ======================= -->
-<section class="divider">
+<section class="cizgi">
   <div class="wrap">
-    <div class="col stack" data-bel>
-      <h2>Mağazanızı bağlayın, farkı kendiniz görün</h2>
-      <p class="lede">
-        Anahtarınız ödemeden hemen sonra e-postanıza gelir; ilk raporunuz beş dakika sürer.
-        Zarar ettiren tek bir ürün bulmanız bile lisans bedelinden fazlasını geri getirir.
+    <div class="fiyat stack" data-bel style="text-align:center;align-items:center">
+      <span class="etiket">Son söz</span>
+      <h2 style="max-width:22ch">Zarar ettiren tek bir varyant bulmanız yeter</h2>
+      <p class="lede" style="max-width:52ch;text-align:center">
+        Örnek mağazada bu bulgu yılda 26.101 ₺ ediyordu. İlk raporunuz beş dakika sürüyor.
       </p>
-      <div class="eylemler" style="margin-top:.5rem">
-        <a class="btn btn-ana" id="deneSon" href="#">
-          Satın al
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6"/>
-          </svg>
+      <div class="eylemler" style="justify-content:center">
+        <a class="btn btn-ana" id="satinAlSon" href="#">
+          Satın al · 1.299,90 ₺ / yıl
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-yan" href="#fiyat">Fiyatı gör</a>
+        <a class="btn btn-yan" href="mailto:iletisim@emoftware.com">Önce soru sorayım</a>
       </div>
     </div>
   </div>
 </section>
 
-</main>
-
-<!-- ======================= ALT BİLGİ ======================= -->
 <footer>
-  <div class="wrap">
-    <div class="footer-ic">
-      <div>
-        <a class="marka" href="https://emoftware.com/" style="margin-bottom:1.25rem">
-          <span class="marka-mark">
-            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="emo-mark-alt" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#22d3ee"/>
-                  <stop offset="55%" stop-color="#8b5cf6"/>
-                  <stop offset="100%" stop-color="#d946ef"/>
-                </linearGradient>
-              </defs>
-              <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="#0b0b10"
-                    stroke="url(#emo-mark-alt)" stroke-width="1.5"/>
-              <g fill="url(#emo-mark-alt)">
-                <rect x="8" y="9" width="16" height="3.4" rx="1.7"/>
-                <rect x="8" y="14.3" width="11" height="3.4" rx="1.7"/>
-                <rect x="8" y="19.6" width="16" height="3.4" rx="1.7"/>
-              </g>
-            </svg>
-          </span>
-          <span class="marka-isim">emoftware</span>
-        </a>
-        <p class="small" style="max-width:24rem;margin-top:1.25rem">
-          Kârlılık ve İade Analizi, emoftware'in kendi ürünlerinden biri. Bağımsız bir
-          yazılım atölyesiyiz; kendi ürünlerimizi geliştiriyor, aynı işi isteyen markalar
-          için de baştan sona kuruyoruz.
-        </p>
-      </div>
-
-      <div>
-        <h4>Bu sayfada</h4>
-        <ul>
-          <li><a href="#ne-ise-yarar">Ne işe yarar</a></li>
-          <li><a href="#kimler-icin">Kimler için</a></li>
-          <li><a href="#nasil">Nasıl çalışır</a></li>
-          <li><a href="#fiyat">Fiyat</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>emoftware</h4>
-        <ul>
-          <li><a href="https://emoftware.com/">Ana sayfa</a></li>
-          <li><a href="https://emoftware.com/#projects">Diğer projeler</a></li>
-          <li><a href="https://emoftware.com/#contact">İletişim</a></li>
-          <li><a href="mailto:iletisim@emoftware.com">iletisim@emoftware.com</a></li>
-        </ul>
-      </div>
+  <div class="wrap alt">
+    <div>
+      <a class="marka" href="https://emoftware.com/" style="margin-bottom:.4rem">emoftware</a>
+      <p class="tiny">Dijital fikirlerin koda dönüştüğü yer.</p>
     </div>
-
-    <div class="footer-alt">
-      <span>© <span id="yil">2026</span> emoftware</span>
-      <span>Kârlılık ve İade Analizi · Sürüm 2.0</span>
-    </div>
+    <nav style="display:flex;flex-wrap:wrap;gap:.4rem 1.4rem">
+      <a href="https://emoftware.com/">Ana sayfa</a>
+      <a href="https://emoftware.com/#projects">Diğer projeler</a>
+      <a href="https://analiz.emoftware.com">Uygulamayı aç</a>
+      <a href="mailto:iletisim@emoftware.com">iletisim@emoftware.com</a>
+    </nav>
+    <p class="tiny">© <span id="yil">2026</span> emoftware</p>
   </div>
 </footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Varyant Kârlılık ve İade Analizi",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "tr",
+  "description": "Trendyol ve Hepsiburada mağazalarını API ile bağlayıp stok kodu, renk ve beden bazında net kâr ve iade analizi yapan web uygulaması.",
+  "url": "https://emoftware.com/karlilik-analizi/",
+  "screenshot": "https://emoftware.com/karlilik-analizi/gorseller/uygulama.webp",
+  "author": { "@type": "Organization", "name": "emoftware", "url": "https://emoftware.com/" },
+  "offers": {
+    "@type": "Offer",
+    "price": "1299.90",
+    "priceCurrency": "TRY",
+    "category": "Yıllık lisans",
+    "url": "https://emoftware.com/karlilik-analizi/#fiyat"
+  }
+}
+</script>
 
 <script>
 (function(){
@@ -902,110 +760,49 @@ footer{border-top:1px solid var(--line);position:relative;overflow:hidden}
   var SATIN_AL_ADRESI = "https://www.shopier.com/emoftware/50124890";
   var UYGULAMA_ADRESI = "https://analiz.emoftware.com";
 
-  ["satinAl","deneUst","deneMobil","deneHero","deneSon"].forEach(function(id){
+  ["satinAl","satinAlSon"].forEach(function(id){
     var a = document.getElementById(id);
     if(a) a.href = SATIN_AL_ADRESI;
   });
-  /* Uygulama lisans anahtarıyla açılır: doğrudan bağlantı yalnızca
-     "lisansım var" diyen müşteri için. */
-  ["deneFiyat"].forEach(function(id){
-    var a = document.getElementById(id);
-    if(a) a.href = UYGULAMA_ADRESI;
-  });
+  var uyg = document.getElementById("uygulamaBag");
+  if(uyg) uyg.href = UYGULAMA_ADRESI;
 
   document.getElementById("yil").textContent = new Date().getFullYear();
 
-  var azHareket = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* --- menü: kaydırınca camlaşır, altında okuma çubuğu --- */
+  /* Üst menü sayfa kaydırılınca çizgi kazanır. */
   var ust = document.getElementById("ust");
-  var ilerleme = document.getElementById("ilerleme");
-  var kare = 0;
-
-  function menuGuncelle(){
-    kare = 0;
-    var kaydirilabilir = document.documentElement.scrollHeight - window.innerHeight;
-    var oran = kaydirilabilir > 0 ? window.scrollY / kaydirilabilir : 0;
-    ilerleme.style.transform = "scaleX(" + Math.min(oran, 1) + ")";
-    ust.classList.toggle("kaydi", window.scrollY > 16);
+  var kaydirmaBekliyor = false;
+  function kaydirma(){
+    ust.classList.toggle("kayan", window.scrollY > 8);
+    kaydirmaBekliyor = false;
   }
-  function kaydirinca(){
-    if(kare) return;
-    kare = requestAnimationFrame(menuGuncelle);
-  }
-  menuGuncelle();
-  window.addEventListener("scroll", kaydirinca, {passive:true});
-  window.addEventListener("resize", kaydirinca, {passive:true});
+  window.addEventListener("scroll", function(){
+    if(kaydirmaBekliyor) return;
+    kaydirmaBekliyor = true;
+    requestAnimationFrame(kaydirma);
+  }, { passive: true });
+  kaydirma();
 
-  /* --- hangi bölümdeyiz: menüde işaretle --- */
-  var bolumler = ["ne-ise-yarar","kimler-icin","nasil","fiyat"]
-    .map(function(id){ return document.getElementById(id); })
-    .filter(Boolean);
-
-  if(bolumler.length && "IntersectionObserver" in window){
-    var gozcu = new IntersectionObserver(function(girisler){
-      var gorunen = girisler.filter(function(g){ return g.isIntersecting; })
-        .sort(function(a,b){ return b.intersectionRatio - a.intersectionRatio; })[0];
-      if(!gorunen) return;
-      var hedef = "#" + gorunen.target.id;
-      document.querySelectorAll("#baglantilar a").forEach(function(a){
-        if(a.getAttribute("href") === hedef) a.setAttribute("aria-current","true");
-        else a.removeAttribute("aria-current");
-      });
-    }, {rootMargin:"-45% 0px -45% 0px", threshold:[0,.25,.5,1]});
-    bolumler.forEach(function(b){ gozcu.observe(b); });
-  }
-
-  /* --- mobil menü --- */
-  var mobil = document.getElementById("mobilMenu");
-  var dugme = document.getElementById("menuDugme");
-  var ikon = document.getElementById("menuIkon");
-  var acik = false;
-
-  function menuAyarla(deger){
-    acik = deger;
-    mobil.classList.toggle("acik", acik);
-    dugme.setAttribute("aria-expanded", acik ? "true" : "false");
-    dugme.setAttribute("aria-label", acik ? "Menüyü kapat" : "Menüyü aç");
-    ikon.innerHTML = acik
-      ? '<path d="M18 6 6 18M6 6l12 12"/>'
-      : '<path d="M4 6h16M4 12h16M4 18h16"/>';
-    document.body.style.overflow = acik ? "hidden" : "";
-  }
-  dugme.addEventListener("click", function(){ menuAyarla(!acik); });
-  document.getElementById("mobilPerde").addEventListener("click", function(){ menuAyarla(false); });
-  window.addEventListener("keydown", function(e){ if(e.key === "Escape" && acik) menuAyarla(false); });
-
-  /* --- bölüm bağlantıları: yumuşak kaydır, adres çubuğunda #hash bırakma --- */
-  document.addEventListener("click", function(olay){
-    if(olay.defaultPrevented || olay.button !== 0) return;
-    if(olay.metaKey || olay.ctrlKey || olay.shiftKey || olay.altKey) return;
-    var bag = olay.target.closest ? olay.target.closest("a") : null;
-    var adres = bag && bag.getAttribute("href");
-    if(!adres || adres.charAt(0) !== "#") return;
-    var hedef = document.getElementById(adres.slice(1));
-    if(!hedef) return;
-    olay.preventDefault();
-    if(acik) menuAyarla(false);
-    hedef.scrollIntoView({behavior: azHareket ? "auto" : "smooth", block:"start"});
-    history.replaceState(null, "", location.pathname + location.search);
-  });
-  if(location.hash) history.replaceState(null, "", location.pathname + location.search);
-
-  /* --- görünürken beliren bloklar --- */
-  var belirenler = document.querySelectorAll("[data-bel]");
+  /* Bölümler görüş alanına girince belirir. Hareketi azaltılmış tarayıcıda
+     gözlemci hiç kurulmaz: içerik doğrudan görünür durur. */
+  var azHareket = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hedefler = document.querySelectorAll("[data-bel]");
   if(azHareket || !("IntersectionObserver" in window)){
-    belirenler.forEach(function(n){ n.setAttribute("data-bel","acik"); });
-  }else{
-    var belirGozcu = new IntersectionObserver(function(girisler){
-      girisler.forEach(function(g){
-        if(g.isIntersecting){
-          g.target.setAttribute("data-bel","acik");
-          belirGozcu.unobserve(g.target);
-        }
+    hedefler.forEach(function(n){ n.classList.add("gorundu"); });
+  } else {
+    var gozlemci = new IntersectionObserver(function(kayitlar){
+      kayitlar.forEach(function(k){
+        if(!k.isIntersecting) return;
+        k.target.classList.add("gorundu");
+        gozlemci.unobserve(k.target);
       });
-    }, {threshold:.15, rootMargin:"0px 0px -8% 0px"});
-    belirenler.forEach(function(n){ belirGozcu.observe(n); });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.06 });
+    hedefler.forEach(function(n){ gozlemci.observe(n); });
+    /* Emniyet kemeri: gözlemci bir sebeple tetiklenmezse (eski tarayıcı,
+       yazdırma görünümü, sayfa arka planda açıldı) içerik gizli kalmasın. */
+    setTimeout(function(){
+      hedefler.forEach(function(n){ n.classList.add("gorundu"); });
+    }, 5000);
   }
 })();
 </script>
