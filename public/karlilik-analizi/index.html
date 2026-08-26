@@ -234,13 +234,13 @@ footer a:hover{color:var(--fg)}
                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-yan" href="https://analiz.emoftware.com" rel="noopener">
-            Önce ücretsiz deneyin
+          <a class="btn btn-yan" href="https://analiz.emoftware.com/?demo=1" rel="noopener">
+            Örnek raporu ücretsiz görün
           </a>
         </div>
         <p class="tiny">
-          Ücretsiz kısımda kaç varyantınızın zarar ettiğini anahtar almadan görürsünüz;
-          API bilgisi vermek istemiyorsanız demo mağazayla deneyebilirsiniz.
+          Örnek rapor <b>API bilgisi istemeden</b> açılır; kendi mağazanızı bağladığınızda ise
+          kaç varyantınızın zarar ettiğini anahtar almadan görürsünüz.
           Kurulum yok, üyelik yok, dosya indirip yükleme yok.
         </p>
       </div>
@@ -642,6 +642,9 @@ footer a:hover{color:var(--fg)}
           <span class="etiket">Yıllık lisans</span>
           <div class="rakam" style="margin-top:.6rem">1.299,90 ₺</div>
           <p class="tiny" style="margin-top:.4rem">yılda bir ödeme · KDV dahil</p>
+          <!-- Aynı fiyat, okunur büyüklük: tek seferde 1.299,90 ₺ küçük bir satıcı
+               için ürünü hiç denemeden verilecek bir rakam gibi duruyor. -->
+          <p class="tiny" style="margin-top:.2rem;opacity:.85">ayda <b>108,33 ₺</b>'ye denk gelir</p>
         </div>
         <ul class="tikli">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
@@ -656,12 +659,14 @@ footer a:hover{color:var(--fg)}
             <span>Bir yıl boyunca bütün güncellemeler</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             <span>Anahtar ödemeden hemen sonra e-postanızda</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><b>14 gün koşulsuz iade</b> — gerekçe sorulmaz</span></li>
         </ul>
         <div class="eylemler">
           <a class="btn btn-ana" id="satinAl" href="https://www.shopier.com/emoftware/50124890"
              rel="noopener">Satın al</a>
-          <a class="btn btn-yan" id="uygulamaBag" href="https://analiz.emoftware.com"
-             rel="noopener">Önce ücretsiz deneyin</a>
+          <a class="btn btn-yan" id="uygulamaBag" href="https://analiz.emoftware.com/?demo=1"
+             rel="noopener">Örnek raporu görün</a>
         </div>
         <p class="tiny">
           Ödeme Shopier üzerinden alınır; kart bilgileriniz bize hiç uğramaz.
@@ -678,6 +683,30 @@ footer a:hover{color:var(--fg)}
               adresini açıp anahtarı bir kez girersiniz.</li>
             <li>Mağazanızı bağlar, ilk raporunuzu beş dakikada alırsınız.</li>
           </ol>
+        </div>
+        <div class="kart">
+          <h3>14 gün koşulsuz iade</h3>
+          <p class="small">
+            Satın aldıktan sonraki 14 gün içinde ürün işinize yaramadıysa
+            <a href="mailto:iletisim@emoftware.com" style="color:var(--amber)">iletisim@emoftware.com</a>
+            adresine tek bir satır yazın; ödemenizi geri veririz. Gerekçe sormayız, form
+            doldurtmayız. Dijital üründe cayma hakkı yasal olarak sınırlıdır — bu sözü
+            kendi isteğimizle veriyoruz, çünkü zarar ettiren tek bir varyant bulmanız
+            bedelini zaten çıkarıyor.
+          </p>
+        </div>
+        <div class="kart">
+          <h3>Örnek raporda ne çıkıyor?</h3>
+          <p class="small">
+            Örnek mağaza gerçek analiz hattından geçer; yalnızca veri örnektir. Yaklaşık
+            <b>60 varyantın</b> içinden, son 90 günlük varsayılan aralıkta genellikle
+            <b>12–22 tanesi zarar ediyor</b> çıkar — mağaza toplamda kâr ediyor görünürken.
+            Ürünün bulduğu şey tam olarak budur; aynı raporu kendi mağazanızda alacaksınız.
+          </p>
+          <div class="eylemler" style="margin-top:.6rem">
+            <a class="btn btn-yan" href="https://analiz.emoftware.com/?demo=1" rel="noopener">
+              Örnek raporu aç</a>
+          </div>
         </div>
         <div class="kart">
           <h3>Bir yıl sonra</h3>
@@ -729,10 +758,19 @@ footer a:hover{color:var(--fg)}
           cevabın kendisi: hangi varyantların ne kadar kaybettirdiği, net kârınız, gizli
           zararınız, yapılacaklar listesi, senaryo paneli ve PDF/Excel çıktısı. Yani önce
           sorununuz olup olmadığını görüyor, sonra ödemeye karar veriyorsunuz. API bilgisi
-          vermek istemiyorsanız platform listesindeki <b>demo mağazayı</b> seçin: örnek veriyle
-          aynı rapor çalışır. Kararsızsanız
+          vermek istemiyorsanız <b>“API bilgim yok — örnek veriyle göster”</b> düğmesine basın:
+          örnek mağazanın raporu birkaç saniyede açılır, aynı analiz çalışır. Kararsızsanız
           <a href="mailto:iletisim@emoftware.com" style="color:var(--amber)">iletisim@emoftware.com</a>
           adresine yazın, sorularınızı yanıtlayalım.</p>
+      </details>
+      <details>
+        <summary>Beğenmezsem paramı geri alabilir miyim?</summary>
+        <p>Evet. Satın aldıktan sonraki <b>14 gün</b> içinde
+          <a href="mailto:iletisim@emoftware.com" style="color:var(--amber)">iletisim@emoftware.com</a>
+          adresine yazmanız yeter; ödemeniz iade edilir, gerekçe sorulmaz. Dijital ürünlerde
+          cayma hakkı yasal olarak sınırlı olduğu için bu sözü kendi isteğimizle veriyoruz:
+          ürünün zarar ettiren tek bir varyantı bulması bedelini çıkarıyor, bulamıyorsa
+          paranızı tutmamızın bir anlamı yok.</p>
       </details>
       <details>
         <summary>Kaç cihazda kullanabilirim?</summary>
