@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uygulama açılıyor — Varyant Kârlılık ve İade Analizi</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Kârlılık analizi uygulaması açılıyor.">
+<link rel="icon" href="/favicon.ico">
+
+<!--
+  Uygulama açılırken müşterinin baktığı ekran.
+
+  Neden var: uygulama Render'ın ücretsiz katmanında duruyor ve 15 dakika boş
+  kalınca uyuyor. Cloudflare Cron 07:00-01:00 arası onu dürtüyor, ama gecenin
+  geri kalanında ilk giren kişi 30-60 saniye bekliyor ve Render'ın kendi
+  "service waking up" ekranını görüyor: bizim markamız yok, ne olduğunu
+  anlatmıyor, İngilizce ve müşterinin ödediği ürüne benzemiyor.
+
+  Burası emoftware.com'da, yani her zaman ayakta. Uygulamanın /saglik ucunu
+  yokluyor; cevap gelir gelmez oraya gönderiyor. Uygulama zaten ayaktaysa ilk
+  yoklama 100-200 ms'de dönüyor ve bu sayfa neredeyse hiç görünmüyor.
+-->
+
+<style>
+  :root {
+    --ink: #09090b;
+    --surface: #101014;
+    --surface-2: #16161c;
+    --fg: #fafafa;
+    --fg-muted: #a1a1aa;
+    --fg-subtle: #71717a;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --line: rgba(255, 255, 255, .08);
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--fg);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background-image:
+      radial-gradient(60rem 40rem at 50% -10%, rgba(251, 191, 36, .07), transparent 70%);
+  }
+
+  .kutu {
+    width: 100%;
+    max-width: 33rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 2.25rem 2rem 1.75rem;
+  }
+
+  .marka {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--fg-subtle);
+    margin: 0 0 1.4rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    margin: 0 0 .7rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 .8rem;
+    font-size: .95rem;
+    line-height: 1.65;
+    color: var(--fg-muted);
+  }
+
+  .cubuk {
+    height: 3px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    overflow: hidden;
+    margin: 1.5rem 0 .8rem;
+  }
+
+  .cubuk i {
+    display: block;
+    height: 100%;
+    width: 30%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, transparent, var(--amber), transparent);
+    animation: kay 1.5s ease-in-out infinite;
+  }
+
+  @keyframes kay {
+    0%   { transform: translateX(-110%); }
+    100% { transform: translateX(440%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cubuk i { animation: none; width: 100%; opacity: .45; }
+  }
+
+  .sayac {
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .06em;
+    color: var(--fg-subtle);
+    margin: 0;
+  }
+
+  .gecikti {
+    margin-top: 1.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .gecikti p { font-size: .88rem; }
+
+  a { color: var(--amber); }
+
+  .dugme {
+    display: inline-block;
+    margin-top: .5rem;
+    padding: .6rem 1.1rem;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--fg);
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .dugme:hover { border-color: rgba(251, 191, 36, .4); }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<main class="kutu">
+  <p class="marka">emoftware · kârlılık analizi</p>
+
+  <h1 id="baslik">Uygulama açılıyor</h1>
+
+  <p id="aciklama">
+    Sunucu boş kaldığında uykuya geçiyor; ilk açılışta uyanması yarım dakika
+    kadar sürebiliyor. Hazır olur olmaz sizi içeri alacağız — bu sayfayı kapatmanıza
+    gerek yok.
+  </p>
+
+  <div class="cubuk" id="cubuk" aria-hidden="true"><i></i></div>
+  <p class="sayac" id="sayac" role="status" aria-live="polite">bağlanılıyor…</p>
+
+  <div class="gecikti" id="gecikti" hidden>
+    <p id="geciktiYazi"></p>
+    <a class="dugme" id="tekrar" href="#">Tekrar dene</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var UYGULAMA = 'https://analiz.emoftware.com';
+  var YOKLAMA_ARALIGI = 2000;   // ms
+  var PES_ETME = 90000;         // ms — bundan sonrası uyanma değil, arıza
+
+  var baslangic = Date.now();
+  var gitti = false;
+
+  // Bu sayfaya gelen sorgu dizesi uygulamaya olduğu gibi taşınır: satış
+  // sayfasındaki "örnek raporu görün" bağlantısı ?demo=1 ile geliyor ve o
+  // parametre kaybolursa ziyaretçi yine platform listesiyle baş başa kalır.
+  function hedef() {
+    return UYGULAMA + '/' + (window.location.search || '');
+  }
+
+  function ilerle() {
+    if (gitti) return;
+    gitti = true;
+    window.location.replace(hedef());
+  }
+
+  function saniye() {
+    return Math.round((Date.now() - baslangic) / 1000);
+  }
+
+  function yokla() {
+    if (gitti) return;
+
+    var gecen = Date.now() - baslangic;
+    if (gecen > PES_ETME) return pesEt();
+
+    // Önbelleğe takılmasın: uyuyan servisin cevabı da 200 olabiliyor.
+    fetch(UYGULAMA + '/saglik?t=' + Date.now(), { cache: 'no-store', mode: 'cors' })
+      .then(function (cevap) { return cevap.ok ? cevap.json() : null; })
+      .then(function (veri) {
+        if (veri && veri.ok) return ilerle();
+        yeniden();
+      })
+      .catch(yeniden);
+  }
+
+  function yeniden() {
+    if (gitti) return;
+    var s = saniye();
+    document.getElementById('sayac').textContent =
+      s < 5 ? 'bağlanılıyor…' : 'sunucu uyandırılıyor · ' + s + ' saniye';
+    setTimeout(yokla, YOKLAMA_ARALIGI);
+  }
+
+  function pesEt() {
+    document.getElementById('cubuk').hidden = true;
+    document.getElementById('sayac').hidden = true;
+    document.getElementById('baslik').textContent = 'Beklenenden uzun sürdü';
+    document.getElementById('aciklama').textContent =
+      'Sunucu bir buçuk dakikadır cevap vermiyor. Bu normal bir uyanma süresi ' +
+      'değil; geçici bir aksaklık olabilir.';
+    document.getElementById('geciktiYazi').innerHTML =
+      'Doğrudan denemek isterseniz <a href="' + hedef() + '">analiz.emoftware.com</a> ' +
+      'adresini açabilirsiniz. Sorun sürerse ' +
+      '<a href="mailto:iletisim@emoftware.com">iletisim@emoftware.com</a> adresine ' +
+      'yazın; lisansınız ve verileriniz yerinde duruyor.';
+    document.getElementById('gecikti').hidden = false;
+    document.getElementById('tekrar').onclick = function (olay) {
+      olay.preventDefault();
+      window.location.reload();
+    };
+  }
+
+  yokla();
+})();
+</script>
+
+</body>
+</html>
