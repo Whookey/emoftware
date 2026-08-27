@@ -95,28 +95,6 @@ export const projectStatusLabels: Record<ProjectStatus, string> = {
 
 export const projects: Project[] = [
   {
-    slug: "karlilik-analizi",
-    name: "Kârlılık Analizi",
-    tagline: "Trendyol ve Hepsiburada satıcıları için varyant bazlı kârlılık ve iade analizi.",
-    description:
-      "Pazaryeri paneli ciroyu gösterir, kârı göstermez: komisyon, kargo ve iadeler düşüldüğünde bazı ürünler her satışta para kaybettirir. Bu uygulama mağazanın API'sine bağlanıp siparişleri ve iadeleri kendisi çeker, hepsini stok kodu · renk · beden kırılımında hesaplar ve hangisinin kazandırdığını, hangisinin kaybettirdiğini tek tek yazar. Ardından iadelerin sebebini gruplayıp ne yapılması gerektiğini sıralar; raporu PDF ve Excel olarak dışarı verir.",
-    category: "web",
-    status: "live",
-    year: 2026,
-    accent: "amber",
-    tech: ["Python", "FastAPI", "pandas", "Trendyol API", "Hepsiburada API", "Docker", "Cloudflare"],
-    cover: "/covers/karlilik-analizi.svg",
-    url: "https://emoftware.com/karlilik-analizi/",
-    featured: true,
-    highlights: [
-      "Anahtar almadan deneyin: kaç varyantınızın zarar ettiği ücretsiz görünür",
-      "Mağaza API ile bağlanır; dosya indirip yüklemek yok",
-      "Stok kodu · renk · beden kırılımında net kâr ve iade oranı",
-      "Zarar ettiren varyantlar, iade sebepleri ve yapılacaklar listesi",
-      "Kendi logonuzla PDF, beş sayfalı Excel çıktısı",
-    ],
-  },
-  {
     slug: "astrova",
     name: "Astrova",
     tagline: "Doğum haritasını çıkarıp yapay zekâyla yorumlayan astroloji sitesi.",
