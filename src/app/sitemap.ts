@@ -12,13 +12,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    // public/read-understood/ — Marketplace listesinin gösterdiği destek ve
-    // hukuki sayfalar. Atlassian bu adresleri incelemede doğruluyor.
-    ...["", "privacy", "terms", "dpa"].map((yol) => ({
-      url: `${site.url}/read-understood/${yol ? `${yol}/` : ""}`,
-      lastModified: new Date(),
-      changeFrequency: "yearly" as const,
-      priority: yol ? 0.3 : 0.5,
-    })),
   ];
 }
