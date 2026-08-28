@@ -97,9 +97,9 @@ export const projects: Project[] = [
   {
     slug: "astrova",
     name: "Astrova",
-    tagline: "Doğum haritasını çıkarıp yapay zekâyla yorumlayan astroloji sitesi.",
+    tagline: "Doğum haritanı ücretsiz çıkarıyor, tam yorumunu rapor olarak satıyor.",
     description:
-      "Doğum tarihi, saati ve yeriyle gerçek gökyüzü verisinden natal harita çıkarıyor, sonra bunu yapay zekâya okunur bir yoruma çevirtiyor. Günlük burç yorumları ve ilişki uyumu ücretsiz; isteyen haritasının tam yorumunu satın alıyor, ödeme onaylanınca rapor kendiliğinden yazılıp PDF olarak e-postaya düşüyor. Tarayıcıda çalışıyor, kurulum istemiyor.",
+      "Doğum tarihi, saati ve şehriyle gezegen konumlarını astronomik formüllerle hesaplıyor: on gezegenin burcu ve evi, yükselen, açılar. Bu kısım ücretsiz ve eksiksiz — üyelik de yok. Satılan şey hesaplama değil yorum: isteyen kişiye özel raporunu alıyor, ödeme onayı sunucudan sunucuya gelince rapor yazılıp PDF olarak e-postasına düşüyor. Yazılan her yorum, teslimden önce hesaplanan haritaya karşı denetleniyor.",
     category: "web",
     status: "live",
     year: 2026,
@@ -109,9 +109,9 @@ export const projects: Project[] = [
     url: "https://astro-va.com",
     featured: true,
     highlights: [
-      "Gerçek gökyüzü verisiyle natal harita ve ilişki uyumu",
-      "12 burç için her gün yenilenen yorumlar",
-      "Ödemenin ardından e-postayla gelen PDF rapor",
+      "Doğum haritasının tamamı ücretsiz — üyelik yok, kesilmiş bölüm yok",
+      "12 burç için her gün yenilenen yorumlar, burç uyumu ve rehberler",
+      "Ödemenin ardından kendiliğinden yazılıp e-postaya düşen PDF rapor",
     ],
   },
   {

@@ -12,21 +12,20 @@
 
 import { copyFile, mkdir, readFile, readdir, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 
-const kok = join(dirname(fileURLToPath(import.meta.url)), "..");
-
-const sayfalar = [
-  {
-    ad: "Karlılık Analizi",
-    kaynak: join(kok, "Projects", "SaaS", "site", "index.html"),
-    hedef: join(kok, "public", "karlilik-analizi", "index.html"),
-    varliklar: {
-      kaynak: join(kok, "Projects", "SaaS", "site", "gorseller"),
-      hedef: join(kok, "public", "karlilik-analizi", "gorseller"),
-    },
-  },
-];
+// Şu an kopyalanacak tanıtım sayfası yok: Kârlılık Analizi hem vitrinden hem
+// depodan kaldırıldı ve `Projects/SaaS` diye bir kaynak kalmadı. Girdi burada
+// kalmaya devam etseydi build her seferinde olmayan bir dosyayı arayıp
+// "kaynak sayfa yok" basardı — silinmiş bir ürünü hâlâ bekleyen bir adım.
+//
+// Yeni bir ürünün kendi tanıtım sayfası olduğunda buraya bir satır eklemek
+// yeterli; kopyalama mantığı aşağıda olduğu gibi duruyor. Depo kökü için:
+//
+//   import { fileURLToPath } from "node:url";
+//   const kok = join(dirname(fileURLToPath(import.meta.url)), "..");
+//   { ad: "Ürün", kaynak: join(kok, "Projects", "Urun", "site", "index.html"),
+//     hedef: join(kok, "public", "urun", "index.html") }
+const sayfalar = [];
 
 /** Değişmiş dosyaları kopyalar, kopyalanan sayısını döner. */
 async function klasoruKopyala(kaynak, hedef) {
