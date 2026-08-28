@@ -102,21 +102,13 @@ export function Projects() {
           </div>
         </Reveal>
 
-        {/* Grid */}
-        <div
-          ref={grid}
-          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
-        >
-          {/* İlk sıradaki proje vitrin: tam satır kaplar, kapağı solda durur.
-              Kalanlar ikişerli gider — böylece ızgarada boş göz kalmıyor. */}
+        {/* Liste */}
+        <div ref={grid} className="mt-10 grid grid-cols-1 gap-6 md:auto-rows-fr">
+          {/* Her proje tam satır kaplıyor: kapak solda, yazı sağda. Satırlar
+              eşit yükseklikte (auto-rows-fr), yani kartlar birbiriyle aynı
+              boyda duruyor — kısa metinli kart yarım kalmış gibi görünmüyor. */}
           {visible.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              index={index}
-              hero={index === 0}
-              className={cn(index === 0 && "md:col-span-2")}
-            />
+            <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
       </div>

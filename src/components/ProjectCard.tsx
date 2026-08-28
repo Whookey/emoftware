@@ -15,10 +15,6 @@ interface ProjectCardProps {
   project: Project;
   /** Grid içindeki sırası — giriş animasyonunu kademelendirir. */
   index: number;
-  /** Grid yerleşimi için dışarıdan verilen sınıflar (örn. sütun genişliği). */
-  className?: string;
-  /** Listenin başındaki kart: tam genişlikte, kapak solda, yazı sağda. */
-  hero?: boolean;
 }
 
 const statusStyles: Record<Project["status"], string> = {
@@ -26,7 +22,7 @@ const statusStyles: Record<Project["status"], string> = {
   beta: "border-cyan-400/25 bg-cyan-400/10 text-cyan-300",
 };
 
-export function ProjectCard({ project, index, className, hero }: ProjectCardProps) {
+export function ProjectCard({ project, index }: ProjectCardProps) {
   const accent = getAccent(project.accent);
   const hasLink = Boolean(project.url);
 
@@ -61,11 +57,10 @@ export function ProjectCard({ project, index, className, hero }: ProjectCardProp
       className={cn(
         "group bg-surface/40 relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08]",
         "transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1",
-        /* Kahraman kart md'den itibaren yatay yerleşime geçer —
-           yoksa 16:10 kapak kartı aşırı uzatır ve grid dengesizleşir. */
-        hero && "md:flex-row",
+        /* Her kart md'den itibaren yatay yerleşime geçer: kapak solda, yazı
+           sağda. Böylece listedeki bütün projeler aynı yerleşimi paylaşıyor. */
+        "md:flex-row",
         accent.hoverBorder,
-        className,
       )}
       style={
         {
@@ -94,12 +89,7 @@ export function ProjectCard({ project, index, className, hero }: ProjectCardProp
       />
 
       {/* ---------------- Kapak ---------------- */}
-      <div
-        className={cn(
-          "relative aspect-[16/10] overflow-hidden border-b border-white/[0.06]",
-          hero && "md:aspect-auto md:w-[54%] md:shrink-0 md:border-r md:border-b-0",
-        )}
-      >
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.06] md:aspect-auto md:w-[54%] md:shrink-0 md:border-r md:border-b-0">
         {/* Kapaklar hafif birer SVG. Statik dışa aktarımda Next'in görüntü
             bileşeni zaten optimizasyon yapmıyor; düz <img> hem daha az kod
             hem de tarayıcının kendi lazy-load'u demek. */}
@@ -143,20 +133,10 @@ export function ProjectCard({ project, index, className, hero }: ProjectCardProp
       </div>
 
       {/* ---------------- İçerik ---------------- */}
-      <div
-        className={cn(
-          "flex flex-1 flex-col p-6 sm:p-7",
-          hero && "md:justify-center md:p-8 lg:p-10",
-        )}
-      >
+      <div className="flex flex-1 flex-col p-6 sm:p-7 md:justify-center md:p-8 lg:p-10">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <h3
-              className={cn(
-                "font-semibold tracking-[-0.02em] text-white",
-                hero ? "text-2xl sm:text-3xl" : "text-xl sm:text-[1.4rem]",
-              )}
-            >
+            <h3 className="text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
               {project.name}
             </h3>
             <p className={cn("mt-1.5 text-sm leading-snug", accent.text)}>{project.tagline}</p>
