@@ -21,7 +21,7 @@
  *      tech: ["Next.js", "TypeScript"],
  *      cover: "/covers/yeni-proje.svg",
  *      url: "https://ornek.com",      // adres yoksa bu satırı hiç yazma
- *      featured: true,                // ana sayfada büyük kart
+ *      featured: true,                // listenin başına alınsın mı
  *      highlights: ["Özellik 1", "Özellik 2"],
  *    },
  *
@@ -58,7 +58,7 @@ export interface Project {
   url?: string;
   /** Kaynak kod adresi (opsiyonel). */
   repo?: string;
-  /** Öne çıkan projeler grid'de daha büyük render edilir. */
+  /** Öne çıkan projeler listenin başına alınır. */
   featured?: boolean;
   /** Kart açıklamasının altındaki kısa maddeler. */
   highlights?: string[];
@@ -97,9 +97,10 @@ export const projects: Project[] = [
   {
     slug: "astrova",
     name: "Astrova",
-    tagline: "Doğum haritanı ücretsiz çıkarıyor, tam yorumunu rapor olarak satıyor.",
+    tagline:
+      "Doğum haritasını da ilişki uyumunu da ücretsiz hesaplıyor, yorumunu rapor olarak satıyor.",
     description:
-      "Doğum tarihi, saati ve şehriyle gezegen konumlarını astronomik formüllerle hesaplıyor: on gezegenin burcu ve evi, yükselen, açılar. Bu kısım ücretsiz ve eksiksiz — üyelik de yok. Satılan şey hesaplama değil yorum: isteyen kişiye özel raporunu alıyor, ödeme onayı sunucudan sunucuya gelince rapor yazılıp PDF olarak e-postasına düşüyor. Yazılan her yorum, teslimden önce hesaplanan haritaya karşı denetleniyor.",
+      "Doğum tarihi, saati ve şehriyle gezegen konumlarını kendi astronomi koduyla hesaplıyor: on gezegenin burcu ve evi, yükselen, açılar. İki kişinin haritasını karşılaştıran uyum hesabı da aynı şekilde ücretsiz; üyelik yok, kesilmiş bölüm yok. Satılan şey hesaplama değil yorum: doğum haritası raporu ve ilişki raporu diye iki ürün var, ödeme onayı sunucudan sunucuya gelince rapor yazılıp PDF olarak e-postaya düşüyor. Yazılan her cümle, teslimden önce hesaplanan haritaya karşı denetleniyor; geçemeyen rapor gönderilmiyor.",
     category: "web",
     status: "live",
     year: 2026,
@@ -109,9 +110,10 @@ export const projects: Project[] = [
     url: "https://astro-va.com",
     featured: true,
     highlights: [
-      "Doğum haritasının tamamı ücretsiz — üyelik yok, kesilmiş bölüm yok",
-      "12 burç için her gün yenilenen yorumlar, burç uyumu ve rehberler",
+      "Doğum haritası ve iki kişilik uyum hesabı ücretsiz, eksiksiz",
+      "İki ürün: kişiye özel doğum haritası raporu ve ilişki raporu",
       "Ödemenin ardından kendiliğinden yazılıp e-postaya düşen PDF rapor",
+      "Satın almadan önce okunabilen, kısaltılmamış örnek rapor",
     ],
   },
   {
