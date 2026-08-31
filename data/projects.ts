@@ -100,7 +100,7 @@ export const projects: Project[] = [
     tagline:
       "Doğum haritasını da ilişki uyumunu da ücretsiz hesaplıyor, yorumunu rapor olarak satıyor.",
     description:
-      "Doğum tarihi, saati ve şehriyle gezegen konumlarını kendi astronomi koduyla hesaplıyor: on gezegenin burcu ve evi, yükselen, açılar. İki kişinin haritasını karşılaştıran uyum hesabı da aynı şekilde ücretsiz; üyelik yok, kesilmiş bölüm yok. Satılan şey hesaplama değil yorum: doğum haritası raporu ve ilişki raporu diye iki ürün var, ödeme onayı sunucudan sunucuya gelince rapor yazılıp PDF olarak e-postaya düşüyor. Yazılan her cümle, teslimden önce hesaplanan haritaya karşı denetleniyor; geçemeyen rapor gönderilmiyor.",
+      "Doğum tarihi, saati ve şehriyle gezegen konumlarını kendi astronomi koduyla hesaplıyor: on gezegenin burcu ve evi, yükselen, tepe noktası, açılar. İki kişinin haritasını karşılaştıran uyum hesabı da aynı şekilde ücretsiz; üyelik yok, kesilmiş bölüm yok. Yanına on iki burcun günlük yorumu, yükselen burç hesaplama ve burç rehberleri geliyor — hepsi açık. Satılan şey hesaplama değil yorum: doğum haritası raporu ve ilişki raporu diye iki ürün var, ödeme onayı sunucudan sunucuya gelince rapor yazılıp PDF olarak e-postaya düşüyor. Yazılan her cümle, teslimden önce hesaplanan haritaya karşı denetleniyor; geçemeyen rapor gönderilmiyor.",
     category: "web",
     status: "live",
     year: 2026,
@@ -110,9 +110,10 @@ export const projects: Project[] = [
     url: "https://astro-va.com",
     featured: true,
     highlights: [
-      "Doğum haritası ve iki kişilik uyum hesabı ücretsiz, eksiksiz",
+      "Doğum haritası, uyum hesabı ve günlük burç yorumları ücretsiz, eksiksiz",
       "İki ürün: kişiye özel doğum haritası raporu ve ilişki raporu",
       "Ödemenin ardından kendiliğinden yazılıp e-postaya düşen PDF rapor",
+      "Teslimden önce haritaya karşı denetlenen metin — tutmayan rapor gönderilmiyor",
       "Satın almadan önce okunabilen, kısaltılmamış örnek rapor",
     ],
   },
