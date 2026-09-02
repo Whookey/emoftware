@@ -48,10 +48,10 @@ export const services: Service[] = [
   {
     title: "İçerik ve haber siteleri",
     description:
-      "Yazı yayınlanan, yorum yazılan, aramadan ziyaretçi gelen siteler. GTA Vice News'te bu yapının tamamını sıfırdan kurduk.",
+      "Yazının yayına girdiği, birden çok dilde çıktığı ve aramadan ziyaretçi geldiği siteler. GTAViceNews'te içeriği kendi üreten bir hattın tamamını sıfırdan kurduk.",
     icon: Newspaper,
     accent: "fuchsia",
-    capabilities: ["Yazı yayınlama akışı", "Üyelik ve yorumlar", "Çok dilli yapı"],
+    capabilities: ["Yazı yayınlama akışı", "Çok dilli yapı", "Otomatik içerik hattı"],
   },
   {
     title: "Masaüstü programları",
